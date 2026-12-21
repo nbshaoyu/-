@@ -1,0 +1,3677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050812">
+<meta name="description" content="电路分析基础闯关复习：14 个章节、55 个考点知识卡与 58 道题，含错题本、XP 与 BOSS 挑战。">
+<title>电路突围 · 电路分析基础闯关复习</title>
+<style>
+/* ============================================================
+   0. Design tokens & reset
+   ============================================================ */
+:root{
+  --bg:#050812;
+  --bg-soft:#0a1024;
+  --panel:rgba(9,17,36,.78);
+  --line:rgba(130,180,255,.14);
+  --line-strong:rgba(126,218,255,.32);
+  --text:#eef6ff;
+  --body:#c6d7ee;
+  --muted:#8ba3c7;
+  --cyan:#43e8ff;
+  --blue:#6c7bff;
+  --violet:#b28dff;
+  --pink:#ff73d9;
+  --gold:#ffc857;
+  --green:#5cf2a8;
+  --red:#ff6688;
+  --accent:#43e8ff;
+  --accent2:#6c7bff;
+  --font-display:"Bahnschrift","DIN Alternate","Segoe UI Variable Display","Microsoft YaHei",sans-serif;
+  --font-body:"Microsoft YaHei","PingFang SC","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;
+  --font-mono:"Cascadia Code","JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --shadow:0 22px 60px rgba(0,0,0,.32);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  padding-bottom:env(safe-area-inset-bottom);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.7;
+  background:
+    radial-gradient(900px 620px at 8% -8%,rgba(57,126,255,.20),transparent 62%),
+    radial-gradient(820px 640px at 96% 6%,rgba(151,86,255,.18),transparent 62%),
+    radial-gradient(1000px 700px at 50% 105%,rgba(0,164,255,.09),transparent 66%),
+    var(--bg);
+  overflow-x:hidden;
+}
+body.modal-open{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+h1,h2,h3,h4,p{margin-top:0}
+sub,sup{font-size:.72em;line-height:0}
+::selection{background:rgba(67,232,255,.28);color:#fff}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
+.shell{width:min(1240px,calc(100% - 44px));margin-inline:auto}
+.mono{font-family:var(--font-mono)}
+
+/* Scrollbars */
+*{scrollbar-width:thin;scrollbar-color:rgba(108,164,230,.35) transparent}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(108,164,230,.32);border-radius:999px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(108,200,255,.5);background-clip:padding-box}
+
+/* ============================================================
+   1. Backdrop
+   ============================================================ */
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(96,168,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(96,168,255,.055) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 18%,#000 0,transparent 74%);
+  mask-image:radial-gradient(ellipse at 50% 18%,#000 0,transparent 74%);
+}
+.bg-glow{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.bg-glow::before,.bg-glow::after{
+  content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.28;
+}
+.bg-glow::before{width:480px;height:480px;left:-160px;top:24%;background:#1e68ff;animation:drift 18s ease-in-out infinite alternate}
+.bg-glow::after{width:420px;height:420px;right:-140px;top:48%;background:#7a3dff;animation:drift 22s ease-in-out infinite alternate-reverse}
+.bg-canvas{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:.62}
+main,.topbar{position:relative;z-index:2}
+
+@keyframes drift{from{transform:translate3d(0,-20px,0) scale(1)}to{transform:translate3d(30px,40px,0) scale(1.12)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+@keyframes breathe{0%,100%{transform:scale(.96);opacity:.7}50%{transform:scale(1.05);opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.16);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes resultIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-6px)}40%,60%{transform:translateX(6px)}}
+@keyframes confettiFall{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:1}
+  100%{transform:translate3d(var(--dx,0px),112vh,0) rotate(var(--rot,720deg));opacity:.15}
+}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,200,87,0)}50%{box-shadow:0 0 0 8px rgba(255,200,87,.08)}}
+
+/* ============================================================
+   2. Top bar
+   ============================================================ */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  padding-top:env(safe-area-inset-top);
+  background:rgba(5,8,18,.72);
+  border-bottom:1px solid rgba(130,180,255,.10);
+  -webkit-backdrop-filter:blur(18px) saturate(130%);
+  backdrop-filter:blur(18px) saturate(130%);
+}
+.topbar-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 6px 4px 0;border-radius:12px;text-align:left;flex:none}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;
+  color:#04101f;
+  background:linear-gradient(135deg,#8df5ff,#6a9cff 55%,#b58aff);
+  box-shadow:0 0 24px rgba(73,216,255,.35),inset 0 1px 0 rgba(255,255,255,.6);
+}
+.brand-mark .ic{width:22px;height:22px;stroke-width:2.1;fill:currentColor;stroke:currentColor}
+.brand-text{display:flex;flex-direction:column;line-height:1.1}
+.brand-text b{font-family:var(--font-display);font-size:19px;letter-spacing:.04em;font-weight:800}
+.brand-text small{font-family:var(--font-mono);font-size:8.5px;letter-spacing:.2em;color:var(--muted);margin-top:4px}
+.top-stats{display:flex;align-items:center;gap:8px;min-width:0}
+.stat-chip{
+  display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 11px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(255,255,255,.032);
+  color:var(--body);font-family:var(--font-mono);font-size:13px;line-height:1;
+  white-space:nowrap;
+}
+.stat-chip b{font-weight:700;color:#f4fbff}
+.stat-chip small{font-size:10px;color:var(--muted);font-family:var(--font-mono);letter-spacing:.06em}
+.stat-chip .ic{color:var(--cyan);width:16px;height:16px}
+.stat-chip.xp-chip .ic{color:var(--gold);fill:rgba(255,200,87,.18)}
+.streak-chip{cursor:default}
+.streak-chip.hot{border-color:rgba(255,200,87,.4);background:rgba(255,200,87,.07)}
+.streak-chip.hot .ic{color:var(--gold)}
+.icon-btn{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;
+  border:1px solid var(--line);background:rgba(255,255,255,.032);color:#bdd4f0;
+  transition:background .2s,border-color .2s,color .2s,transform .2s;
+}
+.icon-btn:hover{color:#fff;border-color:rgba(110,225,255,.5);background:rgba(90,200,255,.1);transform:translateY(-1px)}
+.icon-btn:active{transform:translateY(0)}
+#openBrowserBtn{display:none}
+body.is-mobile #openBrowserBtn{display:grid;color:var(--cyan);border-color:rgba(67,232,255,.3);background:rgba(67,232,255,.07)}
+
+/* ============================================================
+   3. Buttons
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:48px;padding:0 21px;border-radius:13px;border:1px solid transparent;
+  font-family:var(--font-body);font-weight:700;font-size:14.5px;line-height:1.2;
+  color:var(--text);background:transparent;text-decoration:none;white-space:nowrap;
+  transition:transform .22s var(--ease),box-shadow .22s,border-color .22s,background .22s,opacity .2s;
+}
+.btn .ic{width:17px;height:17px}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn[disabled]{opacity:.42;filter:saturate(.55);transform:none!important;box-shadow:none!important}
+.btn-primary{
+  color:#04101f;font-weight:800;letter-spacing:.01em;
+  background:linear-gradient(118deg,#84f5ff 0%,#6ea2ff 48%,#b58aff 100%);
+  box-shadow:0 14px 34px rgba(84,160,255,.25),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn-primary:hover{box-shadow:0 18px 42px rgba(84,160,255,.38),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-ghost{background:rgba(255,255,255,.035);border-color:rgba(137,176,226,.22);color:#dceaff}
+.btn-ghost:hover{background:rgba(255,255,255,.07);border-color:rgba(130,225,255,.42)}
+.btn-gold{
+  color:#2a1800;font-weight:800;background:linear-gradient(118deg,#ffe08a,#ffb85e);
+  box-shadow:0 12px 30px rgba(255,178,80,.24),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn-gold:hover{box-shadow:0 16px 36px rgba(255,178,80,.34)}
+.btn-danger{background:linear-gradient(118deg,#ff7a96,#ff5975);color:#26040f;font-weight:800;box-shadow:0 12px 28px rgba(255,90,120,.2)}
+.btn-sm{min-height:38px;padding:0 13px;border-radius:11px;font-size:13px}
+.btn-sm .ic{width:15px;height:15px}
+.text-btn{color:var(--muted);font-size:12.5px;padding:4px 0;text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+.text-btn:hover{color:#fff}
+.mini-badge{
+  display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;
+  background:rgba(255,255,255,.08);color:var(--body);font-family:var(--font-mono);font-size:10.5px;line-height:1;
+}
+.mini-badge.has{background:rgba(255,102,136,.18);color:#ffb8c6;border:1px solid rgba(255,102,136,.35)}
+
+/* ============================================================
+   4. Screens & home hero
+   ============================================================ */
+.screen{display:none;animation:screenIn .38s var(--ease) both}
+.screen.active{display:block}
+.hero{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(380px,.92fr);
+  gap:clamp(24px,5vw,64px);align-items:center;
+  padding:clamp(44px,6.5vh,78px) 0 clamp(34px,5vh,52px);
+  min-height:590px;
+}
+.hero-copy{position:relative;z-index:2;min-width:0}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border-radius:999px;
+  border:1px solid rgba(91,218,255,.24);background:rgba(67,232,255,.055);
+  color:#b8eaff;font-size:12.5px;letter-spacing:.06em;line-height:1;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 2.2s ease-in-out infinite}
+.hero h1{
+  margin:22px 0 22px;
+  font-family:var(--font-display);font-weight:900;
+  font-size:clamp(3rem,6.4vw,5.8rem);line-height:1.05;letter-spacing:-.035em;
+}
+.hero h1 .line{display:block}
+.hero h1 .grad{
+  background:linear-gradient(100deg,#8ff6ff 0%,#65b8ff 36%,#b58aff 68%,#ff7fdc 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 28px rgba(91,209,255,.24));
+  padding-right:.06em;
+}
+.hero-sub{max-width:585px;margin:0;color:#a9bfdc;font-size:clamp(14.5px,1.3vw,16.5px);line-height:1.9}
+.hero-cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero-cta .btn-primary{min-height:52px;padding:0 24px;font-size:15.5px}
+.hero-cta .text-btn{margin-left:2px}
+.hero-metrics{display:flex;gap:clamp(20px,4vw,46px);margin-top:32px;flex-wrap:wrap}
+.hero-metrics > div{display:flex;flex-direction:column;gap:2px}
+.hero-metrics small{font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+.hero-metrics b{font-family:var(--font-display);font-size:25px;line-height:1.15;letter-spacing:.01em;color:#f5fbff}
+.hero-metrics b em{font-style:normal;font-family:var(--font-mono);font-size:12px;color:var(--muted);font-weight:400;margin-left:2px}
+.hero-steps{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:12.5px}
+.hero-steps span{display:inline-flex;align-items:center;gap:7px}
+.hero-steps b{
+  width:19px;height:19px;border-radius:50%;display:inline-grid;place-items:center;
+  font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--accent);
+  border:1px solid rgba(67,232,255,.3);background:rgba(67,232,255,.06);
+}
+
+/* Hero energy core */
+.hero-visual{position:relative;min-height:490px;display:grid;place-items:center;isolation:isolate}
+.visual-halo{
+  position:absolute;width:min(380px,82vw);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(67,232,255,.25),rgba(108,123,255,.10) 42%,transparent 70%);
+  filter:blur(10px);animation:breathe 5.5s ease-in-out infinite;
+}
+.orbit{position:absolute;border-radius:50%;border:1px dashed rgba(125,225,255,.22);pointer-events:none}
+.orbit-1{width:330px;height:330px;animation:spin 30s linear infinite}
+.orbit-2{width:430px;height:430px;border-color:rgba(181,138,255,.2);animation:spin 42s linear infinite reverse}
+.orb{
+  position:absolute;top:-18px;left:50%;transform:translateX(-50%);
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  color:#04101f;font-family:var(--font-mono);font-size:13px;font-weight:800;
+  background:linear-gradient(135deg,#8cf6ff,#6d9cff);
+  box-shadow:0 0 26px rgba(82,227,255,.34),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.orbit-2 .orb{top:auto;bottom:-18px;background:linear-gradient(135deg,#ffe08a,#ff8f69);box-shadow:0 0 26px rgba(255,175,92,.32),inset 0 1px 0 rgba(255,255,255,.55)}
+.core{
+  --p:0;
+  position:relative;width:clamp(220px,24vw,296px);aspect-ratio:1;border-radius:50%;padding:11px;
+  background:conic-gradient(from -90deg,#4cecff 0 calc(var(--p)*1%),rgba(255,255,255,.075) calc(var(--p)*1%) 100%);
+  box-shadow:0 0 74px rgba(67,232,255,.22),inset 0 0 0 1px rgba(255,255,255,.12);
+  transition:transform .4s var(--ease);
+}
+.core::before{
+  content:"";position:absolute;inset:-24px;border-radius:50%;
+  border:1px solid rgba(100,220,255,.14);
+  box-shadow:0 0 0 22px rgba(100,220,255,.028),0 0 0 44px rgba(100,220,255,.018);
+}
+.core:hover{transform:scale(1.025)}
+.core-in{
+  width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle at 35% 25%,#172e56,#08101f 58%,#050913 100%);
+  border:1px solid rgba(140,230,255,.24);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  box-shadow:inset 0 0 46px rgba(56,198,255,.12);
+}
+.core-in small{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:#7fbfe8}
+.core-in b{
+  font-family:var(--font-display);font-size:clamp(3rem,6vw,4.9rem);line-height:1.05;letter-spacing:-.045em;
+  color:#fff;text-shadow:0 0 30px rgba(84,230,255,.55);
+}
+.core-in span{font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+.float-chip{
+  position:absolute;display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:13px;
+  border:1px solid rgba(125,200,255,.2);background:rgba(7,15,32,.8);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 12px 32px rgba(0,0,0,.3);font-size:10.5px;color:var(--muted);line-height:1.35;
+  animation:float 6s ease-in-out infinite;
+}
+.float-chip .ic{width:20px;height:20px;color:var(--cyan)}
+.float-chip b{display:block;font-size:12px;color:#e9f8ff;font-weight:600;letter-spacing:.02em}
+.float-chip small{display:block;font-size:9.5px;font-family:var(--font-mono);color:var(--muted);margin-top:2px}
+.chip-a{left:0;top:14%}
+.chip-b{right:0;bottom:15%;animation-delay:-3s}
+.chip-b .ic{color:var(--gold)}
+
+/* ============================================================
+   5. Level map
+   ============================================================ */
+.map-section{padding-bottom:10px}
+.map-head{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-top:24px}
+.section-eyebrow{display:block;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;color:var(--cyan);margin-bottom:8px}
+.map-head h2{margin:0;font-family:var(--font-display);font-size:clamp(1.9rem,3.2vw,2.7rem);letter-spacing:-.01em;line-height:1.2}
+.map-note{display:flex;align-items:center;gap:8px;margin:0 0 5px;color:var(--muted);font-size:12.5px}
+.map-note .legend-star{color:var(--gold);display:inline-flex}
+.part-block{--accent:#43e8ff;--accent2:#6c7bff;margin-top:56px;position:relative}
+.part-head{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(170px,210px);align-items:end;gap:18px;margin-bottom:20px}
+.part-act{
+  align-self:start;margin-top:6px;padding:8px 11px;border-radius:10px;
+  border:1px solid var(--accent);background:rgba(255,255,255,.02);
+  color:var(--accent);font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.14em;line-height:1;
+  box-shadow:inset 0 0 18px rgba(255,255,255,.025);
+}
+.part-title-row{min-width:0}
+.part-kicker{display:block;font-size:11.5px;color:var(--muted);letter-spacing:.08em;margin-bottom:4px}
+.part-title-row h2{
+  margin:0 0 5px;font-family:var(--font-display);font-size:clamp(1.9rem,3.4vw,2.65rem);line-height:1.15;letter-spacing:-.015em;
+}
+.part-title-row p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65}
+.part-progress{min-width:0;padding-bottom:3px}
+.part-progress .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;color:var(--muted);font-size:11.5px}
+.part-progress .row b{color:var(--body);font-family:var(--font-mono);font-weight:500;font-size:11.5px}
+.progress{height:8px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.progress > i{
+  display:block;height:100%;width:0;border-radius:inherit;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  box-shadow:0 0 16px var(--accent);transition:width .7s var(--ease);
+}
+.chapter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.chapter-card{
+  position:relative;display:flex;flex-direction:column;align-items:stretch;min-height:238px;padding:21px 21px 18px;
+  text-align:left;border-radius:20px;border:1px solid rgba(130,180,255,.14);
+  background:linear-gradient(155deg,rgba(19,33,68,.88),rgba(8,14,30,.93) 72%);
+  overflow:hidden;isolation:isolate;
+  transition:transform .28s var(--ease),border-color .28s,box-shadow .28s,background .28s;
+}
+.chapter-card::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.11;
+  background:radial-gradient(circle at 94% 0%,var(--accent),transparent 66%);
+  transition:opacity .28s;
+}
+.chapter-card::after{
+  content:"";position:absolute;left:21px;right:21px;top:0;height:1px;z-index:1;
+  background:linear-gradient(90deg,var(--accent),transparent 75%);opacity:.55;
+}
+.chapter-card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 22px 52px rgba(0,0,0,.44),0 0 0 1px rgba(255,255,255,.03)}
+.chapter-card:hover::before{opacity:.2}
+.chapter-card:active{transform:translateY(-1px)}
+.chapter-card.is-done{border-color:rgba(92,242,168,.2)}
+.cc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2}
+.cc-index{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.cc-status{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:999px;
+  border:1px solid rgba(137,176,226,.16);background:rgba(255,255,255,.03);
+  color:var(--muted);font-size:10.5px;line-height:1;white-space:nowrap;
+}
+.cc-status.active{color:var(--accent);border-color:rgba(67,232,255,.26);background:rgba(67,232,255,.06)}
+.cc-status.done{color:var(--green);border-color:rgba(92,242,168,.28);background:rgba(92,242,168,.06)}
+.cc-glyph{
+  position:absolute;right:15px;bottom:38px;z-index:0;pointer-events:none;user-select:none;
+  font-family:var(--font-display);font-weight:900;font-size:6.8rem;line-height:1;color:var(--accent);opacity:.075;letter-spacing:-.05em;
+}
+.cc-title{margin:25px 0 7px;position:relative;z-index:2;font-family:var(--font-display);font-size:1.34rem;line-height:1.35;letter-spacing:.005em;color:#f2f9ff}
+.cc-desc{margin:0;position:relative;z-index:2;color:var(--muted);font-size:12.5px;line-height:1.7;flex:1}
+.cc-dots{display:flex;gap:5px;margin-top:15px;position:relative;z-index:2}
+.cc-dots i{width:15px;height:4px;border-radius:999px;background:rgba(255,255,255,.1);transition:background .2s}
+.cc-dots i.on{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.cc-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;position:relative;z-index:2}
+.cc-count{font-family:var(--font-mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.cc-stars{display:inline-flex;align-items:center;gap:3px}
+.stars{display:inline-flex;align-items:center;gap:3px;color:rgba(255,255,255,.16)}
+.stars .ic{width:15px;height:15px;stroke-width:1.7}
+.stars .on{color:var(--gold)}
+.stars .on .ic{fill:currentColor;filter:drop-shadow(0 0 5px rgba(255,200,87,.35))}
+.cc-go{display:inline-flex;align-items:center;gap:3px;color:var(--body);font-size:12px;white-space:nowrap}
+.cc-go .ic{width:14px;height:14px;transition:transform .2s}
+.chapter-card:hover .cc-go .ic{transform:translateX(3px)}
+
+/* Boss card */
+.boss-card{
+  position:relative;display:flex;align-items:center;gap:18px;margin-top:16px;padding:21px 25px;border-radius:20px;
+  border:1px solid rgba(255,200,87,.25);overflow:hidden;isolation:isolate;
+  background:linear-gradient(112deg,rgba(46,33,11,.82),rgba(18,17,30,.94) 58%,rgba(29,22,45,.94));
+}
+.boss-card::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.65;
+  background:repeating-linear-gradient(-45deg,transparent 0 14px,rgba(255,200,87,.035) 14px 15px);
+}
+.boss-card::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold),transparent);opacity:.8}
+.boss-card.is-locked{border-color:rgba(137,176,226,.14);background:linear-gradient(112deg,rgba(16,24,43,.85),rgba(8,14,28,.92))}
+.boss-card.is-locked .boss-icon{color:var(--muted);border-color:rgba(137,176,226,.18);background:rgba(255,255,255,.03);box-shadow:none}
+.boss-card.is-locked::after{background:linear-gradient(180deg,var(--muted),transparent);opacity:.4}
+.boss-icon{
+  width:60px;height:60px;flex:none;border-radius:16px;display:grid;place-items:center;
+  color:var(--gold);border:1px solid rgba(255,200,87,.36);background:rgba(255,200,87,.08);
+  box-shadow:inset 0 0 24px rgba(255,200,87,.08),0 0 28px rgba(255,200,87,.07);
+}
+.boss-icon .ic{width:29px;height:29px}
+.boss-card:not(.is-locked):not(.is-done) .boss-icon{animation:glowPulse 3.4s ease-in-out infinite}
+.boss-info{flex:1;min-width:0}
+.boss-tag{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;color:var(--gold);margin-bottom:5px}
+.boss-card.is-locked .boss-tag{color:var(--muted)}
+.boss-info h3{margin:0 0 3px;font-family:var(--font-display);font-size:1.24rem;line-height:1.35;color:#fff4dc}
+.boss-card.is-locked .boss-info h3{color:#c8d8ee}
+.boss-info p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65}
+.boss-btn{flex:none}
+.boss-card.is-done{border-color:rgba(92,242,168,.24)}
+.boss-card.is-done .boss-tag{color:var(--green)}
+.boss-card.is-done .boss-icon{color:var(--green);border-color:rgba(92,242,168,.32);background:rgba(92,242,168,.06);box-shadow:inset 0 0 24px rgba(92,242,168,.06)}
+
+/* Home footer */
+.home-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;
+  margin-top:62px;margin-bottom:21px;padding-top:22px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12px;line-height:1.7;
+}
+.home-footer .footer-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.home-footer .ic{width:15px;height:15px;color:var(--cyan)}
+.home-footer b{color:var(--body);font-weight:600}
+
+/* ============================================================
+   6. Level screen
+   ============================================================ */
+#levelScreen{padding:18px 0 62px}
+.level-shell{--accent:#43e8ff;--accent2:#6c7bff}
+.level-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.level-left{display:flex;align-items:center;gap:15px;min-width:0;flex:1 1 500px}
+.back-btn{flex:none}
+.level-title-wrap{min-width:0}
+.level-kicker{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;color:var(--accent);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.level-title-wrap h2{margin:0;font-family:var(--font-display);font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.25;letter-spacing:.005em;overflow-wrap:anywhere}
+.level-progress-box{display:flex;flex-direction:column;gap:7px;min-width:min(230px,100%);flex:0 1 230px}
+.level-progress-text{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px}
+.level-progress-text b{font-family:var(--font-mono);font-weight:500;color:var(--body)}
+.level-layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:18px;align-items:start}
+.rail{
+  position:sticky;top:84px;border:1px solid var(--line);border-radius:20px;padding:13px;
+  background:rgba(7,14,31,.78);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:0 18px 46px rgba(0,0,0,.22);
+}
+.rail-head{display:flex;align-items:center;gap:8px;padding:2px 4px 10px;color:var(--muted);font-size:11px;letter-spacing:.08em}
+.rail-head > span:first-child{flex:1}
+.rail-count{font-family:var(--font-mono);font-size:10.5px;color:var(--body)}
+.rail-reset{
+  width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:var(--muted);
+  border:1px solid transparent;transition:color .2s,border-color .2s,background .2s;
+}
+.rail-reset:hover{color:var(--gold);border-color:rgba(255,200,87,.28);background:rgba(255,200,87,.06)}
+.rail-reset .ic{width:14px;height:14px}
+.node-list{display:grid;gap:7px}
+.node-btn{
+  display:flex;align-items:center;gap:10px;width:100%;padding:9px 9px;border-radius:12px;
+  border:1px solid transparent;text-align:left;color:var(--muted);
+  transition:background .2s,border-color .2s,color .2s;min-height:46px;
+}
+.node-btn:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.node-btn.active{
+  color:var(--text);border-color:rgba(67,232,255,.1);
+  background:linear-gradient(90deg,rgba(67,232,255,.15),rgba(108,123,255,.045));
+  box-shadow:inset 3px 0 0 var(--accent);
+}
+.node-btn.active{border-color:var(--accent)}
+.node-num{
+  width:24px;height:24px;flex:none;border-radius:8px;display:grid;place-items:center;
+  background:rgba(255,255,255,.055);font-family:var(--font-mono);font-size:10px;line-height:1;
+  transition:background .2s,color .2s;
+}
+.node-btn.active .node-num{background:var(--accent);color:#04101f;font-weight:800}
+.node-name{flex:1;min-width:0;font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
+.node-state{width:18px;height:18px;flex:none;display:grid;place-items:center;color:var(--muted)}
+.node-state .ic{width:15px;height:15px}
+.node-btn.solved .node-state{color:var(--green)}
+.node-btn.solved .node-state .ic{fill:rgba(92,242,168,.12)}
+.node-btn.retry .node-state{color:var(--gold)}
+.node-dot{width:6px;height:6px;border-radius:50%;border:1.5px solid currentColor;opacity:.55}
+.stage{display:grid;gap:16px;min-width:0;scroll-margin-top:84px}
+.k-card,.q-card{
+  position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;
+  background:linear-gradient(158deg,rgba(17,30,61,.88),rgba(7,13,28,.94) 74%);
+  box-shadow:0 22px 60px rgba(0,0,0,.25);
+}
+.k-card{padding:clamp(20px,3vw,34px)}
+.k-card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2) 45%,transparent 90%)}
+.k-card::after{
+  content:"";position:absolute;width:330px;height:330px;right:-140px;top:-160px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,var(--accent),transparent 68%);opacity:.10;
+}
+.k-card > *{position:relative;z-index:1}
+.card-kicker{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.17em;color:var(--accent);line-height:1.4;
+}
+.card-kicker .ic{width:15px;height:15px}
+.card-kicker .pill{
+  display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;margin-left:2px;
+  border:1px solid rgba(137,176,226,.2);background:rgba(255,255,255,.035);
+  color:var(--body);font-family:var(--font-body);font-size:10.5px;font-weight:500;letter-spacing:.02em;
+}
+.k-card h3{margin:13px 0 14px;font-family:var(--font-display);font-size:clamp(1.5rem,2.5vw,2rem);line-height:1.3;letter-spacing:-.005em}
+.k-body{color:var(--body);font-size:14.5px;line-height:1.88}
+.k-body p{margin:9px 0}
+.k-body p:last-child{margin-bottom:0}
+.kp-list{margin:9px 0;padding:0;list-style:none;display:grid;gap:6px}
+.kp-list li{position:relative;padding-left:19px;line-height:1.85}
+.kp-list li::before{
+  content:"";position:absolute;left:2px;top:.76em;width:6px;height:6px;border-radius:2px;
+  background:var(--accent);box-shadow:0 0 8px var(--accent);transform:rotate(45deg);opacity:.9;
+}
+.hl{color:#f0fbff;font-weight:700}
+.formula{
+  margin:12px 0;padding:11px 15px;border-radius:12px;overflow-x:auto;white-space:nowrap;
+  border:1px solid rgba(110,210,255,.16);border-left:3px solid var(--accent);
+  background:rgba(3,8,18,.74);color:#e7fbff;
+  font-family:var(--font-mono);font-size:clamp(13.5px,1.7vw,15.5px);line-height:1.65;
+  -webkit-overflow-scrolling:touch;
+}
+.formula b{color:var(--accent);font-weight:600}
+.warn{
+  display:flex;gap:9px;align-items:flex-start;margin:13px 0 0;padding:10px 13px;border-radius:12px;
+  border:1px dashed rgba(255,200,87,.32);background:rgba(255,200,87,.055);color:#ffe7b0;font-size:13px;line-height:1.7;
+}
+.warn b{color:var(--gold);flex:none;font-weight:700 }
+.warn .ic{color:var(--gold);margin-top:3px}
+.q-card{padding:clamp(20px,3vw,34px)}
+.q-card.shake{animation:shake .36s ease both}
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.q-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.q-title-row .ic{color:var(--accent);width:19px;height:19px}
+.q-title-row h3{margin:0;font-family:var(--font-display);font-size:16px;letter-spacing:.04em;font-weight:700}
+.q-badge{
+  display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;line-height:1;
+  border:1px solid rgba(255,200,87,.26);background:rgba(255,200,87,.06);color:var(--gold);
+  font-size:10px;font-weight:600;letter-spacing:.03em;
+}
+.q-badge.boss{background:rgba(255,102,136,.1);border-color:rgba(255,102,136,.3);color:#ffadbe}
+.hint-btn{
+  display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 11px;border-radius:10px;
+  border:1px solid rgba(255,200,87,.22);background:rgba(255,200,87,.045);color:#ffdf9e;font-size:12px;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.hint-btn:hover{background:rgba(255,200,87,.09);border-color:rgba(255,200,87,.4);transform:translateY(-1px)}
+.hint-btn .ic{width:15px;height:15px}
+.q-text{margin:4px 0 0;color:#f4faff;font-size:clamp(1.06rem,1.55vw,1.26rem);font-weight:700;line-height:1.72;letter-spacing:.005em}
+.hint-box{
+  display:none;gap:9px;align-items:flex-start;margin-top:13px;padding:11px 13px;border-radius:12px;
+  border:1px dashed rgba(255,200,87,.34);background:rgba(255,200,87,.06);color:#ffe6ad;
+  font-size:13px;line-height:1.72;
+}
+.hint-box.show{display:flex;animation:resultIn .25s ease both}
+.hint-box .ic{width:16px;height:16px;flex:none;color:var(--gold);margin-top:3px}
+.options{display:grid;gap:9px;margin-top:17px}
+.opt{
+  position:relative;display:flex;align-items:flex-start;gap:11px;width:100%;padding:12px 14px;border-radius:14px;
+  border:1px solid rgba(137,176,226,.16);background:rgba(255,255,255,.026);text-align:left;
+  color:#d7e6f9;font-size:14.5px;line-height:1.65;min-height:50px;
+  transition:border-color .18s,background .18s,transform .18s,box-shadow .18s,color .18s;
+}
+.opt:hover:not(:disabled){border-color:rgba(108,225,255,.48);background:rgba(68,200,255,.065);transform:translateY(-1px);color:#f0fbff}
+.opt:active:not(:disabled){transform:translateY(0)}
+.opt:disabled{cursor:default;opacity:1}
+.opt-key{
+  width:26px;height:26px;flex:none;border-radius:9px;display:grid;place-items:center;margin-top:1px;
+  background:rgba(255,255,255,.07);color:var(--muted);font-family:var(--font-mono);font-size:11px;font-weight:700;line-height:1;
+  transition:background .18s,color .18s;
+}
+.opt-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.opt.selected{border-color:rgba(72,230,255,.66);background:rgba(67,218,255,.09);color:#f3fdff;box-shadow:0 0 0 1px rgba(72,230,255,.14),inset 0 0 24px rgba(72,230,255,.035)}
+.opt.selected .opt-key{background:linear-gradient(135deg,#80f4ff,#6f97ff);color:#04101f}
+.opt.correct{border-color:rgba(95,242,179,.72);background:rgba(70,220,160,.10);color:#edfff8;box-shadow:inset 0 0 24px rgba(70,220,160,.035)}
+.opt.correct .opt-key{background:var(--green);color:#042015}
+.opt.wrong{border-color:rgba(255,104,134,.74);background:rgba(255,90,120,.10);color:#ffe9ee;box-shadow:inset 0 0 24px rgba(255,90,120,.035)}
+.opt.wrong .opt-key{background:var(--red);color:#2a0710}
+.opt.dim{opacity:.56}
+.opt.correct.dim{opacity:1}
+.result{
+  margin-top:15px;padding:14px 15px;border-radius:14px;border:1px solid transparent;animation:resultIn .3s var(--ease) both;
+}
+.result.ok{background:rgba(80,230,170,.07);border-color:rgba(80,230,170,.34)}
+.result.bad{background:rgba(255,90,125,.065);border-color:rgba(255,90,125,.34)}
+.result-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;font-size:14.5px;line-height:1.4;margin-bottom:7px}
+.result.ok .result-head{color:var(--green)}
+.result.bad .result-head{color:var(--red)}
+.result-head .ic{width:19px;height:19px}
+.result-sub{font-size:11.5px;color:var(--muted);font-weight:500;margin-left:2px}
+.ans-mark{margin-left:auto;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);font-weight:500;white-space:nowrap}
+.explain{margin:0;color:#c6d8ef;font-size:13.5px;line-height:1.82}
+.explain b{color:#f1fbff;font-weight:700}
+.quiz-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:17px}
+.quiz-actions .btn{min-height:46px}
+.quiz-actions .btn-primary{min-width:184px}
+.shortcut-hint{margin-left:auto;color:var(--muted);font-family:var(--font-mono);font-size:10.5px;line-height:1.5;text-align:right}
+.retry-note{color:#ffd58a}
+
+/* ============================================================
+   7. Modals
+   ============================================================ */
+.modal-layer{
+  position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(2,5,12,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  opacity:0;transition:opacity .22s ease;overflow-y:auto;overscroll-behavior:contain;
+}
+.modal-layer.show{opacity:1}
+.modal{
+  position:relative;width:min(560px,100%);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto;
+  padding:30px 30px 26px;border-radius:26px;border:1px solid rgba(125,210,255,.24);
+  background:linear-gradient(160deg,#111d3c,#080e1d 72%);
+  box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.035),0 0 70px rgba(67,180,255,.08);
+  transform:translateY(16px) scale(.97);opacity:.6;transition:transform .28s var(--ease),opacity .24s ease;
+  -webkit-overflow-scrolling:touch;
+}
+.modal-layer.show .modal{transform:none;opacity:1}
+.modal-wide{width:min(760px,100%)}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:10px;z-index:2;background:rgba(255,255,255,.04)}
+.modal-close .ic{width:16px;height:16px}
+.modal-eyebrow{display:block;font-family:var(--font-mono);font-size:10px;font-weight:700;letter-spacing:.18em;color:var(--cyan);margin-bottom:9px;padding-right:38px}
+.modal h2{margin:0 0 8px;font-family:var(--font-display);font-size:clamp(1.7rem,3.4vw,2.15rem);line-height:1.24;letter-spacing:.005em;padding-right:20px}
+.modal-sub{margin:0 0 16px;color:var(--muted);font-size:13.5px;line-height:1.75}
+.modal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.modal-actions .btn{flex:1 1 150px}
+.modal p{color:var(--body);font-size:14px;line-height:1.8}
+.modal-clear{padding-top:32px}
+.clear-modal{text-align:center}
+.clear-modal .modal-eyebrow{padding-right:0}
+.clear-modal h2{padding-right:0}
+.clear-modal .modal-sub{margin-bottom:4px}
+.big-stars{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 4px}
+.big-star{display:inline-grid;place-items:center;color:rgba(255,255,255,.13);animation:pop .45s var(--ease) both;animation-delay:var(--d,0s)}
+.big-star .ic{width:48px;height:48px;stroke-width:1.5}
+.big-star.on{color:var(--gold);filter:drop-shadow(0 0 14px rgba(255,200,87,.4))}
+.big-star.on .ic{fill:currentColor}
+.big-star:not(.on) .ic{fill:rgba(255,255,255,.03)}
+.star-caption{color:var(--muted);font-size:12.5px;margin-bottom:18px}
+.boss-win-badge{
+  display:inline-flex;align-items:center;gap:10px;margin:20px auto 22px;padding:11px 20px;border-radius:16px;
+  border:1px solid rgba(255,200,87,.34);background:rgba(255,200,87,.08);color:var(--gold);
+  font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;font-weight:700;
+  box-shadow:0 0 34px rgba(255,200,87,.1);
+}
+.boss-win-badge .ic{width:25px;height:25px}
+.clear-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:18px 0 0}
+.clear-stats > div,.report-grid > div{
+  padding:12px 10px;border-radius:14px;border:1px solid rgba(137,176,226,.14);background:rgba(255,255,255,.028);
+}
+.clear-stats small,.report-grid small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.04em;margin-bottom:3px}
+.clear-stats b,.report-grid b{display:block;font-family:var(--font-mono);font-size:14px;color:#f2fbff;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+.next-hint{
+  display:flex;align-items:center;justify-content:center;gap:7px;margin-top:17px;padding:10px 12px;border-radius:12px;
+  background:rgba(67,232,255,.05);border:1px solid rgba(67,232,255,.14);color:#a8e9ff;font-size:12.5px;line-height:1.5;
+}
+.next-hint .ic{width:15px;height:15px}
+.clear-modal .modal-actions{justify-content:center}
+.how-list{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:how}
+.how-list li{display:flex;gap:12px;align-items:flex-start;padding:12px 13px;border-radius:14px;border:1px solid rgba(137,176,226,.14);background:rgba(255,255,255,.025);counter-increment:how}
+.how-list li::before{
+  content:counter(how);width:27px;height:27px;flex:none;border-radius:9px;display:grid;place-items:center;
+  background:rgba(67,232,255,.1);border:1px solid rgba(67,232,255,.25);color:var(--cyan);font-family:var(--font-mono);font-size:11px;font-weight:700;
+}
+.how-list b{display:block;font-size:13.5px;color:#effaff;margin-bottom:2px}
+.how-list span{display:block;color:var(--muted);font-size:12.5px;line-height:1.7}
+.how-tip{margin-top:14px;padding:11px 13px;border-radius:12px;background:rgba(255,200,87,.055);border:1px dashed rgba(255,200,87,.28);color:#ffe4a6;font-size:12.5px;line-height:1.7}
+.wrong-list{display:grid;gap:8px;margin-top:16px}
+.wrong-item{
+  display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border-radius:14px;text-align:left;
+  border:1px solid rgba(137,176,226,.14);background:rgba(255,255,255,.026);transition:border-color .2s,background .2s,transform .2s;
+}
+.wrong-item:hover{border-color:rgba(255,104,134,.42);background:rgba(255,90,120,.055);transform:translateX(2px)}
+.wi-badge{
+  width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;
+  background:rgba(255,102,136,.1);border:1px solid rgba(255,102,136,.22);color:#ffb4c4;
+  font-family:var(--font-mono);font-size:10px;font-weight:700;
+}
+.wi-main{flex:1;min-width:0}
+.wi-main b{display:block;font-size:13px;font-weight:600;line-height:1.45;color:#e9f5ff;overflow-wrap:anywhere}
+.wi-main small{display:block;font-size:10.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.wi-state{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:11px;color:#ffb4c4;font-family:var(--font-mono)}
+.wi-state.ok{color:var(--green)}
+.wi-state .ic{width:14px;height:14px}
+.empty-state{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:28px 14px 12px;color:var(--muted)}
+.empty-state .ic{width:42px;height:42px;color:rgba(92,242,168,.6);margin-bottom:4px}
+.empty-state b{font-size:15px;color:#e9f8ff}
+.empty-state p{margin:0;font-size:12.5px;max-width:350px}
+.report{text-align:center}
+.report .modal-eyebrow{padding-right:0}
+.rank-wrap{display:flex;justify-content:center;margin:16px 0 10px}
+.rank-ring{
+  width:124px;height:124px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  border:2px solid var(--gold);background:radial-gradient(circle at 34% 26%,rgba(255,224,140,.22),rgba(54,35,7,.6) 66%);
+  box-shadow:0 0 46px rgba(255,200,87,.24),inset 0 0 28px rgba(255,200,87,.11);animation:pop .5s var(--ease) both;
+}
+.rank-ring span{font-family:var(--font-display);font-size:62px;line-height:1;font-weight:900;color:#fff5d8;text-shadow:0 0 22px rgba(255,200,87,.45)}
+.rank-ring small{font-family:var(--font-mono);font-size:9px;letter-spacing:.2em;color:#ffdf9a;margin-top:4px}
+.rank-ring.rank-S{border-color:#ffe08a;box-shadow:0 0 58px rgba(255,200,87,.35),inset 0 0 28px rgba(255,200,87,.16)}
+.rank-ring.rank-A{border-color:#75f0ff;background:radial-gradient(circle at 34% 26%,rgba(117,240,255,.22),rgba(8,35,55,.62) 66%);box-shadow:0 0 46px rgba(67,232,255,.25),inset 0 0 28px rgba(67,232,255,.1)}
+.rank-ring.rank-A span{color:#e7fdff;text-shadow:0 0 22px rgba(67,232,255,.45)}
+.rank-ring.rank-A small{color:#a5f3ff}
+.rank-ring.rank-B{border-color:#b58aff;background:radial-gradient(circle at 34% 26%,rgba(181,138,255,.22),rgba(31,16,60,.62) 66%)}
+.rank-ring.rank-B span{color:#f5edff;text-shadow:0 0 22px rgba(181,138,255,.45)}
+.rank-ring.rank-B small{color:#d7c2ff}
+.rank-ring.rank-C{border-color:#8fa8c9;background:radial-gradient(circle at 34% 26%,rgba(143,168,201,.2),rgba(15,25,42,.65) 66%);box-shadow:0 0 34px rgba(143,168,201,.16),inset 0 0 24px rgba(143,168,201,.08)}
+.rank-ring.rank-C span{color:#f1f8ff}
+.rank-ring.rank-C small{color:#b9cce5}
+.report h2{padding-right:0}
+.report-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px;text-align:left}
+.report-note{margin-top:14px;padding:10px 12px;border-radius:12px;background:rgba(67,232,255,.05);border:1px solid rgba(67,232,255,.14);color:#b6eaff;font-size:12.5px;line-height:1.7}
+.report .modal-actions{justify-content:center}
+
+/* ============================================================
+   8. Toast, confetti, mobile prompts
+   ============================================================ */
+.toast{
+  position:fixed;left:50%;bottom:28px;z-index:300;max-width:calc(100vw - 32px);
+  padding:11px 18px;border-radius:999px;border:1px solid rgba(110,225,255,.34);
+  background:rgba(9,21,42,.96);color:#eaf9ff;font-size:13px;line-height:1.5;text-align:center;
+  box-shadow:0 18px 50px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .25s,transform .25s var(--ease);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.warn{border-color:rgba(255,200,87,.4);color:#ffe4a6}
+.fx-layer{position:fixed;inset:0;z-index:170;pointer-events:none;overflow:hidden}
+.confetti{position:absolute;top:-22px;width:8px;height:13px;border-radius:2px;animation:confettiFall 2.4s cubic-bezier(.15,.55,.4,1) forwards;will-change:transform,opacity}
+.mobile-tip{
+  position:fixed;left:10px;right:10px;top:calc(70px + env(safe-area-inset-top));z-index:80;
+  display:flex;align-items:center;gap:9px;padding:9px 10px 9px 12px;border-radius:15px;
+  border:1px solid rgba(90,220,255,.34);background:rgba(8,19,39,.96);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:0 14px 38px rgba(0,0,0,.5);animation:screenIn .35s var(--ease) both;
+}
+.mobile-tip > .ic{width:20px;height:20px;color:var(--cyan);flex:none}
+.tip-copy{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.tip-copy b{font-size:11.5px;color:#effaff;font-weight:700}
+.tip-copy span{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tip-open{
+  flex:none;min-height:32px;padding:0 10px;border-radius:9px;border:1px solid rgba(67,232,255,.35);
+  background:rgba(67,232,255,.1);color:#bff6ff;font-size:11px;font-weight:700;white-space:nowrap;
+}
+.tip-close{width:30px;height:30px;flex:none;border-color:transparent;background:transparent;color:var(--muted)}
+.tip-close .ic{width:15px;height:15px}
+.mobile-gate{
+  position:fixed;inset:0;z-index:220;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(2,5,12,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  animation:screenIn .3s ease both;
+}
+.gate-card{
+  width:min(430px,100%);padding:28px 23px 22px;border-radius:26px;text-align:center;
+  border:1px solid rgba(100,220,255,.3);background:linear-gradient(160deg,#14264a,#070d1a 74%);
+  box-shadow:0 32px 90px rgba(0,0,0,.65),0 0 60px rgba(67,180,255,.08);
+}
+.gate-icon{
+  width:64px;height:64px;margin:0 auto 13px;border-radius:20px;display:grid;place-items:center;
+  color:var(--cyan);border:1px solid rgba(67,232,255,.3);background:rgba(67,232,255,.08);
+  box-shadow:0 0 34px rgba(67,232,255,.14);
+}
+.gate-icon .ic{width:32px;height:32px}
+.gate-eyebrow{display:block;font-family:var(--font-mono);font-size:9.5px;letter-spacing:.18em;color:var(--cyan);margin-bottom:8px}
+.gate-card h2{margin:0 0 9px;font-family:var(--font-display);font-size:1.7rem;line-height:1.28}
+.gate-card p{margin:0 0 14px;color:var(--body);font-size:13px;line-height:1.75}
+.gate-menu{
+  margin:0 0 16px;padding:11px 12px;border-radius:13px;border:1px dashed rgba(255,200,87,.32);
+  background:rgba(255,200,87,.055);color:#ffe3a3;font-size:12px;line-height:1.75;text-align:left;
+}
+.gate-menu b{color:var(--gold)}
+.gate-menu span{
+  display:inline-block;padding:1px 6px;border-radius:6px;background:rgba(255,200,87,.14);
+  color:#fff2cf;font-family:var(--font-mono);font-weight:700;
+}
+.gate-btn{width:100%;margin-bottom:10px}
+.gate-stay{font-size:12px;color:var(--muted)}
+.gate-note{margin-top:10px!important;margin-bottom:0!important;font-size:10.5px!important;color:var(--muted)!important}
+
+/* ============================================================
+   9. Responsive
+   ============================================================ */
+@media (max-width:1120px){
+  .hero{grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:22px;min-height:540px}
+  .hero h1{font-size:clamp(2.9rem,6.6vw,4.9rem)}
+  .orbit-1{width:280px;height:280px}
+  .orbit-2{width:366px;height:366px}
+  .core{width:clamp(205px,24vw,258px)}
+  .hero-visual{min-height:430px}
+  .chapter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chapter-card{min-height:224px}
+}
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;gap:10px;padding-top:42px;min-height:auto}
+  .hero-copy{max-width:760px}
+  .hero h1{font-size:clamp(3rem,9vw,5.1rem)}
+  .hero-sub{max-width:660px}
+  .hero-visual{min-height:345px;margin-top:2px}
+  .orbit-1{width:250px;height:250px}
+  .orbit-2{width:326px;height:326px}
+  .core{width:clamp(185px,28vw,225px)}
+  .chip-a{left:6%}.chip-b{right:6%}
+  .float-chip{padding:8px 10px}
+  .level-layout{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static;min-width:0;width:100%;max-width:100%;padding:11px 11px 10px;border-radius:18px}
+  .rail-head{padding:0 2px 9px}
+  .node-list{
+    display:flex;width:100%;max-width:100%;min-width:0;gap:8px;overflow-x:auto;padding:1px 1px 4px;scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;
+  }
+  .node-list::-webkit-scrollbar{height:4px}
+  .node-btn{
+    flex:0 0 auto;width:auto;min-width:184px;max-width:250px;background:rgba(255,255,255,.028);
+    border-color:rgba(255,255,255,.045);scroll-snap-align:start;
+  }
+  .node-btn.active{border-color:var(--accent);box-shadow:none}
+  .node-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stage{scroll-margin-top:78px}
+  .level-top{margin-bottom:14px}
+}
+@media (max-width:720px){
+  .chapter-grid{grid-template-columns:1fr}
+  .chapter-card{min-height:196px}
+  .cc-title{margin-top:19px;font-size:1.28rem}
+  .cc-glyph{font-size:6rem;bottom:30px}
+  .part-head{grid-template-columns:1fr;gap:10px;align-items:start}
+  .part-act{justify-self:start;margin-top:0}
+  .part-progress{max-width:100%}
+  .boss-card{flex-wrap:wrap;padding:18px 18px;gap:14px}
+  .boss-info{flex:1 1 calc(100% - 80px)}
+  .boss-btn{flex:1 1 100%}
+  .hero h1{font-size:clamp(2.7rem,12.5vw,4.1rem);margin:19px 0 18px}
+  .hero-cta{gap:10px}
+  .hero-cta .btn-primary{flex:1 1 auto}
+  .hero-metrics{gap:24px;margin-top:26px}
+  .hero-steps{gap:7px 16px;font-size:11.5px}
+  .mobile-tip{top:calc(62px + env(safe-area-inset-top))}
+  .level-left{gap:10px;align-items:flex-start}
+  .level-left .back-btn{padding:0 10px}
+  .level-progress-box{flex:1 1 100%;min-width:0}
+  .k-card,.q-card{border-radius:20px}
+  .card-kicker{letter-spacing:.13em}
+  .formula{font-size:13px;margin:10px 0}
+  .q-text{font-size:1.04rem;line-height:1.68}
+  .opt{font-size:14px;padding:12px 12px;gap:10px}
+  .quiz-actions .btn-primary{flex:1 1 auto}
+  .shortcut-hint{display:none}
+  .modal{padding:26px 20px 22px;border-radius:22px}
+  .clear-stats,.report-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .clear-stats > div,.report-grid > div{padding:10px 5px}
+  .clear-stats b,.report-grid b{font-size:12px}
+  .clear-stats small,.report-grid small{font-size:9.5px}
+  .big-star .ic{width:42px;height:42px}
+  .modal-actions .btn{flex:1 1 100%}
+}
+@media (max-width:560px){
+  .shell{width:calc(100% - 28px)}
+  .topbar-inner{height:62px;gap:8px}
+  .brand{gap:8px}
+  .brand-mark{width:34px;height:34px;border-radius:11px}
+  .brand-text b{font-size:17px}
+  .brand-text small{display:none}
+  .top-stats{gap:5px}
+  .stat-chip{height:34px;padding:0 8px;gap:4px;font-size:12px;border-radius:10px}
+  .stat-chip small{display:none}
+  .stat-chip .ic{width:14px;height:14px}
+  .icon-btn{width:34px;height:34px;border-radius:10px}
+  .solved-chip{display:none}
+  .hero{padding-top:31px;gap:4px}
+  .eyebrow{font-size:11px;padding:7px 11px}
+  .hero h1{font-size:clamp(2.55rem,12.8vw,3.6rem);letter-spacing:-.03em;margin:17px 0 16px}
+  .hero-sub{font-size:14px;line-height:1.85}
+  .hero-cta{margin-top:24px}
+  .hero-cta .btn-primary{min-height:50px;font-size:14.5px;width:100%;flex-basis:100%}
+  .hero-cta .btn-ghost{min-height:42px;padding:0 14px;font-size:13px}
+  .hero-cta .text-btn{margin-left:auto;font-size:12px}
+  .hero-metrics{gap:22px;margin-top:23px}
+  .hero-metrics b{font-size:22px}
+  .hero-visual{min-height:300px;margin-top:6px}
+  .orbit-1{width:216px;height:216px}
+  .orbit-2{width:282px;height:282px}
+  .orb{width:32px;height:32px;border-radius:10px;font-size:11px;top:-15px}
+  .orbit-2 .orb{bottom:-15px}
+  .core{width:174px;padding:8px}
+  .core-in b{font-size:3.5rem}
+  .core-in small{font-size:8.5px}
+  .core-in span{font-size:10px}
+  .float-chip{display:none}
+  .map-head{margin-top:28px}
+  .map-note{font-size:11.5px}
+  .part-block{margin-top:42px}
+  .part-head{margin-bottom:14px}
+  .part-title-row h2{font-size:1.85rem}
+  .part-title-row p{font-size:12.5px}
+  .chapter-card{padding:18px 17px 15px;border-radius:18px;min-height:186px}
+  .chapter-card::after{left:17px;right:17px}
+  .cc-title{font-size:1.25rem}
+  .cc-desc{font-size:12px}
+  .cc-glyph{font-size:5.4rem}
+  .boss-card{border-radius:18px}
+  .home-footer{margin-top:44px;font-size:11.5px}
+  .level-top{gap:12px}
+  .level-left{flex:1 1 100%;align-items:center;flex-wrap:wrap}
+  .level-left .back-btn{order:1}
+  .level-title-wrap{order:3;flex:1 1 100%;padding-left:1px}
+  .level-title-wrap h2{font-size:1.42rem}
+  .level-kicker{font-size:9px}
+  .level-progress-box{flex:1 1 100%}
+  .rail{border-radius:16px;margin-inline:-2px}
+  .node-btn{min-width:165px;min-height:44px;padding:8px 8px}
+  .node-name{font-size:12px}
+  .k-card,.q-card{padding:19px 16px 18px;border-radius:18px}
+  .k-body{font-size:14px;line-height:1.85}
+  .kp-list li{padding-left:17px}
+  .q-text{font-size:1.02rem}
+  .hint-btn{min-height:32px;padding:0 9px;font-size:11.5px}
+  .opt{font-size:13.6px;padding:11px 11px;border-radius:12px;min-height:49px}
+  .opt-key{width:24px;height:24px;border-radius:8px;font-size:10.5px}
+  .result{padding:13px 12px}
+  .explain{font-size:13px}
+  .quiz-actions{gap:8px}
+  .quiz-actions .btn{font-size:13.5px;min-height:46px;padding:0 14px}
+  .modal-layer{padding:12px;align-items:flex-end}
+  .modal{max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:22px 22px 18px 18px;padding:25px 17px 20px;width:100%}
+  .modal-clear{padding-top:28px}
+  .modal h2{font-size:1.65rem}
+  .clear-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .report-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .report-grid > div{padding:11px 8px}
+  .wrong-item{padding:10px 9px;gap:8px}
+  .wi-badge{width:31px;height:31px;font-size:9px}
+  .wi-main b{font-size:12.5px}
+  .wi-state{font-size:10px}
+  .mobile-tip{left:8px;right:8px;padding:8px 8px 8px 10px;gap:7px}
+  .tip-copy span{font-size:10px}
+  .tip-open{font-size:10.5px;padding:0 8px}
+  .gate-card{padding:25px 19px 20px}
+  .gate-card h2{font-size:1.52rem}
+  .toast{bottom:18px;font-size:12.5px;width:max-content;max-width:calc(100vw - 24px)}
+  .fx-layer{z-index:170}
+}
+@media (max-width:380px){
+  .stat-chip{padding:0 7px;font-size:11px}
+  .stat-chip .ic{width:13px;height:13px}
+  .xp-chip small{display:none}
+  .streak-chip{display:none}
+  .hero h1{font-size:2.42rem}
+  .node-btn{min-width:150px}
+  .q-badge{display:none}
+}
+@media (hover:none){
+  .chapter-card:hover,.btn:hover,.opt:hover:not(:disabled),.wrong-item:hover{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .orbit,.visual-halo,.float-chip,.bg-glow::before,.bg-glow::after{animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4-2 5-2 8 0 1.5 1 2.5 2 2.5s2-1 2-2.5c2 1.5 3 3.5 3 5.5a5 5 0 0 1-10 0c0-3 2-5 3-7 1 1 2 0 2-6.5Z"/><path d="M12 21a3 3 0 0 0 3-3c0-1.5-1-2.5-3-3.5-1 1.5-3 2-3 3.5a3 3 0 0 0 3 3Z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7 7 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m16 9 5 6m0-6-5 6"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 13v4m-4 4h8m-6-4h4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5Z"/><path d="M4 19a2 2 0 0 1 2-2h13M8 7h7"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6l3 3M21 3v6h-6"/><path d="M21 12a9 9 0 0 1-15 6l-3-3M3 21v-6h6"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M12 3a6 6 0 0 0-4 10c1 .8 1.5 1.6 1.5 3h5c0-1.4.5-2.2 1.5-3a6 6 0 0 0-4-10Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3 7.5 8 9 5-1.5 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 8 4.5 3L12 4l4.5 7L21 8l-2 11H5L3 8Z"/><path d="M6 15h12"/></symbol>
+</svg>
+
+<canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner shell">
+    <button type="button" class="brand" data-action="home" aria-label="返回关卡地图">
+      <span class="brand-mark"><svg class="ic" aria-hidden="true"><use href="#i-bolt"></use></svg></span>
+      <span class="brand-text"><b>电路突围</b><small>CIRCUIT QUEST</small></span>
+    </button>
+    <div class="top-stats" aria-label="学习状态">
+      <div class="stat-chip xp-chip" title="经验值：首答对 +10，重试通关 +3，BOSS 更高"><svg class="ic" aria-hidden="true"><use href="#i-bolt"></use></svg><b id="xpVal">0</b><small>XP</small></div>
+      <div class="stat-chip solved-chip" title="已通关考点 / 总题数"><svg class="ic" aria-hidden="true"><use href="#i-target"></use></svg><b id="solvedVal">0/58</b><small>考点</small></div>
+      <div class="stat-chip streak-chip" id="streakChip" title="当前连续首答正确次数"><svg class="ic" aria-hidden="true"><use href="#i-flame"></use></svg><b id="streakVal">0</b><small>连击</small></div>
+      <button type="button" class="icon-btn" id="openBrowserBtn" aria-label="在浏览器中打开" title="在浏览器中打开" hidden><svg class="ic" aria-hidden="true"><use href="#i-external"></use></svg></button>
+      <button type="button" class="icon-btn" id="soundBtn" aria-label="关闭音效" title="音效开关"><svg class="ic" aria-hidden="true"><use href="#i-volume"></use></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="homeScreen" class="screen active" aria-label="关卡地图">
+    <div class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span>电路分析基础 · 期末闯关复习</div>
+          <h1><span class="line">把公式，</span><span class="line">变成<span class="grad">战力</span>。</span></h1>
+          <p class="hero-sub">14 个关卡、55 个考点、58 道题，全部装进一场可以存档的电路闯关。先看知识芯片，再实战检测；答对拿 XP，打穿 BOSS 拿星章。</p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary" id="heroCta" data-action="heroCta"><span id="heroCtaLabel">开始闯关</span><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+            <button type="button" class="btn btn-ghost" data-action="wrongbook"><svg class="ic" aria-hidden="true"><use href="#i-book"></use></svg>错题本 <span class="mini-badge" id="wrongCount">0</span></button>
+            <button type="button" class="text-btn" data-action="howto">怎么玩？</button>
+          </div>
+          <div class="hero-metrics">
+            <div><small>已通关</small><b><span id="heroSolved">0</span><em>/ 58</em></b></div>
+            <div><small>首答正确率</small><b id="heroAcc">—</b></div>
+            <div><small>最高连击</small><b id="heroStreak">0</b></div>
+          </div>
+          <div class="hero-steps" aria-hidden="true">
+            <span><b>1</b> 翻知识芯片</span>
+            <span><b>2</b> 答对考点题</span>
+            <span><b>3</b> 攒星打 BOSS</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-halo"></div>
+          <div class="orbit orbit-1"><span class="orb">R</span></div>
+          <div class="orbit orbit-2"><span class="orb">jω</span></div>
+          <div class="core" id="coreRing" style="--p:0">
+            <div class="core-in">
+              <small>通关能量</small>
+              <b id="corePercent">0%</b>
+              <span id="coreFraction">0 / 58</span>
+            </div>
+          </div>
+          <div class="float-chip chip-a">
+            <svg class="ic" aria-hidden="true"><use href="#i-target"></use></svg>
+            <div><b>戴维南等效</b><small>Uoc · Req · Isc</small></div>
+          </div>
+          <div class="float-chip chip-b">
+            <svg class="ic" aria-hidden="true"><use href="#i-bolt"></use></svg>
+            <div><b>三要素法</b><small>f(0+) · f∞ · τ</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-section" aria-label="关卡选择">
+        <div class="map-head">
+          <div>
+            <span class="section-eyebrow">CHOOSE YOUR BATTLEFIELD</span>
+            <h2>选择你的战场</h2>
+          </div>
+          <p class="map-note"><span class="legend-star"><svg class="ic" style="width:14px;height:14px;fill:currentColor" aria-hidden="true"><use href="#i-star"></use></svg></span>每关首答正确率 ≥ 90% 可拿 3★</p>
+        </div>
+        <div id="partsContainer"></div>
+      </section>
+
+      <footer class="home-footer">
+        <div class="footer-left"><svg class="ic" aria-hidden="true"><use href="#i-shield"></use></svg><span>进度与错题仅保存在<b>本机浏览器</b>，不会上传。共 <b>55</b> 个考点题 + <b>3</b> 道阶段 BOSS。</span></div>
+        <button type="button" class="text-btn" id="resetAllBtn" data-action="resetall">重置全部进度</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- LEVEL (rendered by JS) -->
+  <section id="levelScreen" class="screen" aria-label="关卡内容"></section>
+</main>
+
+<div id="modalRoot"></div>
+<div id="fxLayer" class="fx-layer" aria-hidden="true"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- Compact mobile browser prompt -->
+<div class="mobile-tip" id="mobileTip" role="note" hidden>
+  <svg class="ic" aria-hidden="true"><use href="#i-tablet"></use></svg>
+  <div class="tip-copy"><b>手机端提示</b><span>建议在系统浏览器中全屏打开，进度更稳</span></div>
+  <button type="button" class="tip-open" id="tipOpenBtn">浏览器打开</button>
+  <button type="button" class="icon-btn tip-close" id="tipCloseBtn" aria-label="关闭提示"><svg class="ic" aria-hidden="true"><use href="#i-x"></use></svg></button>
+</div>
+
+<!-- In-app browser gate -->
+<div class="mobile-gate" id="mobileGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <div class="gate-card">
+    <div class="gate-icon"><svg class="ic" aria-hidden="true"><use href="#i-tablet"></use></svg></div>
+    <span class="gate-eyebrow">移动端体验提示</span>
+    <h2 id="gateTitle">在浏览器里，进度更稳</h2>
+    <p id="gateText">检测到当前可能在应用内浏览器中打开。内置浏览器可能限制全屏、音效或本地存档，建议切换到系统浏览器。</p>
+    <div class="gate-menu"><b>微信 / QQ 用户：</b>点右上角 <span>···</span> → 选择「在浏览器打开」。</div>
+    <button type="button" class="btn btn-primary gate-btn" id="gateOpenBtn">尝试在浏览器中打开 <svg class="ic" aria-hidden="true"><use href="#i-external"></use></svg></button>
+    <button type="button" class="text-btn gate-stay" id="gateStayBtn">先在这里继续</button>
+    <p class="gate-note">若按钮没有反应，请直接使用右上角菜单；进度会自动保存。</p>
+  </div>
+</div>
+
+<script>
+// 第一部分：电阻电路分析（22 个考点 + 1 道 BOSS）
+const PART1 = {
+  id: 'part1',
+  act: 'ACT I',
+  kicker: '第一部分 · 电阻电路分析',
+  title: '电阻宇宙',
+  subtitle: '从参考方向出发，用方程与定理击穿每一张电阻网络。',
+  accent: '#43e8ff',
+  accent2: '#6c7bff',
+  chapters: [
+    {
+      id: 'ch1', no: 1, glyph: 'Ω', title: '电路模型与基本定律',
+      tagline: '模型、参考方向、功率、受控源、KCL 与 KVL',
+      nodes: [
+        {
+          id: 'n1-1', title: '电路模型与集总参数', tag: '核心概念',
+          summary: `
+            <p><b class="hl">电路模型</b>：用理想元件（R、L、C、独立源、受控源）连接成的图，近似表征实际电路的主要电磁特性。</p>
+            <ul class="kp-list">
+              <li><b class="hl">集总参数条件</b>：电路几何尺寸 d 远小于工作频率对应的电磁波波长 λ = c/f，工程上常按 d ≪ λ/10 量级判断。</li>
+              <li>满足条件时，每一瞬间各点电压、电流可视为同时确定，电路可用常微分方程描述。</li>
+              <li>不满足时需用分布参数模型，例如高频传输线、长距离输电线路。</li>
+            </ul>
+            <div class="formula">d ≪ λ = c / f　（c 为光速）</div>
+          `,
+          hint: '看频率：频率越高，波长越短，尺寸相对变大，越容易不满足集总条件。',
+          q: '关于集总参数电路，下列判断正确的是？',
+          options: [
+            '只要电路尺寸小于 1 m，在任何频率下都是集总参数电路',
+            '工作频率越高，波长越短，越需要考虑分布参数效应',
+            '集总参数电路中，各点电压电流在同一瞬间可以互不相同且无需同时确定',
+            '集总参数模型只适用于直流电路'
+          ],
+          answer: 1,
+          explain: '集总参数的前提是尺寸远小于波长 λ=c/f。频率升高 → 波长变短 → 尺寸相对变大，分布效应显著。集总电路各点电压电流在每一瞬间同时确定，也可用于交流稳态，不限于直流。'
+        },
+        {
+          id: 'n1-2', title: '参考方向与关联 / 非关联', tag: '符号约定',
+          summary: `
+            <p>电流参考方向用箭头表示，电压参考方向用“+ / −”表示，二者都是人为选定的。</p>
+            <ul class="kp-list">
+              <li><b class="hl">关联参考方向</b>：电流从电压“+”端流入。</li>
+              <li><b class="hl">非关联参考方向</b>：电流从电压“+”端流出。</li>
+              <li>若计算结果为正，实际方向与参考方向相同；为负则相反。</li>
+            </ul>
+          `,
+          hint: '先看电流从哪一端流入：从“+”端进 = 关联。',
+          q: '某元件电压 u=5 V（上+、下−），电流 i=2 A 从上端流入。关于其参考方向与功率，正确的是？',
+          options: [
+            '关联参考方向，吸收功率 10 W',
+            '非关联参考方向，吸收功率 10 W',
+            '关联参考方向，发出功率 10 W',
+            '非关联参考方向，发出功率 10 W'
+          ],
+          answer: 0,
+          explain: '电流从电压“+”端（上端）流入，因此 u、i 为关联参考方向。关联方向下 P=ui=5×2=10 W>0，元件吸收功率。'
+        },
+        {
+          id: 'n1-3', title: '电功率与电能计算', tag: '核心公式',
+          summary: `
+            <div class="formula">关联方向：p = ui　（吸收功率）</div>
+            <ul class="kp-list">
+              <li>p &gt; 0：实际吸收/消耗功率；p &lt; 0：实际发出功率。</li>
+              <li>非关联方向：p = −ui 才是吸收功率。</li>
+              <li>电能：w(t) = ∫<sub>t₀</sub><sup>t</sup> p dτ，单位 J；吸收功率可正可负。</li>
+            </ul>
+          `,
+          hint: '先判关联，再用 p=ui；负的吸收功率就是“在发出功率”。',
+          q: '某元件 u、i 取关联参考方向，u=6 V，i=−2 A，持续时间 5 s。该元件吸收的功率与电能分别为？',
+          options: [
+            '−12 W，−60 J（实际发出 12 W）',
+            '12 W，60 J（吸收 12 W）',
+            '−12 W，60 J',
+            '12 W，−60 J'
+          ],
+          answer: 0,
+          explain: 'P=ui=6×(−2)=−12 W，为负说明实际向外发出 12 W。W=Pt=−12×5=−60 J，即吸收电能为负、实际发出 60 J。'
+        },
+        {
+          id: 'n1-4', title: '电阻、独立源与四种受控源', tag: '元件家族',
+          summary: `
+            <ul class="kp-list">
+              <li><b class="hl">电阻</b>：关联方向 u=Ri，P=i²R=u²/R，耗能元件。</li>
+              <li><b class="hl">独立电压源</b>：端电压恒为 Us，电流由外电路决定；<b class="hl">独立电流源</b>：电流恒为 Is，端电压由外电路决定。</li>
+              <li><b class="hl">受控源</b>（菱形符号）：VCVS：u=μu₁；VCCS：i=gu₁；CCVS：u=ri₁；CCCS：i=βi₁。</li>
+              <li>系数单位：μ、β 无量纲，g 为 S，r 为 Ω。</li>
+            </ul>
+          `,
+          hint: 'VCCS = Voltage-Controlled Current Source：输入是电压，输出是电流，系数 g 的单位是西门子 S。',
+          q: '下列关系式中，表示电压控制电流源（VCCS）的是？',
+          options: [
+            'u₂ = μu₁',
+            'i₂ = g u₁',
+            'u₂ = r i₁',
+            'i₂ = β i₁'
+          ],
+          answer: 1,
+          explain: 'VCCS 是“压控流源”：用输入电压 u₁ 控制输出电流 i₂，i₂=g u₁，g 为转移电导，单位 S。A 是 VCVS，C 是 CCVS，D 是 CCCS。'
+        },
+        {
+          id: 'n1-5', title: '基尔霍夫定律 KCL 与 KVL', tag: '基本定律',
+          summary: `
+            <ul class="kp-list">
+              <li><b class="hl">KCL</b>：任一节点（或闭合面）上，流入电流之和 = 流出电流之和，即 Σi=0。</li>
+              <li><b class="hl">KVL</b>：沿任一闭合回路，电压降代数和为 0，即 Σu=0。</li>
+              <li>KCL 体现电荷守恒，KVL 体现能量守恒与电位单值性；两者均与元件性质无关。</li>
+            </ul>
+          `,
+          hint: 'KCL 只数电流：流入 = 流出，别把电压混进来。',
+          q: '某节点有 3 A、2 A 两个电流流入，有 1 A 和 i 两个电流流出。则 i 等于？',
+          options: ['2 A', '4 A', '5 A', '6 A'],
+          answer: 1,
+          explain: '由 KCL：流入之和 = 流出之和，3+2=1+i，得 i=4 A。也可列 Σi=0：3+2−1−i=0。'
+        }
+      ]
+    },
+    {
+      id: 'ch2', no: 2, glyph: '⇄', title: '等效变换',
+      tagline: '串并联、Y–Δ、电源互换、含受控源输入电阻',
+      nodes: [
+        {
+          id: 'n2-1', title: '电阻串并联与分压 / 分流', tag: '等效化简',
+          summary: `
+            <ul class="kp-list">
+              <li><b class="hl">串联</b>：电流相同，R<sub>eq</sub>=R₁+R₂+…；分压 U<sub>k</sub>=(R<sub>k</sub>/R<sub>eq</sub>)U。</li>
+              <li><b class="hl">并联</b>：电压相同，G<sub>eq</sub>=G₁+G₂+…；两电阻 R<sub>eq</sub>=R₁R₂/(R₁+R₂)。</li>
+              <li>两电阻分流：I₁=[R₂/(R₁+R₂)]I，电阻越小分得电流越大。</li>
+            </ul>
+          `,
+          hint: '并联先求等效电阻 6∥3，再用“大电阻分小电流”。',
+          q: '6 Ω 与 3 Ω 电阻并联，端口总电流为 6 A。等效电阻和流过 6 Ω 电阻的电流分别为？',
+          options: ['2 Ω，4 A', '2 Ω，2 A', '9 Ω，2 A', '4.5 Ω，4 A'],
+          answer: 1,
+          explain: '并联等效：6∥3=6×3/(6+3)=2 Ω。分流：I₆=I×R₃/(R₆+R₃)=6×3/9=2 A，6 Ω 较大，分得电流较小。'
+        },
+        {
+          id: 'n2-2', title: 'Y–Δ 等效变换', tag: '三端网络',
+          summary: `
+            <p>Y 形（星形）与 Δ 形（三角形）三端网络可在外特性上互相等效。</p>
+            <div class="formula">Δ→Y：R<sub>Y</sub> = 相邻两 Δ 电阻之积 /（三个 Δ 电阻之和）</div>
+            <div class="formula">Y→Δ：R<sub>Δ</sub> =（两两乘积之和）/ 对面那一个 Y 电阻</div>
+            <ul class="kp-list"><li>三个电阻相等时：R<sub>Δ</sub> = 3R<sub>Y</sub>，即 Δ→Y 除以 3，Y→Δ 乘以 3。</li></ul>
+          `,
+          hint: '对称情况最好记：Δ 变 Y 除以 3；Y 变 Δ 乘以 3。',
+          q: '三个 6 Ω 电阻接成对称 Y 形，若要等效变换为对称 Δ 形，每个 Δ 电阻应为？',
+          options: ['2 Ω', '6 Ω', '18 Ω', '12 Ω'],
+          answer: 2,
+          explain: '对称时 RΔ=3RY，因此 3×6=18 Ω。反之 Δ→Y 为 6/3=2 Ω。'
+        },
+        {
+          id: 'n2-3', title: '实际电源的等效变换', tag: '端口等效',
+          summary: `
+            <div class="formula">Us（串 Rs） ⇄ Is（并 Rs），Is = Us / Rs</div>
+            <ul class="kp-list">
+              <li>等效只针对外电路端口特性，内部并不等效。</li>
+              <li>电流源箭头指向原电压源“+”端所接的节点。</li>
+              <li>理想电压源（Rs=0）无电流源等效；理想电流源（Rs=∞）无电压源等效。</li>
+            </ul>
+          `,
+          hint: '12 V 串 4 Ω → 电流 3 A 并 4 Ω；箭头朝“+”端节点。',
+          q: '实际电压源 Us=12 V、串联内阻 Rs=4 Ω。其等效实际电流源为？',
+          options: [
+            '3 A 电流源并联 4 Ω，箭头向上（指向原“+”端节点）',
+            '3 A 电流源并联 4 Ω，箭头向下',
+            '48 A 电流源并联 4 Ω，箭头向上',
+            '3 A 电流源串联 4 Ω，箭头向上'
+          ],
+          answer: 0,
+          explain: 'Is=Us/Rs=12/4=3 A，内阻仍为 4 Ω 但改为并联；电流源箭头指向原电压源“+”端，保证外特性一致。'
+        },
+        {
+          id: 'n2-4', title: '含受控源电路的输入电阻', tag: '测试源法',
+          summary: `
+            <ul class="kp-list">
+              <li><b class="hl">输入电阻</b> R<sub>in</sub>=u/i：u、i 对端口取关联参考方向（i 从 + 端流入网络）；加测试电压 u，求流入电流 i。</li>
+              <li>独立源置零：电压源短路（0 V），电流源开路（0 A）。</li>
+              <li><b class="hl">受控源保留</b>；受控源可能使 R<sub>in</sub> 为负，甚至为 0 或 ∞。</li>
+              <li>若网络含独立源，求等效内阻也要先将其置零；开路/短路法可用于含源单口。</li>
+            </ul>
+          `,
+          hint: '设端口电压为 u。对端口上端列 KCL：2 Ω 支路电流 u/2 和受控源电流 0.25u 都从上端流出，因此从外电路流入上端的端口电流 i = u/2 + 0.25u。',
+          q: `不含独立源的一端口网络由以下两部分并联组成，接在端口上、下端子之间：① 2 Ω 电阻；② 压控电流源，其电流为 0.25u（u 为端口电压，单位为 V，电流单位为 A，即转移电导为 0.25 S），方向由端口上端流向下端。端口电压 u 的参考极性为上+、下−；端口电流 i 的参考方向为从端口上端流入网络（与 u 关联，即从 + 端流入）。求该一端口的输入电阻 R<sub>in</sub>=u/i。
+            <svg viewBox="0 0 620 300" width="100%" style="display:block;width:100%;max-width:540px;height:auto;margin:14px auto 2px;background:rgba(5,10,22,.55);border:1px solid rgba(120,180,255,.22);border-radius:16px" role="img" aria-label="一端口电路：2Ω电阻与压控电流源并联，端口电压u上正下负，电流i从上端流入">
+              <defs>
+                <marker id="ah-gold" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffc857"/></marker>
+                <marker id="ah-pink" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#ff73d9"/></marker>
+              </defs>
+              <g fill="none" stroke="#9fd4ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M80 70 H540"/>
+                <path d="M80 230 H540"/>
+                <path d="M250 70 V92"/>
+                <path d="M250 208 V230"/>
+                <path d="M450 70 V112"/>
+                <path d="M450 188 V230"/>
+              </g>
+              <circle cx="80" cy="70" r="5" fill="#0a1220" stroke="#9fd4ff" stroke-width="3"/>
+              <circle cx="80" cy="230" r="5" fill="#0a1220" stroke="#9fd4ff" stroke-width="3"/>
+              <g stroke="#ffc857" stroke-width="2" fill="none">
+                <line x1="45" y1="74" x2="72" y2="70" stroke-dasharray="4 5" opacity=".65"/>
+                <line x1="45" y1="226" x2="72" y2="230" stroke-dasharray="4 5" opacity=".65"/>
+                <line x1="45" y1="82" x2="45" y2="218" marker-start="url(#ah-gold)" marker-end="url(#ah-gold)"/>
+              </g>
+              <text x="26" y="158" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="28" font-weight="700" fill="#ffc857">u</text>
+              <text x="62" y="58" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="30" font-weight="700" fill="#ffc857">+</text>
+              <text x="62" y="254" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="30" font-weight="700" fill="#ffc857">−</text>
+              <line x1="94" y1="70" x2="146" y2="70" stroke="#ffc857" stroke-width="4" marker-end="url(#ah-gold)"/>
+              <text x="118" y="58" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="26" font-weight="700" fill="#ffc857">i</text>
+              <path d="M250 92 L236 100 L264 114 L236 128 L264 142 L236 156 L264 170 L236 184 L264 198 L250 208" fill="none" stroke="#43e8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="198" y="158" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="700" fill="#eaf6ff">2 Ω</text>
+              <path d="M450 112 L488 150 L450 188 L412 150 Z" fill="rgba(255,115,217,.08)" stroke="#ff73d9" stroke-width="3" stroke-linejoin="round"/>
+              <line x1="450" y1="126" x2="450" y2="166" stroke="#ff73d9" stroke-width="3" marker-end="url(#ah-pink)"/>
+              <text x="500" y="158" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="700" fill="#eaf6ff">0.25u</text>
+            </svg>`,
+          options: ['0.5 Ω', '4/3 Ω', '2 Ω', '4 Ω'],
+          answer: 1,
+          explain: '端口电流 i 的参考方向为从端口上端流入网络，与 u 关联。从外电路流入端口上端的电流 i 等于流出上端的两条支路电流之和，i=u/2+0.25u=0.75u，所以 R_in=u/i=1/0.75=4/3 Ω。受控源必须保留；若误把它置零会得到 2 Ω。若把 i 的参考方向反过来，结果会变为 −4/3 Ω。'
+        }
+      ]
+    },
+    {
+      id: 'ch3', no: 3, glyph: '∑', title: '电路的一般分析方法',
+      tagline: '支路电流、网孔 / 回路、节点电压、独立方程数',
+      nodes: [
+        {
+          id: 'n3-1', title: '支路电流法', tag: '方程法',
+          summary: `
+            <ul class="kp-list">
+              <li>以 b 条支路电流为未知量，列 n−1 个独立 KCL、b−n+1 个独立 KVL，再代入支路 VCR。</li>
+              <li>共 b 个独立方程，可解 b 个支路电流。</li>
+              <li>含电流源支路：电流已知，可少设一个未知量，相应少列一个方程。</li>
+              <li>网孔法、节点法是它的“降维”版本。</li>
+            </ul>
+          `,
+          hint: '直接套公式：KCL n−1，KVL b−n+1。',
+          q: '某连通平面电路有 n=3 个节点、b=5 条支路。用支路电流法列独立方程时，独立 KCL 和独立 KVL 方程数分别为？',
+          options: ['2 个、3 个', '3 个、2 个', '2 个、2 个', '3 个、3 个'],
+          answer: 0,
+          explain: '独立 KCL 数 n−1=2；独立 KVL 数 b−n+1=5−3+1=3。两者合计 5=b，正好对应 5 个支路电流未知量。'
+        },
+        {
+          id: 'n3-2', title: '网孔电流法与回路电流法', tag: '回路法',
+          summary: `
+            <ul class="kp-list">
+              <li>以独立回路（常取网孔）电流为未知量，每个回路列一个 KVL 方程；网孔数 = b−n+1。</li>
+              <li>自阻 R<sub>kk</sub> 恒正（本回路全部电阻之和）。</li>
+              <li>互阻 R<sub>kj</sub>：两回路电流在公共支路方向相同取“+”，相反取“−”。</li>
+              <li>右端为沿回路方向的独立电压源电压升之和（升为正、降为负）。</li>
+            </ul>
+            <div class="formula">R<sub>kk</sub>I<sub>k</sub> + Σ<sub>j≠k</sub> R<sub>kj</sub>I<sub>j</sub> = U<sub>sk</sub></div>
+          `,
+          hint: '互阻只看公共支路里两个回路电流是不是“同向而流”。',
+          q: '用网孔电流法时，两个网孔电流在公共支路中的方向相反，该公共电阻上的互阻 R₁₂ 应取？',
+          options: ['正值', '负值', '零', '与自阻相同'],
+          answer: 1,
+          explain: '互阻符号看公共支路中两回路电流方向：同向取正，反向取负。若所有网孔电流都取顺时针，相邻网孔在公共支路通常反向，因此互阻常为负。'
+        },
+        {
+          id: 'n3-3', title: '节点电压法（含受控源）', tag: '节点法',
+          summary: `
+            <ul class="kp-list">
+              <li>选参考节点，其余 n−1 个节点电压为未知量，每个独立节点列 KCL。</li>
+              <li>自电导 G<sub>ii</sub>：连到节点 i 的全部电导之和，恒正。</li>
+              <li>互电导 G<sub>ij</sub>：节点 i、j 间公共电导之和，取负；无直接支路为 0。</li>
+              <li>右端：流入节点 i 的独立电流源电流（流入为正、流出为负）。</li>
+              <li>含受控源：先把控制量用节点电压表示，再把含未知量的项移到方程左边。</li>
+            </ul>
+          `,
+          hint: '互电导 = 公共电导之和再添负号；A、B 之间只有 2 Ω。',
+          q: '节点 A、B 与参考节点之间，A 经 2 Ω 接参考点，A、B 之间经 2 Ω 相连。节点电压方程中，A 方程里 A、B 的互电导 G_AB 为？',
+          options: ['+0.5 S', '−0.5 S', '+2 S', '−2 S'],
+          answer: 1,
+          explain: 'A、B 之间只有 2 Ω，互电导等于“负的公共电导”：G_AB=−1/2=−0.5 S。A 的自电导则是 G_AA=1/2+1/2=1 S。'
+        },
+        {
+          id: 'n3-4', title: '独立方程数的确定', tag: '方程计数',
+          summary: `
+            <p>对一个有 n 个节点、b 条支路的连通电路：</p>
+            <div class="formula">独立 KCL 数 = n − 1　；　独立 KVL（网孔）数 = b − n + 1</div>
+            <ul class="kp-list">
+              <li>总独立方程数 = (n−1)+(b−n+1)=b，正好匹配 b 个支路电流未知量。</li>
+              <li>平面电路网孔数 = b−n+1；非平面电路用独立回路数，仍为 b−n+1。</li>
+            </ul>
+          `,
+          hint: '代入 n=4、b=6：KCL 3 个，KVL 6−4+1=3 个。',
+          q: '某连通电路有 4 个节点、6 条支路，其独立 KCL 方程数、独立 KVL 方程数和独立方程总数分别为？',
+          options: ['4、3、7', '3、3、6', '3、2、5', '4、2、6'],
+          answer: 1,
+          explain: 'KCL：n−1=3；KVL：b−n+1=6−4+1=3；总数 3+3=6=b。'
+        }
+      ]
+    },
+    {
+      id: 'ch4', no: 4, glyph: '♦', title: '电路定理',
+      tagline: '叠加、齐次、替代、戴维南 / 诺顿、最大功率、特勒根',
+      nodes: [
+        {
+          id: 'n4-1', title: '叠加定理', tag: '线性定理',
+          summary: `
+            <ul class="kp-list">
+              <li>线性电路中，多个独立源共同作用产生的响应 = 各独立源单独作用时响应的代数和。</li>
+              <li>单独作用：其他独立电压源<b>短路</b>，独立电流源<b>开路</b>；<b>受控源必须保留</b>。</li>
+              <li>叠加的是电压、电流；<b>功率不可直接叠加</b>（P 与 U、I 成二次关系）。</li>
+              <li>含非线性元件时不能使用叠加定理。</li>
+            </ul>
+          `,
+          hint: '这里求的是电压，可以直接 6+4；若是功率就不能直接加。',
+          q: '某线性电路在 2 A 电流源单独作用时，某支路电压 u′=6 V；在 3 V 电压源单独作用时，u″=4 V。两电源同时作用时，该支路电压 u 为？',
+          options: ['2 V', '6 V', '10 V', '24 V'],
+          answer: 2,
+          explain: '线性响应可直接叠加：u=u′+u″=6+4=10 V。若求功率，必须先用叠加后的总电压/总电流再计算 P，不能把 P′+P″ 直接相加。'
+        },
+        {
+          id: 'n4-2', title: '齐次定理', tag: '线性定理',
+          summary: `
+            <p><b class="hl">齐次定理</b>：线性电路中，若所有独立源同时增大为原来的 k 倍，则各支路电压、电流也同时变为原来的 k 倍（受控源及控制量随之变化）。</p>
+            <ul class="kp-list">
+              <li>本质上来自线性电路的齐次性；单个源变化时，其他独立源置零后再按比例缩放。</li>
+              <li>注意：功率与 k² 成正比，不能按 k 倍齐次。</li>
+            </ul>
+          `,
+          hint: '两组电源都变成了原来的 2 倍，线性电压也变 2 倍。',
+          q: '某线性电路在 Us=6 V、Is=2 A 共同作用时，某响应 u=10 V。若 Us=12 V、Is=4 A，其他条件不变，则 u 变为？',
+          options: ['10 V', '20 V', '40 V', '5 V'],
+          answer: 1,
+          explain: '两组独立源都变为原来的 2 倍，由齐次定理，线性响应 u 也变为 2 倍：u=20 V。功率则会变为 4 倍。'
+        },
+        {
+          id: 'n4-3', title: '替代定理', tag: '等效替换',
+          summary: `
+            <p><b class="hl">替代定理</b>：若网络某支路电压为 u<sub>k</sub>、电流为 i<sub>k</sub>，可用电压源 u<sub>k</sub>（同极性）或电流源 i<sub>k</sub>（同方向）替代该支路，其余部分所有电压电流不变。</p>
+            <ul class="kp-list">
+              <li>被替代支路与其余网络不能有不可分割的受控耦合（控制量不能因替代而消失）。</li>
+              <li>替代后电路应有唯一解；替代源是“等效”而非“等效化简”，只用于分析。</li>
+            </ul>
+          `,
+          hint: '电压源照抄电压和极性；电流源照抄电流和方向，别把方向弄反。',
+          q: '某线性网络中一条支路的电压为 4 V（上+下−），电流为 1 A（从上端流入）。用理想源替代该支路，下列做法正确的是？',
+          options: [
+            '只能换成 4 V 电压源，且上端为“+”',
+            '只能换成 1 A 电流源，方向从下向上',
+            '可换成 4 V 电压源（上+下−），或 1 A 电流源（方向从上向下）',
+            '可换成 4 V 电压源（上−下+），或 1 A 电流源（方向从下向上）'
+          ],
+          answer: 2,
+          explain: '替代定理要求“同电压同极性、同电流同方向”：电压源上+下−、大小为 4 V；或电流源从上向下、大小为 1 A。两者均能保持网络其余部分不变。'
+        },
+        {
+          id: 'n4-4', title: '戴维南定理与诺顿定理', tag: '端口等效',
+          summary: `
+            <ul class="kp-list">
+              <li><b class="hl">戴维南</b>：线性含源一端口 → 开路电压 U<sub>oc</sub> 串联等效电阻 R<sub>eq</sub>。</li>
+              <li><b class="hl">诺顿</b>：同一端口 → 短路电流 I<sub>sc</sub> 并联同一 R<sub>eq</sub>。</li>
+              <li>U<sub>oc</sub> = R<sub>eq</sub> I<sub>sc</sub>（参考方向配合时）。</li>
+              <li>R<sub>eq</sub>：独立源置零、受控源保留后的输入电阻；也可由 R<sub>eq</sub>=U<sub>oc</sub>/I<sub>sc</sub> 求。</li>
+            </ul>
+          `,
+          hint: 'Uoc 除以 Isc 就是内阻；戴维南和诺顿的内阻相同。',
+          q: '某线性含源一端口，测得开路电压 Uoc=12 V、短路电流 Isc=3 A。它的戴维南等效电阻和诺顿等效电阻分别为？',
+          options: ['4 Ω、4 Ω', '36 Ω、36 Ω', '4 Ω、36 Ω', '0.25 Ω、0.25 Ω'],
+          answer: 0,
+          explain: '在线性一端口且 Uoc、Isc 参考方向配合下，Req=Uoc/Isc=12/3=4 Ω。戴维南与诺顿内阻相同，均为 4 Ω。'
+        },
+        {
+          id: 'n4-5', title: '最大功率传输定理', tag: '功率匹配',
+          summary: `
+            <p>负载 R<sub>L</sub> 可从含源一端口（戴维南：U<sub>oc</sub>、R<sub>eq</sub>）获得最大功率的条件：</p>
+            <div class="formula">R<sub>L</sub> = R<sub>eq</sub>　，　P<sub>max</sub> = U<sub>oc</sub>² / (4R<sub>eq</sub>)</div>
+            <ul class="kp-list">
+              <li>此时传输效率仅 50%（内阻消耗同样多功率）。</li>
+              <li>若 R<sub>eq</sub>=0（理想电压源），不存在有限的最佳 R<sub>L</sub>，RL 越小功率越大。</li>
+              <li>正弦稳态下条件推广为共轭匹配 Z<sub>L</sub>=Z<sub>s</sub>*。</li>
+            </ul>
+          `,
+          hint: '匹配条件 RL=Req；Pmax 分母是 4Req，不是 2Req。',
+          q: '某含源线性一端口 Uoc=10 V，Req=5 Ω，外接可变电阻 RL。RL 为多少时获得最大功率？最大功率为？',
+          options: ['10 Ω，5 W', '5 Ω，5 W', '5 Ω，20 W', '2.5 Ω，10 W'],
+          answer: 1,
+          explain: '最大功率匹配条件 RL=Req=5 Ω；Pmax=Uoc²/(4Req)=10²/(4×5)=100/20=5 W。'
+        },
+        {
+          id: 'n4-6', title: '特勒根定理与互易定理', tag: '了解 · 选学',
+          summary: `
+            <ul class="kp-list">
+              <li><b class="hl">特勒根定理</b>：对任一电路，Σu<sub>k</sub>i<sub>k</sub>=0（功率守恒）；对两个拓扑与参考方向相同的电路，还有 Σu<sub>k</sub>i′<sub>k</sub>=0 的准功率形式，与元件性质无关。</li>
+              <li><b class="hl">互易定理</b>：仅由线性、无源、互易元件（如 R、L、C、耦合电感）组成的网络具有互易性。</li>
+              <li>互易双口满足 Z₁₂=Z₂₁（Y₁₂=Y₂₁）；含受控源或非互易器件的网络一般不互易。</li>
+            </ul>
+          `,
+          hint: '互易网络的“转移”参数对称：Z₁₂ 和 Z₂₁ 相等，但 Z₁₁ 与 Z₂₂ 不一定相等。',
+          q: '仅由线性电阻组成的互易双口网络，其 Z 参数满足的关系是？',
+          options: ['Z₁₁=Z₂₂', 'Z₁₂=Z₂₁', 'Z₁₂=−Z₂₁', 'Z₁₁=Z₁₂'],
+          answer: 1,
+          explain: '互易网络满足转移阻抗对称：Z₁₂=Z₂₁（同样 Y₁₂=Y₂₁）。Z₁₁ 与 Z₂₂ 不一定相等；含受控源的网络可能破坏互易性。'
+        }
+      ]
+    },
+    {
+      id: 'ch5', no: 5, glyph: '⇌', title: '单口网络与双口网络',
+      tagline: 'VAR、Z / Y / H 参数、等效电路与连接',
+      nodes: [
+        {
+          id: 'n5-1', title: '单口网络的电压电流关系（VAR）', tag: '端口特性',
+          summary: `
+            <p><b class="hl">单口网络 VAR</b>：端口电压 u 与端口电流 i 的关系。取 i 从“+”端流入（关联）：</p>
+            <div class="formula">含源线性单口：u = U<sub>oc</sub> − R<sub>eq</sub> i</div>
+            <ul class="kp-list">
+              <li>端口开路（i=0）→ u=U<sub>oc</sub>；端口短路（u=0）→ i=I<sub>sc</sub>=U<sub>oc</sub>/R<sub>eq</sub>。</li>
+              <li>u–i 图是一条斜率为 −R<sub>eq</sub>、纵截距为 U<sub>oc</sub> 的直线。</li>
+            </ul>
+          `,
+          hint: '把 i=0 代入得开路电压；i 前的系数的相反数就是等效电阻。',
+          q: '某含源线性单口的外特性为 u=12−3i（u:V，i:A，i 从电压“+”端流入）。它的开路电压和等效电阻分别为？',
+          options: ['12 V，3 Ω', '3 V，12 Ω', '12 V，1/3 Ω', '9 V，3 Ω'],
+          answer: 0,
+          explain: '令 i=0 得开路电压 Uoc=12 V；斜率 −Req=−3 Ω，所以 Req=3 Ω。短路时 i=12/3=4 A。'
+        },
+        {
+          id: 'n5-2', title: '双口网络的 Z、Y、H 参数方程', tag: '双口参数',
+          summary: `
+            <p>双口网络以端口电压、电流为变量。各参数的方程（I₂ 从端口 2 的“+”端流入）：</p>
+            <div class="formula">Z：U₁=Z₁₁I₁+Z₁₂I₂；U₂=Z₂₁I₁+Z₂₂I₂</div>
+            <div class="formula">Y：I₁=Y₁₁U₁+Y₁₂U₂；I₂=Y₂₁U₁+Y₂₂U₂</div>
+            <div class="formula">H：U₁=h₁₁I₁+h₁₂U₂；I₂=h₂₁I₁+h₂₂U₂</div>
+            <ul class="kp-list"><li>H 参数混合量纲：h₁₁(Ω)、h₁₂(无量纲)、h₂₁(无量纲)、h₂₂(S)。</li></ul>
+          `,
+          hint: 'H 是 Hybrid（混合）：第一式是 U₁、第二式是 I₂，等号右边都是 I₁ 与 U₂。',
+          q: '按 I₂ 从端口 2“+”端流入的约定，下列哪组是 H 参数的混合方程？',
+          options: [
+            'U₁=h₁₁I₁+h₁₂U₂；I₂=h₂₁I₁+h₂₂U₂',
+            'U₁=h₁₁I₁+h₁₂I₂；U₂=h₂₁I₁+h₂₂I₂',
+            'I₁=h₁₁U₁+h₁₂U₂；I₂=h₂₁U₁+h₂₂U₂',
+            'U₁=Z₁₁I₁+Z₁₂I₂；U₂=Z₂₁I₁+Z₂₂I₂'
+          ],
+          answer: 0,
+          explain: 'H 方程是“混合”的：第一式用 I₁、U₂ 表示 U₁；第二式用 I₁、U₂ 表示 I₂。B 是 Z 方程形式，C 类似 Y 方程，D 明确是 Z 参数。'
+        },
+        {
+          id: 'n5-3', title: '双口网络的等效电路与连接', tag: '联接方式',
+          summary: `
+            <ul class="kp-list">
+              <li><b class="hl">等效电路</b>：Z 参数对应 T 形网络（Z₁₁−Z₁₂、Z₁₂、Z₂₂−Z₁₂）；Y 参数对应 π 形网络；H 参数对应混合等效电路。</li>
+              <li>一般互易双口（Z₁₂=Z₂₁）只需 3 个独立参数，可用无源 T/π 等效；非互易需含受控源。</li>
+              <li><b class="hl">连接</b>：串联 → Z 矩阵相加；并联 → Y 矩阵相加；级联 → 传输矩阵（T/ABCD）相乘，顺序不能颠倒。</li>
+            </ul>
+          `,
+          hint: '“级联”是前一个的输出接后一个的输入，用传输矩阵连乘。',
+          q: '两个双口网络级联（前一网络的输出端接后一网络的输入端），分析时最方便的参数是？',
+          options: [
+            'Z 参数，直接相加',
+            'Y 参数，直接相加',
+            '传输参数（T/ABCD），矩阵相乘',
+            'H 参数，直接取平均'
+          ],
+          answer: 2,
+          explain: '级联时用传输参数：总 T=T₁T₂（按信号传递顺序相乘）。串联网络适合 Z 相加，并联网络适合 Y 相加。'
+        }
+      ]
+    }
+  ],
+  boss: {
+    id: 'boss1', no: 'BOSS', glyph: '☠', title: '戴维南的试炼',
+    tagline: '开路、短路与最大功率，一题打通',
+    nodes: [
+      {
+        id: 'boss1', title: '综合试炼：戴维南 + 最大功率', tag: '阶段 BOSS',
+        summary: `
+          <p>一个线性含源一端口 N，其端口开路电压 U<sub>oc</sub>=18 V，短路电流 I<sub>sc</sub>=3 A。现在端口接可变电阻 R<sub>L</sub>。</p>
+          <ul class="kp-list">
+            <li>第一问：求戴维南等效电阻 R<sub>eq</sub>；</li>
+            <li>第二问：R<sub>L</sub> 取何值获得最大功率；</li>
+            <li>第三问：求最大功率 P<sub>max</sub>。</li>
+          </ul>
+          <div class="warn"><b>提示</b>　先由开路、短路求内阻，再用最大功率匹配条件。</div>
+        `,
+        hint: 'Req=Uoc/Isc；最佳负载等于内阻；Pmax=Uoc²/(4Req)。',
+        q: '根据上述条件，Req、最佳 RL 和 Pmax 分别为？',
+        options: ['6 Ω、6 Ω、13.5 W', '6 Ω、3 Ω、27 W', '54 Ω、54 Ω、1.5 W', '6 Ω、6 Ω、54 W'],
+        answer: 0,
+        explain: 'Req=Uoc/Isc=18/3=6 Ω；最大功率匹配 RL=Req=6 Ω；Pmax=Uoc²/(4Req)=324/24=13.5 W。注意 Pmax 公式分母是 4Req，不是 2Req。'
+      }
+    ]
+  }
+};
+
+
+// 第二部分：动态电路时域分析（10 个考点 + 1 道 BOSS）
+const PART2 = {
+  id: 'part2',
+  act: 'ACT II',
+  kicker: '第二部分 · 动态电路时域分析',
+  title: '暂态峡谷',
+  subtitle: '电容电感登场，抓住初始值、稳态值与时间常数。',
+  accent: '#ff73d9',
+  accent2: '#a486ff',
+  chapters: [
+    {
+      id: 'ch6', no: 6, glyph: '∫', title: '储能元件',
+      tagline: '电容、电感的 VCR、储能、串并联与对偶性',
+      nodes: [
+        {
+          id: 'n6-1', title: '电容元件：VCR、储能与串并联', tag: '储能元件',
+          summary: `
+            <ul class="kp-list">
+              <li>关联方向：i<sub>C</sub> = C du<sub>C</sub>/dt；u<sub>C</sub>(t) = u<sub>C</sub>(t₀) + (1/C)∫<sub>t₀</sub><sup>t</sup> i<sub>C</sub> dτ。</li>
+              <li>储能：W<sub>C</sub> = ½Cu<sub>C</sub>²；直流稳态 du<sub>C</sub>/dt=0，电容相当于<b>开路</b>。</li>
+              <li>串联：1/C<sub>eq</sub>=Σ1/C<sub>k</sub>（电荷相同，等效电容比任一个都小）；并联：C<sub>eq</sub>=ΣC<sub>k</sub>（电压相同）。</li>
+              <li>有限电流下，电容电压不能跃变，电流可以跃变。</li>
+            </ul>
+            <div class="formula">i<sub>C</sub> = C du<sub>C</sub>/dt　，　W<sub>C</sub> = ½Cu<sub>C</sub>²</div>
+          `,
+          hint: '电压线性上升：du/dt = 10 V / 2 s；再用 i=C du/dt 和 W=½Cu²。',
+          q: '某电容 C=2 F，u、i 取关联方向，其电压在 2 s 内由 0 线性上升到 10 V。电容电流和 2 s 末的储能分别为？',
+          options: ['10 A，100 J', '10 A，200 J', '20 A，100 J', '5 A，50 J'],
+          answer: 0,
+          explain: 'du/dt=(10−0)/2=5 V/s，i=C du/dt=2×5=10 A。储能 W=½Cu²=½×2×10²=100 J。'
+        },
+        {
+          id: 'n6-2', title: '电感元件：VCR、储能与串并联', tag: '储能元件',
+          summary: `
+            <ul class="kp-list">
+              <li>关联方向：u<sub>L</sub> = L di<sub>L</sub>/dt；i<sub>L</sub>(t) = i<sub>L</sub>(t₀) + (1/L)∫<sub>t₀</sub><sup>t</sup> u<sub>L</sub> dτ。</li>
+              <li>储能：W<sub>L</sub> = ½Li<sub>L</sub>²；直流稳态 di<sub>L</sub>/dt=0，电感相当于<b>短路</b>。</li>
+              <li>串联：L<sub>eq</sub>=ΣL<sub>k</sub>；并联：1/L<sub>eq</sub>=Σ1/L<sub>k</sub>。</li>
+              <li>有限电压下，电感电流不能跃变，电压可以跃变。</li>
+            </ul>
+            <div class="formula">u<sub>L</sub> = L di<sub>L</sub>/dt　，　W<sub>L</sub> = ½Li<sub>L</sub>²</div>
+          `,
+          hint: '电流平均变化率 Δi/Δt=4/0.2=20 A/s，再乘 L 得电压。',
+          q: '某电感 L=0.5 H，u、i 取关联方向，其电流在 0.2 s 内由 0 均匀增加到 4 A。电感电压和 0.2 s 末的储能分别为？',
+          options: ['10 V，4 J', '10 V，8 J', '2 V，4 J', '20 V，8 J'],
+          answer: 0,
+          explain: 'u=L di/dt=0.5×(4/0.2)=0.5×20=10 V。储能 W=½Li²=½×0.5×4²=4 J。'
+        },
+        {
+          id: 'n6-3', title: '电容与电感的对偶性', tag: '对偶关系',
+          summary: `
+            <p>把电路关系中的“对偶量”成对替换，方程形式保持不变：</p>
+            <div class="formula">u ↔ i　；　R ↔ G　；　L ↔ C　；　串联 ↔ 并联</div>
+            <div class="formula">KVL ↔ KCL　；　电压源 ↔ 电流源　；　开路 ↔ 短路</div>
+            <ul class="kp-list">
+              <li>对偶不是“相反”，而是关系一一对应；例如电容 VCR i=C du/dt 与电感 VCR u=L di/dt 对偶。</li>
+            </ul>
+          `,
+          hint: '电压源的对偶是电流源；开路与短路才是对偶的一对。',
+          q: '下列哪一组“元件 / 概念”不构成对偶关系？',
+          options: ['电阻 R ↔ 电导 G', '电感 L ↔ 电容 C', '串联 ↔ 并联', '电压源 ↔ 开路'],
+          answer: 3,
+          explain: '电压源的对偶是电流源；开路的对偶是短路。R↔G、L↔C、串联↔并联、KVL↔KCL 都是对偶关系。'
+        }
+      ]
+    },
+    {
+      id: 'ch7', no: 7, glyph: '↯', title: '一阶动态电路',
+      tagline: '换路定则、0+ 等效、三要素法、阶跃与冲激',
+      nodes: [
+        {
+          id: 'n7-1', title: '换路定则与初始值计算', tag: '0+ 分析',
+          summary: `
+            <ul class="kp-list">
+              <li>换路定则（无冲激、能量有限）：u<sub>C</sub>(0<sub>+</sub>)=u<sub>C</sub>(0<sub>−</sub>)，i<sub>L</sub>(0<sub>+</sub>)=i<sub>L</sub>(0<sub>−</sub>)。</li>
+              <li>其余电压、电流（如电阻电流、电感电压）在换路瞬间可能跃变。</li>
+              <li>求 0<sub>−</sub> 值：换路前电路达直流稳态，C 视为开路、L 视为短路。</li>
+              <li>画 0<sub>+</sub> 等效电路：C → 电压源 u<sub>C</sub>(0<sub>+</sub>)（为 0 时短路）；L → 电流源 i<sub>L</sub>(0<sub>+</sub>)（为 0 时开路），方向保持原参考方向。</li>
+            </ul>
+          `,
+          hint: '0+ 瞬间先把电容换成电压源、电感换成电流源，再保留电阻和电源。',
+          q: '换路前电路已达稳态，电容电压 uC(0−)=6 V，电感电流 iL(0−)=2 A；换路无冲激。换路后 0+ 等效电路中，电容和电感分别等效为？',
+          options: [
+            '6 V 电压源、2 A 电流源',
+            '6 V 电压源、2 A 电流源串联',
+            '短路、开路',
+            '开路、短路'
+          ],
+          answer: 0,
+          explain: '由换路定则，uC(0+)=6 V、iL(0+)=2 A。0+ 等效时电容用 6 V 电压源代替，电感用 2 A 电流源代替（方向与原参考方向一致）；只有初始值为 0 时才分别等效为短路、开路。'
+        },
+        {
+          id: 'n7-2', title: '零输入响应、零状态响应与全响应', tag: '响应分解',
+          summary: `
+            <ul class="kp-list">
+              <li><b class="hl">零输入响应</b>（无外加激励，仅初始储能）：f<sub>zi</sub>(t)=f(0<sub>+</sub>)e<sup>−t/τ</sup>。</li>
+              <li><b class="hl">零状态响应</b>（初始储能为 0）：直流激励下 f<sub>zs</sub>(t)=f<sub>∞</sub>(1−e<sup>−t/τ</sup>)。</li>
+              <li><b class="hl">全响应</b> = 零输入响应 + 零状态响应，也 = 强制分量（稳态）+ 自由分量（暂态）。</li>
+            </ul>
+            <div class="formula">f(t) = f<sub>∞</sub> + [f(0<sub>+</sub>) − f<sub>∞</sub>] e<sup>−t/τ</sup>，t ≥ 0</div>
+          `,
+          hint: '直接代三要素公式：∞ 值 8 V，初值 2 V，τ=1 s。',
+          q: '某一阶电路换路后 uC(0+)=2 V，稳态值 uC∞=8 V，时间常数 τ=1 s。t≥0 时 uC(t) 为？',
+          options: ['8 − 6e^(−t) V', '8 + 6e^(−t) V', '2 + 6e^(−t) V', '6 − 4e^(−t) V'],
+          answer: 0,
+          explain: '三要素公式：uC(t)=uC∞+[uC(0+)−uC∞]e^(−t/τ)=8+(2−8)e^(−t)=8−6e^(−t) V。t=0 时为 2 V，t→∞ 时为 8 V，符合初值与稳态。'
+        },
+        {
+          id: 'n7-3', title: '三要素法', tag: '一阶通法',
+          summary: `
+            <div class="formula">f(t) = f<sub>∞</sub> + [f(0<sub>+</sub>) − f<sub>∞</sub>] e<sup>−t/τ</sup></div>
+            <ul class="kp-list">
+              <li>适用：一阶线性电路，换路后为直流（或阶跃）激励的常系数情形。</li>
+              <li>三要素：初始值 f(0<sub>+</sub>)、稳态值 f<sub>∞</sub>、时间常数 τ。</li>
+              <li>RC 电路：τ=R<sub>eq</sub>C；RL 电路：τ=L/R<sub>eq</sub>。R<sub>eq</sub> 为换路后从储能元件两端看入的戴维南电阻（独立源置零，受控源保留）。</li>
+              <li>f 可以是任一支路电压或电流，只要换路后属于同一一阶电路。</li>
+            </ul>
+          `,
+          hint: 'τ=ReqC=2000×100×10⁻⁶ s；t=τ 时指数项为 e⁻¹≈0.368。',
+          q: '某 RC 一阶电路换路后，Req=2 kΩ、C=100 μF，uC(0+)=3 V，uC∞=9 V。时间常数 τ 及 t=τ 时的 uC 约为？',
+          options: ['0.2 s，6.79 V', '0.2 s，9.00 V', '0.02 s，6.79 V', '2 s，8.21 V'],
+          answer: 0,
+          explain: 'τ=ReqC=2000×100×10⁻⁶=0.2 s。uC(t)=9+(3−9)e^(−t/0.2)；t=0.2 s 时 uC=9−6e⁻¹≈9−2.207=6.79 V。'
+        },
+        {
+          id: 'n7-4', title: '阶跃响应与冲激响应', tag: '典型激励',
+          summary: `
+            <ul class="kp-list">
+              <li>单位阶跃 ε(t)：t&lt;0 时为 0，t&gt;0 时为 1；零状态阶跃响应记作 s(t)。</li>
+              <li>单位冲激 δ(t)=dε(t)/dt：t≠0 时为 0，∫<sub>−∞</sub><sup>∞</sup>δ(t)dt=1。</li>
+              <li>线性时不变电路：冲激响应 h(t)=ds(t)/dt；阶跃响应 s(t)=∫<sub>−∞</sub><sup>t</sup>h(τ)dτ。</li>
+              <li>冲激可能使电容电压或电感电流发生跃变（冲激电流/电压所致）。</li>
+            </ul>
+            <div class="formula">h(t) = ds(t)/dt</div>
+          `,
+          hint: '对 s(t)=4(1−e^(−2t))ε(t) 求导；t=0 时 1−e⁰=0，不会多出冲激项。',
+          q: '某线性时不变一阶电路的零状态阶跃响应为 s(t)=4(1−e^(−2t))ε(t) V。其零状态冲激响应 h(t) 为？',
+          options: [
+            '8e^(−2t)ε(t)',
+            '4e^(−2t)ε(t)',
+            '2e^(−2t)ε(t)',
+            '4(1−e^(−2t))ε(t)'
+          ],
+          answer: 0,
+          explain: 'h(t)=ds(t)/dt。t>0 时 d/dt[4(1−e^(−2t))]=8e^(−2t)；t=0 处 s(0)=0，没有附加冲激项。因此 h(t)=8e^(−2t)ε(t)。'
+        }
+      ]
+    },
+    {
+      id: 'ch8', no: 8, glyph: '♒', title: '二阶动态电路',
+      tagline: 'RLC 零输入响应的三种阻尼与全响应',
+      nodes: [
+        {
+          id: 'n8-1', title: 'RLC 串联 / 并联电路的零输入响应', tag: '特征根',
+          summary: `
+            <p>RLC 串联（或 GCL 并联）电路换路后得到一个二阶齐次微分方程，其特征根决定响应形态：</p>
+            <div class="formula">s² + 2αs + ω₀² = 0　，　s = −α ± √(α²−ω₀²)</div>
+            <ul class="kp-list">
+              <li><b>串联</b>：α=R/(2L)，ω₀=1/√(LC)。</li>
+              <li><b>并联</b>：α=1/(2RC)，ω₀=1/√(LC)（R 与 L、C 并联时）。</li>
+              <li>零输入响应还需由 u<sub>C</sub>(0<sub>+</sub>)、i<sub>L</sub>(0<sub>+</sub>) 及其一阶导数确定系数。</li>
+            </ul>
+          `,
+          hint: 'α=R/(2L)=2/(2×1)=1；ω₀=1/√(1×0.25)=2；根为 −1±j√(4−1)。',
+          q: 'RLC 串联电路 R=2 Ω、L=1 H、C=0.25 F。其衰减系数 α、谐振角频率 ω₀ 和特征根分别为？',
+          options: [
+            'α=1 Np/s，ω₀=2 rad/s；s=−1±j√3',
+            'α=2 Np/s，ω₀=1 rad/s；s=−2±j1',
+            'α=1 Np/s，ω₀=4 rad/s；s=−1±j√15',
+            'α=0.5 Np/s，ω₀=2 rad/s；s=−0.5±j√3.75'
+          ],
+          answer: 0,
+          explain: '串联：α=R/(2L)=2/2=1 Np/s；ω₀=1/√(LC)=1/√0.25=2 rad/s。α<ω₀，s=−1±j√(2²−1²)=−1±j√3，为欠阻尼。'
+        },
+        {
+          id: 'n8-2', title: '过阻尼、临界阻尼与欠阻尼', tag: '三种情况',
+          summary: `
+            <p>比较 α 与 ω₀（串联 RLC 中即比较 R 与 2√(L/C)）：</p>
+            <ul class="kp-list">
+              <li><b class="hl">过阻尼</b> α&gt;ω₀：两个不等负实根，响应为两个衰减指数之和，不振荡。</li>
+              <li><b class="hl">临界阻尼</b> α=ω₀：两个相等负实根，响应含 (A₁+A₂t)e<sup>−αt</sup>，是振荡与不振荡的分界。</li>
+              <li><b class="hl">欠阻尼</b> α&lt;ω₀：一对共轭复根，响应为 e<sup>−αt</sup>(A cosω<sub>d</sub>t + B sinω<sub>d</sub>t)，ω<sub>d</sub>=√(ω₀²−α²)，衰减振荡。</li>
+              <li>RLC 串联临界电阻：R<sub>c</sub>=2√(L/C)。</li>
+            </ul>
+          `,
+          hint: '串联临界阻尼条件 α=ω₀，即 R/(2L)=1/√(LC)，解出 R。',
+          q: 'RLC 串联电路 L=1 H、C=1 F。欲使零输入响应为临界阻尼，电阻 R 应取？',
+          options: ['0.5 Ω', '1 Ω', '2 Ω', '4 Ω'],
+          answer: 2,
+          explain: '串联临界阻尼条件：R=2√(L/C)=2√(1/1)=2 Ω。R>2 Ω 为过阻尼，R<2 Ω 为欠阻尼。'
+        },
+        {
+          id: 'n8-3', title: '二阶电路的零状态响应与全响应', tag: '了解 · 综合',
+          summary: `
+            <ul class="kp-list">
+              <li>全响应 = 零输入响应 + 零状态响应（线性电路叠加）。</li>
+              <li>也可分解为<b>稳态（强制）分量 + 暂态（自由）分量</b>。</li>
+              <li>欠阻尼、直流阶跃激励下，零状态响应可能衰减振荡并出现超调；最后趋于稳态值。</li>
+              <li>一般形式（欠阻尼）：u(t)=u<sub>∞</sub>+e<sup>−αt</sup>(A cosω<sub>d</sub>t+B sinω<sub>d</sub>t)，A、B 由初始条件确定。</li>
+            </ul>
+          `,
+          hint: '欠阻尼的关键词是“共轭复根 + 衰减振荡”，阶跃响应可能有超调。',
+          q: 'RLC 串联二阶电路处于欠阻尼状态，在单位阶跃激励且初始储能为零时，其响应的一般特征是？',
+          options: [
+            '单调指数上升，无振荡、无超调',
+            '以固有频率等幅振荡，永不衰减',
+            '衰减振荡，可能超过稳态值后再回到稳态',
+            '随时间线性增长'
+          ],
+          answer: 2,
+          explain: '欠阻尼时特征根为 −α±jωd，暂态项形如 e^(−αt)(A cosωd t+B sinωd t)，随时间衰减振荡。阶跃零状态响应可能产生超调，最终趋于稳态值。'
+        }
+      ]
+    }
+  ],
+  boss: {
+    id: 'boss2', no: 'BOSS', glyph: '☠', title: '暂态守卫',
+    tagline: '三要素法 × 戴维南等效',
+    nodes: [
+      {
+        id: 'boss2', title: '综合试炼：RC 电路的三要素', tag: '阶段 BOSS',
+        summary: `
+          <p>一个 RC 一阶电路在换路后，从电容两端看进去的戴维南等效电路为：R<sub>eq</sub>=2 kΩ，开路电压 U<sub>oc</sub>=12 V。电容 C=0.5 mF，换路前已充电，u<sub>C</sub>(0<sub>+</sub>)=4 V。</p>
+          <ul class="kp-list">
+            <li>第一问：求时间常数 τ；</li>
+            <li>第二问：求换路后 t≥0 的 u<sub>C</sub>(t)。</li>
+          </ul>
+          <div class="warn"><b>提示</b>　换路后电容相当于接在 Uoc 与 Req 串联的戴维南电源上。</div>
+        `,
+        hint: 'τ=ReqC；稳态时电容相当于开路，uC∞=Uoc。',
+        q: '根据上述条件，时间常数 τ 与 uC(t) 分别为？',
+        options: [
+          'τ=1 s；uC(t)=12−8e^(−t) V',
+          'τ=1 s；uC(t)=12+8e^(−t) V',
+          'τ=0.5 s；uC(t)=8−4e^(−2t) V',
+          'τ=1 s；uC(t)=4+8e^(−t) V'
+        ],
+        answer: 0,
+        explain: 'τ=ReqC=2000×0.5×10⁻³=1 s。换路后稳态电容开路，uC∞=Uoc=12 V。三要素：uC(t)=12+(4−12)e^(−t)=12−8e^(−t) V，t≥0。'
+      }
+    ]
+  }
+};
+
+
+// 第三部分：正弦稳态与频域分析（23 个考点 + 1 道 BOSS）
+const PART3 = {
+  id: 'part3',
+  act: 'ACT III',
+  kicker: '第三部分 · 正弦稳态与频域分析',
+  title: '交流星海',
+  subtitle: '相量起飞，把阻抗、功率、三相与谐振一网打尽。',
+  accent: '#ffc857',
+  accent2: '#ff7a59',
+  chapters: [
+    {
+      id: 'ch9', no: 9, glyph: '∠', title: '正弦量与相量法',
+      tagline: '三要素、有效值、复数、相量 KCL/KVL 与元件 VCR',
+      nodes: [
+        {
+          id: 'n9-1', title: '正弦量的三要素', tag: '正弦基础',
+          summary: `
+            <div class="formula">i(t) = I<sub>m</sub> cos(ωt + φ<sub>i</sub>) = √2 I cos(ωt + φ<sub>i</sub>)</div>
+            <ul class="kp-list">
+              <li><b class="hl">幅值</b> I<sub>m</sub>（最大值）；<b class="hl">角频率</b> ω=2πf=2π/T，单位 rad/s；<b class="hl">初相</b> φ<sub>i</sub>，通常取 |φ<sub>i</sub>|≤π。</li>
+              <li>相位是 (ωt+φ<sub>i</sub>)，初相是 t=0 时刻的相位；有效值 I=I<sub>m</sub>/√2。</li>
+              <li>只有<b>同频率</b>正弦量之间才能比较相位差。</li>
+            </ul>
+          `,
+          hint: 'cos 前面的系数就是幅值（最大值），不是有效值；t 的系数是 ω，后面是初相。',
+          q: '正弦电流 i(t)=10cos(314t−60°) A 的幅值、角频率和初相分别为？',
+          options: [
+            '10 A，314 rad/s，−60°',
+            '10 A，314 rad/s，60°',
+            '5√2 A，314 rad/s，−60°',
+            '10 A，50 Hz，−60°'
+          ],
+          answer: 0,
+          explain: '对照 i=Iₘcos(ωt+φᵢ)：幅值 Iₘ=10 A，ω=314 rad/s，初相 φᵢ=−60°。其有效值为 10/√2≈7.07 A，频率 f=ω/(2π)≈50 Hz，但三要素问的是幅值、角频率、初相。'
+        },
+        {
+          id: 'n9-2', title: '有效值与相位差', tag: '有效值 · 相位',
+          summary: `
+            <ul class="kp-list">
+              <li>正弦量有效值：U=U<sub>m</sub>/√2，I=I<sub>m</sub>/√2；有效值常用于工程与相量表示。</li>
+              <li>同频率下相位差 φ=φ<sub>u</sub>−φ<sub>i</sub>（u、i 关联时也等于阻抗角）。</li>
+              <li>φ&gt;0：u 超前 i；φ&lt;0：u 滞后 i；φ=0 同相；φ=±180° 反相；φ=±90° 正交。</li>
+            </ul>
+            <div class="formula">U = U<sub>m</sub>/√2　，　φ = φ<sub>u</sub> − φ<sub>i</sub></div>
+          `,
+          hint: '先各自除以 √2 得有效值，再用 u 的初相减 i 的初相：30°−(−15°)=45°。',
+          q: 'u=10√2cos(ωt+30°) V，i=2√2cos(ωt−15°) A。它们的有效值及相位关系为？',
+          options: [
+            'U=10 V，I=2 A；u 超前 i 45°',
+            'U=10√2 V，I=2√2 A；u 超前 i 45°',
+            'U=10 V，I=2 A；u 滞后 i 45°',
+            'U=10 V，I=2 A；u 与 i 同相'
+          ],
+          answer: 0,
+          explain: '有效值 U=10√2/√2=10 V，I=2√2/√2=2 A。相位差 φ=φu−φi=30°−(−15°)=45°>0，所以 u 超前 i 45°。'
+        },
+        {
+          id: 'n9-3', title: '复数运算与相量表示', tag: '相量入门',
+          summary: `
+            <ul class="kp-list">
+              <li>复数：a+jb = r∠θ，r=√(a²+b²)，θ=atan2(b,a)（注意象限）；j²=−1，j=e<sup>j90°</sup>，1/j=−j。</li>
+              <li>有效值相量：u(t)=√2U cos(ωt+φ<sub>u</sub>) ↔ U̇=U∠φ<sub>u</sub>。</li>
+              <li>最大值相量：U̇<sub>m</sub>=√2U∠φ<sub>u</sub>；两种相量不能混用。</li>
+              <li>sin(ωt+θ)=cos(ωt+θ−90°)；相量法只适用于<b>单一频率的正弦稳态</b>。</li>
+            </ul>
+          `,
+          hint: '先把 cos 里的幅值除以 √2 变成有效值；相量里不写 ω，也不写时间 t。',
+          q: 'u(t)=10cos(100t−30°) V 的有效值相量为？',
+          options: [
+            '10∠−30° V',
+            '5√2∠−30° V',
+            '5√2∠30° V',
+            '10√2∠−30° V'
+          ],
+          answer: 1,
+          explain: '振幅为 10 V，有效值 U=10/√2=5√2 V，初相 −30°，所以 U̇=5√2∠−30° V。相量中不含 ω=100 rad/s；10∠−30° 是最大值相量。'
+        },
+        {
+          id: 'n9-4', title: 'KCL、KVL 的相量形式', tag: '相量定律',
+          summary: `
+            <ul class="kp-list">
+              <li>正弦稳态下，同一频率的电流、电压相量满足：<b>Σİ=0（KCL）</b>，<b>ΣU̇=0（KVL）</b>。</li>
+              <li>时域微分的相量形式：d/dt ↔ jω（仅对正弦稳态）。</li>
+              <li>相量相加是复数（几何）相加，要考虑相位；幅值一般不能直接算术相加。</li>
+            </ul>
+            <div class="formula">Σİ = 0　，　ΣU̇ = 0</div>
+          `,
+          hint: '把两个电流写成相量：3∠0° 与 4∠90°，再求复数 3+j4 的模和辐角。',
+          q: '某节点有 i₁=3√2cos(ωt) A、i₂=4√2cos(ωt+90°) A 流入，i₃ 流出。则 i₃(t) 为？',
+          options: [
+            '5√2cos(ωt+53.13°) A',
+            '7√2cos(ωt+45°) A',
+            '5√2cos(ωt−53.13°) A',
+            '√2cos(ωt+53.13°) A'
+          ],
+          answer: 0,
+          explain: '相量 KCL：I₃=I₁+I₂=3∠0°+4∠90°=3+j4=5∠53.13° A。故 i₃(t)=√2×5cos(ωt+53.13°)=5√2cos(ωt+53.13°) A。注意不是 3+4=7。'
+        },
+        {
+          id: 'n9-5', title: 'R、L、C 元件 VCR 的相量形式', tag: '相量模型',
+          summary: `
+            <p>电压、电流取关联参考方向：</p>
+            <div class="formula">R：U̇ = R İ　（同相）</div>
+            <div class="formula">L：U̇ = jωL İ = jX<sub>L</sub>İ　（电压超前电流 90°）</div>
+            <div class="formula">C：U̇ = İ/(jωC) = −jX<sub>C</sub>İ　（电压滞后电流 90°）</div>
+            <ul class="kp-list">
+              <li>X<sub>L</sub>=ωL，X<sub>C</sub>=1/(ωC)，单位 Ω；L、C 的相量 VCR 都带 j。</li>
+            </ul>
+          `,
+          hint: '电感是 U̇=jωL İ，不是 U̇=İ/(jωL)；电容是 U̇=İ/(jωC)=−jİ/(ωC)。',
+          q: '关于 R、L、C 元件的相量 VCR（均取关联参考方向），下列关系不正确的是？',
+          options: [
+            'R：U̇ = R İ',
+            'L：U̇ = jωL İ',
+            'C：U̇ = İ/(jωC)',
+            'L：U̇ = İ/(jωL)'
+          ],
+          answer: 3,
+          explain: '电感 VCR 为 u=L di/dt → U̇=jωL İ。D 把电感当成了电容形式，不正确。电容 U̇=İ/(jωC)=−jİ/(ωC)，电压滞后电流 90°；电阻电压电流同相。'
+        }
+      ]
+    },
+    {
+      id: 'ch10', no: 10, glyph: 'Z', title: '阻抗与导纳',
+      tagline: '复阻抗、复导纳、串并联等效与相量图',
+      nodes: [
+        {
+          id: 'n10-1', title: '复阻抗与复导纳', tag: '核心参数',
+          summary: `
+            <div class="formula">Z = U̇/İ = R + jX = |Z|∠φ　，　Y = 1/Z = G + jB</div>
+            <ul class="kp-list">
+              <li>|Z|=√(R²+X²)，φ=atan2(X,R)；X&gt;0 感性，X&lt;0 容性，X=0 阻性。</li>
+              <li>Y=1/(R+jX)=(R−jX)/(R²+X²)=G+jB；一般情况下 G≠1/R、B≠−1/X。</li>
+              <li>R、X 是串联等效的电阻、电抗；G、B 是并联等效的电导、电纳。</li>
+            </ul>
+          `,
+          hint: '先求 |Z|=√(6²+8²)=10，再取倒数：Y=(6−j8)/100。',
+          q: '某一端口阻抗 Z=6+j8 Ω。其阻抗模、阻抗角及导纳 Y 分别为？',
+          options: [
+            '10 Ω，53.13°；Y=0.06−j0.08 S',
+            '10 Ω，36.87°；Y=0.06−j0.08 S',
+            '14 Ω，53.13°；Y=0.06+j0.08 S',
+            '10 Ω，53.13°；Y=6−j8 S'
+          ],
+          answer: 0,
+          explain: '|Z|=√(6²+8²)=10 Ω，φ=arctan(8/6)=53.13°。Y=1/(6+j8)=(6−j8)/(6²+8²)=0.06−j0.08 S。'
+        },
+        {
+          id: 'n10-2', title: '阻抗的串并联等效', tag: '等效化简',
+          summary: `
+            <ul class="kp-list">
+              <li>串联：Z<sub>eq</sub>=Z₁+Z₂+…，电流相同；分压 U̇<sub>k</sub>=(Z<sub>k</sub>/Z<sub>eq</sub>)U̇。</li>
+              <li>并联：Y<sub>eq</sub>=Y₁+Y₂+…（即 1/Z<sub>eq</sub>=Σ1/Z<sub>k</sub>），电压相同；分流 İ<sub>k</sub>=(Y<sub>k</sub>/Y<sub>eq</sub>)İ。</li>
+              <li>两个阻抗并联：Z<sub>eq</sub>=Z₁Z₂/(Z₁+Z₂)。交流电路不能用“电阻直接相加”的直流思路。</li>
+            </ul>
+          `,
+          hint: '先用导纳相加：1/(3+j4)+1/(3−j4)=0.12−j0.16+0.12+j0.16。',
+          q: 'Z₁=3+j4 Ω 与 Z₂=3−j4 Ω 并联，其等效阻抗为？',
+          options: ['6 Ω', '25/6 Ω ≈ 4.17 Ω', '3 Ω', 'j8 Ω'],
+          answer: 1,
+          explain: 'Y₁=1/(3+j4)=0.12−j0.16 S，Y₂=1/(3−j4)=0.12+j0.16 S，Yeq=0.24 S，故 Zeq=1/0.24=25/6≈4.17 Ω（纯电阻）。'
+        },
+        {
+          id: 'n10-3', title: '相量图分析法', tag: '几何直觉',
+          summary: `
+            <ul class="kp-list">
+              <li>选一个公共量作参考相量（串联电路常选电流 İ，并联电路常选电压 U̇）。</li>
+              <li>电阻：U̇<sub>R</sub> 与 İ 同相；电感：U̇<sub>L</sub> 超前 İ 90°；电容：U̇<sub>C</sub> 滞后 İ 90°。</li>
+              <li>KVL/KCL 在相量图中是矢量多边形；串联 RLC 的电压三角形、并联 GCL 的电流三角形最常用。</li>
+            </ul>
+          `,
+          hint: '以 İ 为 0° 参考：U_R=3∠0° V，U_L=j4 V，总电压为 3+j4。',
+          q: 'RLC 串联电路中，İ=1∠0° A，R=3 Ω，X_L=4 Ω，X_C=0。总电压相量及有效值为？',
+          options: [
+            '7∠0° V，7 V',
+            '5∠53.13° V，5 V',
+            '5∠−53.13° V，5 V',
+            '1∠53.13° V，1 V'
+          ],
+          answer: 1,
+          explain: 'U̇_R=3∠0° V，U̇_L=j4 V，U̇=U̇_R+U̇_L=3+j4=5∠53.13° V，有效值 5 V。电压超前电流 53.13°，为感性。'
+        }
+      ]
+    },
+    {
+      id: 'ch11', no: 11, glyph: 'P', title: '正弦稳态电路功率',
+      tagline: '瞬时功率、P / Q / S、功率因数与最大功率',
+      nodes: [
+        {
+          id: 'n11-1', title: '瞬时功率与有功功率 P', tag: '平均功率',
+          summary: `
+            <p>u=√2U cos(ωt+φ<sub>u</sub>)，i=√2I cos(ωt+φ<sub>i</sub>)，取关联方向，φ=φ<sub>u</sub>−φ<sub>i</sub>：</p>
+            <div class="formula">p(t)=ui=UI cosφ + UI cos(2ωt+φ<sub>u</sub>+φ<sub>i</sub>)</div>
+            <ul class="kp-list">
+              <li>第一项为恒定分量，就是有功功率 <b>P=UI cosφ</b>；第二项以 2ω 交变，平均值为 0。</li>
+              <li>P 是电路实际消耗的平均功率，单位 W；电阻 P=UI=I²R，L、C 的 P=0。</li>
+            </ul>
+          `,
+          hint: 'u、i 同相，φ=0：P=UI=10×2；2ω 项的初相是 φu+φi=60°。',
+          q: '某元件 u=10√2cos(ωt+30°) V、i=2√2cos(ωt+30°) A，取关联方向。其有功功率 P 和瞬时功率 p(t) 为？',
+          options: [
+            'P=20 W；p(t)=20+20cos(2ωt+60°) W',
+            'P=20 W；p(t)=20cos(2ωt+60°) W',
+            'P=0 W；p(t)=20cos(2ωt+60°) W',
+            'P=20 W；p(t)=20+20cos(ωt+60°) W'
+          ],
+          answer: 0,
+          explain: 'U=10 V、I=2 A，φ=30°−30°=0°，P=UI cosφ=10×2×1=20 W。p(t)=UI cosφ+UI cos(2ωt+φu+φi)=20+20cos(2ωt+60°) W，可见有功等于瞬时功率的恒定分量（平均功率）。'
+        },
+        {
+          id: 'n11-2', title: '无功功率、视在功率与复功率', tag: '功率三角',
+          summary: `
+            <ul class="kp-list">
+              <li><b>无功功率</b> Q=UI sinφ，单位 var；<b>视在功率</b> S=UI，单位 VA。</li>
+              <li>三者关系：S²=P²+Q²；功率因数 cosφ=P/S。</li>
+              <li><b>复功率</b> S̃=U̇İ*=P+jQ（有效值相量，关联方向，İ* 为共轭）。</li>
+              <li>Q&gt;0 感性（吸收无功），Q&lt;0 容性（发出无功）；S̃=I²Z=|U|²/Z*；全电路 ΣS̃=0。</li>
+            </ul>
+          `,
+          hint: '复功率用电流的共轭：İ*=10∠+36.87° A，再与 U̇ 相乘。',
+          q: '关联方向下，U̇=100∠0° V，İ=10∠−36.87° A。该一端口的有功功率、无功功率、视在功率和功率因数分别为？',
+          options: [
+            'P=800 W，Q=600 var，S=1000 VA，cosφ=0.8',
+            'P=600 W，Q=800 var，S=1000 VA，cosφ=0.6',
+            'P=1000 W，Q=600 var，S=800 VA，cosφ=0.8',
+            'P=800 W，Q=−600 var，S=1000 VA，cosφ=0.8'
+          ],
+          answer: 0,
+          explain: 'S̃=U̇İ*=100∠0°×10∠+36.87°=1000∠36.87°=800+j600 VA。因此 P=800 W，Q=600 var（感性），S=1000 VA，cosφ=0.8。'
+        },
+        {
+          id: 'n11-3', title: '功率因数及提高方法', tag: '工程应用',
+          summary: `
+            <ul class="kp-list">
+              <li>功率因数 cosφ=P/S；感性负载（如电动机）电流滞后电压，功率因数低，线路电流大、损耗大。</li>
+              <li>常用<b>并联电容</b>补偿：电容提供容性无功，抵消部分感性无功；有功功率 P 不变，cosφ 提高。</li>
+              <li>所需补偿无功：Q<sub>C</sub>=P(tanφ₁−tanφ₂)；并联电容：C=Q<sub>C</sub>/(ωU²)（U 为有效值）。</li>
+              <li>过补偿会变成容性，同样不利；串联电容会改变负载电压，一般不采用。</li>
+            </ul>
+          `,
+          hint: 'cosφ₁=0.6 → tanφ₁=4/3；cosφ₂=0.9 → tanφ₂≈0.484；Qc=P(tanφ₁−tanφ₂)。',
+          q: '某感性负载有功功率 P=10 kW，原来 cosφ₁=0.6（滞后）。现要将其提高到 cosφ₂=0.9（滞后），需并联电容补偿的无功功率约为？',
+          options: ['8.5 kvar', '4.8 kvar', '13.3 kvar', '2.0 kvar'],
+          answer: 0,
+          explain: 'tanφ₁=4/3≈1.333，tanφ₂=√(1−0.9²)/0.9≈0.484。Qc=P(tanφ₁−tanφ₂)=10×(1.333−0.484)≈8.49 kvar。并联电容后有功功率仍为 10 kW，减少的是感性无功。'
+        },
+        {
+          id: 'n11-4', title: '正弦稳态最大功率传输定理', tag: '共轭匹配',
+          summary: `
+            <p>含源一端口戴维南等效为 U̇<sub>oc</sub> 串联 Z<sub>s</sub>=R<sub>s</sub>+jX<sub>s</sub>，负载 Z<sub>L</sub>=R<sub>L</sub>+jX<sub>L</sub>：</p>
+            <div class="formula">最大平均功率条件：Z<sub>L</sub> = Z<sub>s</sub>* = R<sub>s</sub> − jX<sub>s</sub></div>
+            <div class="formula">P<sub>max</sub> = U<sub>oc</sub>² / (4R<sub>s</sub>)　（U<sub>oc</sub> 为有效值）</div>
+            <ul class="kp-list">
+              <li>共轭匹配：负载电阻等于源内阻，负载电抗与源电抗相消。</li>
+              <li>若负载限于纯电阻，最佳 R<sub>L</sub>=|Z<sub>s</sub>|=√(R<sub>s</sub>²+X<sub>s</sub>²)，与共轭匹配不同。</li>
+            </ul>
+          `,
+          hint: 'Zs=3+j4 → 共轭 ZL=3−j4；Pmax=Uoc²/(4Req)=100/(4×3)。',
+          q: '某含源一端口 Uoc=10 V（有效值，参考相量 10∠0° V），内阻抗 Zs=3+j4 Ω。负载获得最大平均功率时，ZL 和 Pmax 分别为？',
+          options: [
+            'ZL=3−j4 Ω；Pmax≈8.33 W',
+            'ZL=3+j4 Ω；Pmax≈8.33 W',
+            'ZL=5 Ω；Pmax≈10 W',
+            'ZL=3−j4 Ω；Pmax≈20 W'
+          ],
+          answer: 0,
+          explain: '共轭匹配：ZL=Zs*=3−j4 Ω，此时 Rs=3 Ω。Pmax=Uoc²/(4Rs)=10²/(4×3)=100/12≈8.33 W。若负载只能是纯电阻，应取 RL=|Zs|=5 Ω，此时 P=Uoc²RL/[(Rs+RL)²+Xs²]=100×5/(8²+4²)=6.25 W，小于共轭匹配，因此要区分条件。'
+        }
+      ]
+    },
+    {
+      id: 'ch12', no: 12, glyph: 'M', title: '耦合电感与理想变压器',
+      tagline: '互感、同名端、去耦等效、理想变压器',
+      nodes: [
+        {
+          id: 'n12-1', title: '互感、耦合系数与同名端', tag: '耦合基础',
+          summary: `
+            <ul class="kp-list">
+              <li>互感线圈电压：u₁=L₁di₁/dt ± M di₂/dt，u₂=L₂di₂/dt ± M di₁/dt；相量形式用 jωL、jωM。</li>
+              <li><b>耦合系数</b> k=M/√(L₁L₂)，0≤k≤1；k=1 为全耦合，k=0 无耦合。</li>
+              <li><b>同名端</b>：在 u、i 关联参考方向且电压“+”端位于同名端的约定下，两电流均从同名端流入（或均流出）时互感磁通加强，互感项取“+”；一进一出取“−”。</li>
+              <li>自感项看本线圈 u、i 是否关联；互感项看两电流相对同名端的方向，两者分开判断。</li>
+            </ul>
+          `,
+          hint: 'k=M/√(L₁L₂)；代入 L₁=4、L₂=1、k=0.5，M=0.5×2=1 H。',
+          q: '两耦合电感 L₁=4 H、L₂=1 H，耦合系数 k=0.5。互感 M 为？',
+          options: ['0.5 H', '1 H', '2 H', '4 H'],
+          answer: 1,
+          explain: '由 k=M/√(L₁L₂) 得 M=k√(L₁L₂)=0.5×√(4×1)=0.5×2=1 H。耦合系数范围为 0≤k≤1。'
+        },
+        {
+          id: 'n12-2', title: '含耦合电感电路的去耦等效', tag: 'T 形去耦',
+          summary: `
+            <ul class="kp-list">
+              <li>同名端为公共端（同侧）：T 形等效为两臂 L₁−M、L₂−M，中间臂 M。</li>
+              <li>异名端为公共端（异侧）：T 形等效为两臂 L₁+M、L₂+M，中间臂 −M。</li>
+              <li><b>顺串（助磁）</b>：L<sub>eq</sub>=L₁+L₂+2M；<b>反串</b>：L<sub>eq</sub>=L₁+L₂−2M。</li>
+              <li>并联：同侧 L<sub>eq</sub>=(L₁L₂−M²)/(L₁+L₂−2M)；异侧 L<sub>eq</sub>=(L₁L₂−M²)/(L₁+L₂+2M)。</li>
+            </ul>
+          `,
+          hint: '两电流都从同名端流入，磁通加强，等效电感为 L₁+L₂+2M。',
+          q: 'L₁=3 H、L₂=6 H、M=2 H，两线圈串联且两电流均从同名端流入（助磁串联），等效电感为？',
+          options: ['5 H', '9 H', '13 H', '11 H'],
+          answer: 2,
+          explain: '助磁（顺串）时 L_eq=L₁+L₂+2M=3+6+2×2=13 H。若两电流一进一出（反串/去磁），则为 L₁+L₂−2M=5 H。'
+        },
+        {
+          id: 'n12-3', title: '理想变压器的变比关系与阻抗变换', tag: '理想变压器',
+          summary: `
+            <ul class="kp-list">
+              <li>理想变压器：无损耗、k=1、L₁、L₂→∞ 且匝数比有限；电路符号标同名端。</li>
+              <li>电压比：U₁/U₂=N₁/N₂=n；电流比：两电流均从同名端流入时 I₁/I₂=−N₂/N₁=−1/n（负号来自功率守恒）。</li>
+              <li>若二次侧电流 I₂ 从同名端流出（带负载的参考方向），则 I₁/I₂=N₂/N₁=1/n。</li>
+              <li><b>阻抗变换</b>：从原边看入 Z<sub>in</sub>=(N₁/N₂)²Z<sub>L</sub>；理想变压器不消耗有功功率。</li>
+            </ul>
+          `,
+          hint: '阻抗按匝数比的平方变换：5²×8=200 Ω。',
+          q: '理想变压器匝数比 N₁/N₂=5，副边接负载 ZL=8 Ω。从原边看入的等效阻抗为？',
+          options: ['8 Ω', '40 Ω', '200 Ω', '1.6 Ω'],
+          answer: 2,
+          explain: '理想变压器阻抗变换：Zin=(N₁/N₂)²ZL=5²×8=25×8=200 Ω。匝数比是 5，不是 5² 只乘一次。'
+        }
+      ]
+    },
+    {
+      id: 'ch13', no: 13, glyph: '3φ', title: '三相电路',
+      tagline: 'Y / Δ 连接、线相关系、对称计算、功率与二表法',
+      nodes: [
+        {
+          id: 'n13-1', title: '三相电源的 Y / Δ 连接', tag: '三相电源',
+          summary: `
+            <ul class="kp-list">
+              <li>对称三相电源：三个电压有效值相等、频率相同、相位互差 120°，相量和为零；正序为 A→B→C。</li>
+              <li><b>Y 接</b>：三相末端接成中性点 N；线电压 U<sub>l</sub>=√3U<sub>p</sub>，且线电压超前对应相电压 30°。</li>
+              <li><b>Δ 接</b>：首尾相接成闭合回路，无中线；U<sub>l</sub>=U<sub>p</sub>；对称时回路总电压为零，无环流。</li>
+              <li>对称三相四线制中，中线电流为零，中性点电位相同。</li>
+            </ul>
+          `,
+          hint: 'Y 接线电压是相电压的 √3 倍：220×√3≈381 V，工程上称 380 V。',
+          q: '对称三相电源采用 Y 形连接，相电压有效值 U_p=220 V。其线电压有效值约为？',
+          options: ['220 V', '380 V', '127 V', '440 V'],
+          answer: 1,
+          explain: 'Y 接对称时 Ul=√3Up=√3×220≈381 V，工程上取 380 V。线电压超前对应相电压 30°。'
+        },
+        {
+          id: 'n13-2', title: '线电压 / 相电压、线电流 / 相电流关系', tag: '线相关系',
+          summary: `
+            <p>对称三相电路（正序）：</p>
+            <div class="formula">Y 接：U<sub>l</sub>=√3U<sub>p</sub>（超前 30°），I<sub>l</sub>=I<sub>p</sub></div>
+            <div class="formula">Δ 接：U<sub>l</sub>=U<sub>p</sub>，I<sub>l</sub>=√3I<sub>p</sub>（滞后 30°）</div>
+            <ul class="kp-list">
+              <li>“√3 倍”只适用于对称情况；Y 接看电压，Δ 接看电流。</li>
+              <li>这里 U<sub>p</sub>、I<sub>p</sub> 分别是负载（或电源）每相的电压、电流有效值。</li>
+            </ul>
+          `,
+          hint: 'Δ 接：线电流是相电流的 √3 倍；10×√3≈17.3 A。',
+          q: '对称 Δ 接三相负载，每相电流有效值 I_p=10 A。其线电流有效值约为？',
+          options: ['10 A', '17.3 A', '5.77 A', '30 A'],
+          answer: 1,
+          explain: '对称 Δ 接：Il=√3Ip=√3×10≈17.3 A，且线电流滞后对应相电流 30°。若误用 Y 接关系会得到 10 A。'
+        },
+        {
+          id: 'n13-3', title: '对称三相电路的计算', tag: '单相等效',
+          summary: `
+            <ul class="kp-list">
+              <li>对称三相电路各相独立且相同：取一相计算，其余两相按 120° 相位关系写出。</li>
+              <li>Δ 接负载可先等效为 Y 接：Z<sub>Y</sub>=Z<sub>Δ</sub>/3，再画一相等效电路。</li>
+              <li>对称时中性点等电位，中线电流为零；Y 接每相电压为 U<sub>l</sub>/√3。</li>
+              <li>三相总功率：P=3U<sub>p</sub>I<sub>p</sub>cosφ=√3U<sub>l</sub>I<sub>l</sub>cosφ；Q=√3U<sub>l</sub>I<sub>l</sub>sinφ；S=√3U<sub>l</sub>I<sub>l</sub>。φ 为每相阻抗角。</li>
+            </ul>
+          `,
+          hint: 'Y 接：Up=380/√3≈220 V；Ip=Up/|Z|=220/22=10 A；线电流等于相电流。',
+          q: '对称三相 Y 接负载，线电压 U_l=380 V，每相阻抗 Z=22∠30° Ω。线电流有效值约为？',
+          options: ['10 A', '17.3 A', '5.77 A', '30 A'],
+          answer: 0,
+          explain: 'Y 接相电压 Up=Ul/√3=380/√3≈220 V，相电流 Ip=Up/|Z|=220/22=10 A；Y 接线电流等于相电流，Il=10 A。'
+        },
+        {
+          id: 'n13-4', title: '三相功率计算与二表法测量', tag: '功率测量',
+          summary: `
+            <ul class="kp-list">
+              <li>对称三相：P=√3U<sub>l</sub>I<sub>l</sub>cosφ，Q=√3U<sub>l</sub>I<sub>l</sub>sinφ，S=√3U<sub>l</sub>I<sub>l</sub>；φ 为相电压与相电流的相位差。</li>
+              <li><b>二表法</b>（三相三线制）：两只功率表读数代数和等于总有功功率，P=W₁+W₂。</li>
+              <li>对称负载时：Q 的大小 = √3|W₁−W₂|，感性取正、容性取负（按标准接法）。</li>
+              <li>cosφ&lt;0.5 时，对称感性负载下会有一只表读数为负；应保留负号再相加。</li>
+            </ul>
+          `,
+          hint: '总有功是两表读数之和：4+2=6 kW；对称感性时 Q=√3(4−2)≈3.46 kvar。',
+          q: '对称三相三线制感性负载，用二表法测得两表读数分别为 4 kW 和 2 kW。总三相有功功率 P 和无功功率 Q 分别为？',
+          options: [
+            'P=6 kW，Q≈3.46 kvar',
+            'P=2 kW，Q≈6 kvar',
+            'P=6 kW，Q=2 kvar',
+            'P=6 kW，Q≈1.15 kvar'
+          ],
+          answer: 0,
+          explain: '二表法：P=W₁+W₂=4+2=6 kW。对称感性负载：Q=√3(W大−W小)=√3×(4−2)≈3.46 kvar。'
+        }
+      ]
+    },
+    {
+      id: 'ch14', no: 14, glyph: 'f', title: '频率特性与谐振',
+      tagline: '网络函数、串联 / 并联谐振、品质因数与滤波器',
+      nodes: [
+        {
+          id: 'n14-1', title: '网络函数与频率响应', tag: '频域入门',
+          summary: `
+            <p><b class="hl">网络函数</b>：正弦稳态下输出相量与输入相量之比</p>
+            <div class="formula">H(jω) = Ẏ(jω) / Ẋ(jω)</div>
+            <ul class="kp-list">
+              <li>|H(jω)| 随 ω 变化为幅频特性，arg H(jω) 为相频特性。</li>
+              <li>由电路列相量方程求得；也可将网络函数 H(s) 中的 s 换成 jω（限于正弦稳态）。</li>
+              <li>根据幅频特性分为低通、高通、带通、带阻等。</li>
+            </ul>
+          `,
+          hint: '分压：电容电压 = [1/(jωC)] / [R+1/(jωC)] × 输入，整理得 1/(1+jωRC)。',
+          q: 'RC 串联电路，输入为总电压，输出取自电容电压。其网络函数 H(jω) 为？',
+          options: [
+            '1 / (1 + jωRC)',
+            'jωRC / (1 + jωRC)',
+            '1 / (jωRC)',
+            'jωRC'
+          ],
+          answer: 0,
+          explain: '电容与电阻串联分压：H=U̇C/U̇=[1/(jωC)]/[R+1/(jωC)]=1/(1+jωRC)。低频 |H|→1，高频 |H|→0，是低通特性。'
+        },
+        {
+          id: 'n14-2', title: 'RLC 串联谐振与并联谐振', tag: '谐振条件',
+          summary: `
+            <ul class="kp-list">
+              <li><b>串联谐振</b>：X<sub>L</sub>=X<sub>C</sub>，即 ω₀L=1/(ω₀C)，端口呈纯电阻 Z=R（最小），电压源激励下电流最大。</li>
+              <li><b>并联谐振</b>（理想 L、C 并联）：电纳相消 B<sub>L</sub>=B<sub>C</sub>，导纳最小、阻抗最大，电流源激励下端电压最大。</li>
+              <li>理想 LC 的串、并联谐振角频率均为 ω₀=1/√(LC)，f₀=1/(2π√(LC))。</li>
+              <li>串联谐振时 U<sub>L</sub>=U<sub>C</sub>=Q<sub>品质</sub>U，可能远高于电源电压（过电压）。</li>
+            </ul>
+          `,
+          hint: 'f₀=ω₀/(2π)=1/(2π√(LC))；ω₀=1/√(10×10⁻³×1×10⁻⁶)=10⁴ rad/s。',
+          q: 'RLC 串联电路 L=10 mH、C=1 μF。其谐振角频率和谐振频率分别为？',
+          options: [
+            'ω₀=10⁴ rad/s，f₀≈1.59 kHz',
+            'ω₀=10⁴ rad/s，f₀≈10 kHz',
+            'ω₀=10⁵ rad/s，f₀≈15.9 kHz',
+            'ω₀=10³ rad/s，f₀≈159 Hz'
+          ],
+          answer: 0,
+          explain: 'ω₀=1/√(LC)=1/√(10×10⁻³×1×10⁻⁶)=1/√(10⁻⁸)=10⁴ rad/s。f₀=ω₀/(2π)=10⁴/(2π)≈1.59×10³ Hz≈1.59 kHz。'
+        },
+        {
+          id: 'n14-3', title: '谐振条件、谐振频率与品质因数', tag: '选择性与带宽',
+          summary: `
+            <ul class="kp-list">
+              <li>串联品质因数：Q=ω₀L/R=1/(ω₀CR)=(1/R)√(L/C)。</li>
+              <li>并联 RLC（R 与 L、C 并联）：Q=R/(ω₀L)=ω₀CR=R√(C/L)。</li>
+              <li>Q 越高，谐振曲线越尖锐，选择性越好；串联谐振时电感、电容电压可放大 Q 倍。</li>
+              <li>通频带（半功率带宽）：BW=ω₀/Q（rad/s）或 Δf=f₀/Q；半功率点为 |H|=|H|<sub>max</sub>/√2。</li>
+            </ul>
+          `,
+          hint: '先用 L、C 求 ω₀=10⁴ rad/s，再用 Q=ω₀L/R=10⁴×0.01/5。',
+          q: 'RLC 串联电路 R=5 Ω、L=10 mH、C=1 μF。谐振时的品质因数 Q 为？',
+          options: ['10', '20', '0.05', '200'],
+          answer: 1,
+          explain: 'ω₀=1/√(LC)=10⁴ rad/s；Q=ω₀L/R=10⁴×10×10⁻³/5=100/5=20。也可用 Q=(1/R)√(L/C)=(1/5)√(0.01/10⁻⁶)=20。'
+        },
+        {
+          id: 'n14-4', title: '滤波器的基本概念', tag: '滤波入门',
+          summary: `
+            <ul class="kp-list">
+              <li><b>低通</b>：低频通过、高频衰减；<b>高通</b>：高频通过、低频衰减；<b>带通</b>：通带内通过；<b>带阻</b>：阻带内衰减（如陷波器）。</li>
+              <li>截止频率常定义为 |H| 下降到最大值的 1/√2（−3 dB）处。</li>
+              <li>RC 低通（输出取自电容）：H=1/(1+jωRC)，ω<sub>c</sub>=1/(RC)；RC 高通（输出取自电阻）：H=jωRC/(1+jωRC)。</li>
+              <li>滤波器阶数越高，过渡带越陡；无源滤波器由 R、L、C 构成，有源滤波器还含运放。</li>
+            </ul>
+          `,
+          hint: '低频时电容近似开路，输出≈输入；高频时电容近似短路，输出→0，所以是低通。',
+          q: 'RC 串联电路（R 在前、C 在后），输出电压取自电容两端。该电路属于什么滤波器？截止角频率为？',
+          options: [
+            '低通滤波器，ωc=1/(RC)',
+            '高通滤波器，ωc=1/(RC)',
+            '带通滤波器，ωc=RC',
+            '低通滤波器，ωc=RC'
+          ],
+          answer: 0,
+          explain: '输出取自电容：H=1/(1+jωRC)。ω→0 时 |H|→1（低频通过），ω→∞ 时 |H|→0（高频衰减），为低通；|H|=1/√2 时 ω=1/(RC)，即截止角频率。'
+        }
+      ]
+    }
+  ],
+  boss: {
+    id: 'boss3', no: 'BOSS', glyph: '☠', title: '星海终局',
+    tagline: '串联谐振 × 功率综合',
+    nodes: [
+      {
+        id: 'boss3', title: '综合试炼：RLC 串联谐振全链路', tag: '阶段 BOSS',
+        summary: `
+          <p>RLC 串联电路接正弦电压源 U<sub>s</sub>=100 V（有效值），R=10 Ω，L=0.1 H，C=10 μF。调节电源频率使电路发生串联谐振。</p>
+          <ul class="kp-list">
+            <li>求谐振角频率 ω₀ 与品质因数 Q；</li>
+            <li>求谐振时的电流有效值 I 与电路有功功率 P。</li>
+          </ul>
+          <div class="warn"><b>提示</b>　串联谐振时 X<sub>L</sub>=X<sub>C</sub>，阻抗最小且等于 R。</div>
+        `,
+        hint: 'ω₀=1/√(LC)，Q=ω₀L/R，谐振时 Z=R，I=U/R，P=I²R。',
+        q: '该电路谐振时，ω₀、品质因数 Q、电流 I 和有功功率 P 分别为？',
+        options: [
+          'ω₀=1000 rad/s，Q=10，I=10 A，P=1000 W',
+          'ω₀=1000 rad/s，Q=100，I=10 A，P=1000 W',
+          'ω₀=100 rad/s，Q=10，I=10 A，P=100 W',
+          'ω₀=1000 rad/s，Q=10，I=1 A，P=10 W'
+        ],
+        answer: 0,
+        explain: 'ω₀=1/√(LC)=1/√(0.1×10×10⁻⁶)=1/√10⁻⁶=1000 rad/s。Q=ω₀L/R=1000×0.1/10=10。谐振时 Z=R=10 Ω，I=U/R=100/10=10 A，P=I²R=10²×10=1000 W。'
+      }
+    ]
+  }
+};
+
+(() => {
+  'use strict';
+
+  /* ============================================================
+     0. Build course graph from embedded data
+     ============================================================ */
+  const COURSE = [PART1, PART2, PART3];
+  const CHAPTERS = [];
+  const BOSSES = [];
+  const ALL_NODES = [];
+
+  COURSE.forEach((part, pi) => {
+    part.index = pi;
+    part.chapters.forEach((ch, ci) => {
+      ch.kind = 'chapter';
+      ch.part = part;
+      ch.partIndex = pi;
+      ch.chapterIndex = ci;
+      ch.total = ch.nodes.length;
+      ch.nodes.forEach((node, ni) => {
+        node.chapter = ch;
+        node.chapterId = ch.id;
+        node.kind = 'chapter';
+        node.part = part;
+        node.order = ni;
+        ALL_NODES.push(node);
+      });
+      CHAPTERS.push(ch);
+    });
+    const boss = part.boss;
+    boss.kind = 'boss';
+    boss.part = part;
+    boss.partIndex = pi;
+    boss.chapterIndex = -1;
+    boss.total = boss.nodes.length;
+    boss.nodes.forEach(node => {
+      node.chapter = boss;
+      node.chapterId = boss.id;
+      node.kind = 'boss';
+      node.part = part;
+      node.order = 0;
+      ALL_NODES.push(node);
+    });
+    BOSSES.push(boss);
+  });
+
+  const NODE_BY_ID = new Map(ALL_NODES.map(n => [n.id, n]));
+  const CHAPTER_BY_ID = new Map([...CHAPTERS, ...BOSSES].map(ch => [ch.id, ch]));
+  const TOTAL = ALL_NODES.length;
+  const TOTAL_CHAPTER_NODES = CHAPTERS.reduce((sum, ch) => sum + ch.nodes.length, 0);
+  const LETTERS = ['A', 'B', 'C', 'D'];
+  const STORAGE_KEY = 'circuit-quest-v1';
+
+  /* ============================================================
+     1. Small helpers
+     ============================================================ */
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const icon = (name, cls = '') => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
+  const pad2 = n => String(n).padStart(2, '0');
+  const prefersReduced = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const isCoarse = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const debounce = (fn, ms) => { let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); }; };
+
+  /* ============================================================
+     2. Persistent state
+     ============================================================ */
+  function defaultState() {
+    return { version: 1, answers: {}, sound: true, last: null, seconds: 0, streak: 0, maxStreak: 0 };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return defaultState();
+      const s = defaultState();
+      s.sound = parsed.sound !== false;
+      s.last = typeof parsed.last === 'string' ? parsed.last : null;
+      s.seconds = Number.isFinite(parsed.seconds) ? Math.max(0, parsed.seconds) : 0;
+      s.streak = Number.isInteger(parsed.streak) ? Math.max(0, parsed.streak) : 0;
+      s.maxStreak = Number.isInteger(parsed.maxStreak) ? Math.max(s.streak, parsed.maxStreak) : s.streak;
+      if (parsed.answers && typeof parsed.answers === 'object') {
+        Object.keys(parsed.answers).forEach(id => {
+          const node = NODE_BY_ID.get(id);
+          const a = parsed.answers[id];
+          if (!node || !a || typeof a !== 'object') return;
+          const clean = {
+            wrong: Number.isFinite(a.wrong) && a.wrong > 0 ? Math.floor(a.wrong) : 0,
+            solved: !!a.solved
+          };
+          if (clean.solved) {
+            clean.selected = Number.isInteger(a.selected) && a.selected >= 0 && a.selected < node.options.length ? a.selected : node.answer;
+          }
+          s.answers[id] = clean;
+        });
+      }
+      return s;
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage unavailable: keep in memory */ }
+  }
+
+  /* ============================================================
+     3. Derived values
+     ============================================================ */
+  const isSolved = id => !!(state.answers[id] && state.answers[id].solved);
+  const isFirstTry = id => isSolved(id) && state.answers[id].wrong === 0;
+
+  function xpOfNode(node) {
+    if (!isSolved(node.id)) return 0;
+    if (node.kind === 'boss') return isFirstTry(node.id) ? 30 : 10;
+    return isFirstTry(node.id) ? 10 : 3;
+  }
+  function totalXP() { return ALL_NODES.reduce((sum, n) => sum + xpOfNode(n), 0); }
+  function solvedCount() { return ALL_NODES.reduce((sum, n) => sum + (isSolved(n.id) ? 1 : 0), 0); }
+  function firstTryCount() { return ALL_NODES.reduce((sum, n) => sum + (isFirstTry(n.id) ? 1 : 0), 0); }
+  function accuracyText() {
+    const solved = solvedCount();
+    return solved ? Math.round(firstTryCount() / solved * 100) + '%' : '—';
+  }
+  function allComplete() { return solvedCount() === TOTAL; }
+
+  function chapterStats(ch) {
+    const total = ch.nodes.length;
+    let solved = 0, first = 0;
+    ch.nodes.forEach(n => {
+      if (isSolved(n.id)) { solved++; if (isFirstTry(n.id)) first++; }
+    });
+    const complete = total > 0 && solved === total;
+    const rate = total ? first / total : 0;
+    const stars = complete ? (rate >= 0.9 ? 3 : rate >= 0.7 ? 2 : 1) : 0;
+    return { total, solved, first, complete, stars, rate };
+  }
+
+  function partStats(part) {
+    let total = 0, solved = 0;
+    part.chapters.forEach(ch => {
+      const st = chapterStats(ch);
+      total += st.total;
+      solved += st.solved;
+    });
+    const bst = chapterStats(part.boss);
+    total += bst.total;
+    solved += bst.solved;
+    return { total, solved, pct: total ? Math.round(solved / total * 100) : 0 };
+  }
+
+  function isBossUnlocked(boss) {
+    return boss.nodes.every(n => isSolved(n.id)) || boss.part.chapters.every(ch => chapterStats(ch).complete);
+  }
+
+  function firstUnsolvedNode(ch) {
+    return ch.nodes.find(n => !isSolved(n.id)) || ch.nodes[0];
+  }
+
+  function wrongList() {
+    return ALL_NODES
+      .filter(n => state.answers[n.id] && state.answers[n.id].wrong > 0)
+      .map(n => ({ node: n, entry: state.answers[n.id] }));
+  }
+
+  function nextRecommended() {
+    if (allComplete()) return null;
+    const last = state.last ? CHAPTER_BY_ID.get(state.last) : null;
+    if (last && (last.kind === 'chapter' || isBossUnlocked(last)) && !chapterStats(last).complete) {
+      return { chapter: last, node: firstUnsolvedNode(last) };
+    }
+    for (const ch of CHAPTERS) {
+      if (!chapterStats(ch).complete) return { chapter: ch, node: firstUnsolvedNode(ch) };
+    }
+    for (const b of BOSSES) {
+      if (isBossUnlocked(b) && !chapterStats(b).complete) return { chapter: b, node: b.nodes[0] };
+    }
+    return null;
+  }
+
+  function nextTargetAfter(ch) {
+    if (ch.kind === 'chapter') {
+      const part = ch.part;
+      const idx = part.chapters.indexOf(ch);
+      for (let i = idx + 1; i < part.chapters.length; i++) {
+        if (!chapterStats(part.chapters[i]).complete) return part.chapters[i];
+      }
+      if (isBossUnlocked(part.boss) && !chapterStats(part.boss).complete) return part.boss;
+    }
+    for (const c of CHAPTERS) {
+      if (!chapterStats(c).complete) return c;
+    }
+    for (const b of BOSSES) {
+      if (isBossUnlocked(b) && !chapterStats(b).complete) return b;
+    }
+    return null;
+  }
+
+  /* ============================================================
+     4. UI helpers
+     ============================================================ */
+  let current = null; // { chapter, nodeId, selected, answered, showHint, justCompleted }
+  let toastTimer = 0;
+
+  function showScreen(name) {
+    $('#homeScreen').classList.toggle('active', name === 'home');
+    $('#levelScreen').classList.toggle('active', name === 'level');
+  }
+
+  function showToast(message, tone = '') {
+    const el = $('#toast');
+    if (!el) return;
+    el.textContent = message;
+    el.className = 'toast show' + (tone === 'warn' ? ' warn' : '');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.className = 'toast' + (tone === 'warn' ? ' warn' : ''); }, 2600);
+  }
+
+  function updateHeader() {
+    const xp = totalXP();
+    const solved = solvedCount();
+    const streak = state.streak || 0;
+    $('#xpVal').textContent = String(xp);
+    $('#solvedVal').textContent = solved + '/' + TOTAL;
+    $('#streakVal').textContent = String(streak);
+    const chip = $('#streakChip');
+    chip.classList.toggle('hot', streak >= 2);
+    chip.title = '当前连击 ' + streak + ' · 最高连击 ' + state.maxStreak;
+  }
+
+  function updateSoundButton() {
+    const btn = $('#soundBtn');
+    if (!btn) return;
+    btn.innerHTML = icon(state.sound ? 'volume' : 'mute');
+    btn.setAttribute('aria-label', state.sound ? '关闭音效' : '开启音效');
+    btn.title = state.sound ? '音效：开' : '音效：关';
+  }
+
+  function updateHero() {
+    const solved = solvedCount();
+    const complete = solved === TOTAL;
+    const rec = nextRecommended();
+    const label = $('#heroCtaLabel');
+    const cta = $('#heroCta');
+    if (complete) {
+      label.textContent = '查看通关战绩';
+      cta.classList.remove('btn-primary');
+      cta.classList.add('btn-gold');
+    } else {
+      cta.classList.add('btn-primary');
+      cta.classList.remove('btn-gold');
+      if (solved === 0) label.textContent = '开始闯关 · 第 1 关';
+      else if (rec) label.textContent = rec.chapter.kind === 'boss' ? '继续闯关 · 挑战 BOSS' : '继续闯关 · 第 ' + rec.chapter.no + ' 关';
+      else label.textContent = '继续闯关';
+    }
+    const pct = Math.round(solved / TOTAL * 100);
+    $('#heroSolved').textContent = String(solved);
+    $('#heroAcc').textContent = accuracyText();
+    $('#heroStreak').textContent = String(state.maxStreak || 0);
+    $('#corePercent').textContent = pct + '%';
+    $('#coreFraction').textContent = solved + ' / ' + TOTAL;
+    $('#coreRing').style.setProperty('--p', pct);
+    const wl = wrongList();
+    $('#wrongCount').textContent = String(wl.length);
+    $('#wrongCount').classList.toggle('has', wl.length > 0);
+  }
+
+  function starsHTML(count, max = 3, label = '') {
+    let html = '';
+    for (let i = 0; i < max; i++) {
+      html += `<svg class="ic${i < count ? ' on' : ''}" aria-hidden="true"><use href="#i-star"></use></svg>`;
+    }
+    return `<span class="stars" role="img" aria-label="${label || '星章 ' + count + '/' + max}">${html}</span>`;
+  }
+
+  /* ============================================================
+     5. Home screen
+     ============================================================ */
+  function chapterCardHTML(ch, part) {
+    const st = chapterStats(ch);
+    const statusText = st.complete ? '已通关' : st.solved > 0 ? '进行中' : '未挑战';
+    const statusCls = st.complete ? 'done' : st.solved > 0 ? 'active' : '';
+    const dots = ch.nodes.map(n => `<i class="${isSolved(n.id) ? 'on' : ''}"></i>`).join('');
+    return `<button type="button" class="chapter-card${st.complete ? ' is-done' : ''}" data-action="open" data-id="${ch.id}" aria-label="第 ${ch.no} 关 ${ch.title}，${statusText}">
+      <span class="cc-top"><span class="cc-index">LEVEL ${pad2(ch.no)}</span><span class="cc-status ${statusCls}">${statusText}</span></span>
+      <span class="cc-glyph" aria-hidden="true">${ch.glyph}</span>
+      <span class="cc-title">${ch.title}</span>
+      <span class="cc-desc">${ch.tagline}</span>
+      <span class="cc-dots" aria-hidden="true">${dots}</span>
+      <span class="cc-foot">
+        <span class="cc-count">${st.solved}/${st.total} 考点</span>
+        ${starsHTML(st.stars, 3, st.complete ? '获得 ' + st.stars + ' 颗星' : '尚未通关')}
+        <span class="cc-go">${st.complete ? '复习' : '进入'} ${icon('arrow-right')}</span>
+      </span>
+    </button>`;
+  }
+
+  function bossCardHTML(part) {
+    const boss = part.boss;
+    const st = chapterStats(boss);
+    const unlocked = isBossUnlocked(boss);
+    const done = st.complete;
+    const stateClass = done ? ' is-done' : !unlocked ? ' is-locked' : '';
+    const tag = done ? 'STAGE BOSS · 已击破' : unlocked ? 'STAGE BOSS · 已解锁' : 'STAGE BOSS · 未解锁';
+    const hint = unlocked ? boss.tagline : boss.tagline + ' · 通关本幕全部关卡后解锁';
+    return `<div class="boss-card${stateClass}">
+      <div class="boss-icon">${icon(done ? 'crown' : unlocked ? 'crown' : 'lock')}</div>
+      <div class="boss-info">
+        <span class="boss-tag">${tag}</span>
+        <h3>${boss.title}</h3>
+        <p>${hint}</p>
+      </div>
+      <button type="button" class="btn ${unlocked ? 'btn-gold' : 'btn-ghost'} btn-sm boss-btn" data-action="open" data-id="${boss.id}" ${unlocked ? '' : 'disabled'}>
+        ${done ? '再战 BOSS' : unlocked ? '挑战 BOSS' : '尚未解锁'} ${icon(unlocked ? 'crown' : 'lock')}
+      </button>
+    </div>`;
+  }
+
+  function partHTML(part) {
+    const ps = partStats(part);
+    return `<section class="part-block" style="--accent:${part.accent};--accent2:${part.accent2}" aria-label="${part.kicker}">
+      <div class="part-head">
+        <div class="part-act">${part.act}</div>
+        <div class="part-title-row">
+          <span class="part-kicker">${part.kicker}</span>
+          <h2>${part.title}</h2>
+          <p>${part.subtitle}</p>
+        </div>
+        <div class="part-progress">
+          <div class="row"><span>本幕进度</span><b>${ps.solved} / ${ps.total}</b></div>
+          <div class="progress"><i style="width:${ps.pct}%"></i></div>
+        </div>
+      </div>
+      <div class="chapter-grid">${part.chapters.map(ch => chapterCardHTML(ch, part)).join('')}</div>
+      ${bossCardHTML(part)}
+    </section>`;
+  }
+
+  function renderHome() {
+    updateHero();
+    updateHeader();
+    $('#partsContainer').innerHTML = COURSE.map(partHTML).join('');
+  }
+
+  function showHome() {
+    current = null;
+    closeModal(true);
+    showScreen('home');
+    renderHome();
+    window.scrollTo(0, 0);
+  }
+
+  /* ============================================================
+     6. Level screen
+     ============================================================ */
+  function currentNode() {
+    if (!current) return null;
+    return current.chapter.nodes.find(n => n.id === current.nodeId) || current.chapter.nodes[0];
+  }
+
+  function openChapter(target, nodeId) {
+    const ch = typeof target === 'string' ? CHAPTER_BY_ID.get(target) : target;
+    if (!ch) return;
+    if (ch.kind === 'boss' && !isBossUnlocked(ch)) {
+      showToast('先通关本幕全部关卡，才能挑战 BOSS', 'warn');
+      return;
+    }
+    const requested = nodeId ? ch.nodes.find(n => n.id === nodeId) : null;
+    const node = requested || firstUnsolvedNode(ch);
+    state.last = ch.id;
+    saveState();
+    current = { chapter: ch, nodeId: node.id, selected: null, answered: false, showHint: false, justCompleted: false };
+    closeModal(true);
+    showScreen('level');
+    renderLevel();
+    window.scrollTo(0, 0);
+  }
+
+  function openNode(nodeId, opts = {}) {
+    if (!current) return;
+    const ch = current.chapter;
+    const node = ch.nodes.find(n => n.id === nodeId);
+    if (!node) return;
+    current.nodeId = node.id;
+    current.selected = null;
+    current.answered = false;
+    current.showHint = false;
+    current.justCompleted = false;
+    state.last = ch.id;
+    saveState();
+    renderLevel();
+    if (opts.scrollMobile && window.innerWidth <= 960) {
+      requestAnimationFrame(() => {
+        const stage = $('#stage');
+        if (stage) stage.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' });
+      });
+    }
+  }
+
+  function knowledgeHTML(node) {
+    const kicker = node.kind === 'boss' ? 'BOSS BRIEFING' : 'KNOWLEDGE CHIP';
+    const pill = node.kind === 'boss' ? '作战简报' : node.tag;
+    return `<article class="k-card">
+      <div class="card-kicker">${icon('book')} ${kicker}<span class="pill">${pill}</span></div>
+      <h3>${node.title}</h3>
+      <div class="k-body">${node.summary}</div>
+    </article>`;
+  }
+
+  function quizHTML(node, ch, idx) {
+    const entry = state.answers[node.id];
+    const solved = !!(entry && entry.solved);
+    const selected = solved ? entry.selected : current.selected;
+    const answered = solved || current.answered;
+    const wrongAttempt = answered && !solved;
+    const showHint = !!current.showHint;
+
+    const optionsHTML = node.options.map((opt, i) => {
+      let cls = '';
+      if (answered) {
+        if (i === node.answer) cls = 'correct';
+        else if (i === selected && wrongAttempt) cls = 'wrong';
+        else cls = 'dim';
+      } else if (i === selected) {
+        cls = 'selected';
+      }
+      return `<button type="button" class="opt${cls ? ' ' + cls : ''}" data-action="option" data-index="${i}" ${answered ? 'disabled' : ''} aria-pressed="${i === selected}">
+        <span class="opt-key">${LETTERS[i]}</span><span class="opt-text">${opt}</span>
+      </button>`;
+    }).join('');
+
+    let resultHTML = '';
+    if (solved) {
+      const first = entry.wrong === 0;
+      resultHTML = `<div class="result ok" role="status">
+        <div class="result-head">${icon('check')}<span>${first ? '一次命中！' : '重试后通关'}</span><span class="result-sub">${first ? '首答正确 · 全额 XP' : '本题不计入首答正确'}</span><span class="ans-mark">答案 ${LETTERS[node.answer]}</span></div>
+        <p class="explain"><b>解析</b>　${node.explain}</p>
+      </div>`;
+    } else if (wrongAttempt) {
+      resultHTML = `<div class="result bad" role="status">
+        <div class="result-head">${icon('x')}<span>差一点，再想想</span><span class="result-sub">已选 ${LETTERS[selected]}</span><span class="ans-mark">正确答案 ${LETTERS[node.answer]}</span></div>
+        <p class="explain"><b>解析</b>　${node.explain}</p>
+      </div>`;
+    }
+
+    let actionsHTML = '';
+    if (solved) {
+      let label;
+      if (current.justCompleted) {
+        label = ch.kind === 'boss' ? '击破 BOSS · 领取战报' : '领取星章 · 查看战报';
+      } else {
+        const nextAfter = ch.nodes.slice(idx + 1).find(n => !isSolved(n.id));
+        const remaining = ch.nodes.some(n => !isSolved(n.id));
+        label = nextAfter ? '下一个考点' : remaining ? '继续未完成考点' : '返回关卡地图';
+      }
+      actionsHTML = `<button type="button" class="btn btn-primary" data-action="next">${label} ${icon('arrow-right')}</button>`;
+    } else if (wrongAttempt) {
+      actionsHTML = `<button type="button" class="btn btn-primary" data-action="retry">${icon('rotate')} 再战一次</button>
+        <button type="button" class="btn btn-ghost" data-action="scrolltop">${icon('book')} 回看知识芯片</button>
+        <span class="shortcut-hint retry-note">答错不扣 XP，但本题不再计首答正确</span>`;
+    } else {
+      actionsHTML = `<button type="button" class="btn btn-primary" data-action="submit" ${selected === null ? 'disabled' : ''}>${icon('target')} 确认作答</button>
+        <span class="shortcut-hint">${isCoarse ? '点选答案后确认' : '快捷键：A–D 选择 · Enter 确认'}</span>`;
+    }
+
+    return `<article class="q-card" id="quizCard">
+      <div class="q-head">
+        <div class="q-title-row">${icon('target')}<h3>实战检测</h3><span class="q-badge${node.kind === 'boss' ? ' boss' : ''}">${node.kind === 'boss' ? 'BOSS 综合题' : '单选 · 1 题'}</span></div>
+        <button type="button" class="hint-btn" data-action="hint" aria-expanded="${showHint}" aria-controls="hintBox">${icon('bulb')} <span>${showHint ? '收起提示' : '提示'}</span></button>
+      </div>
+      <p class="q-text">${node.q}</p>
+      <div class="hint-box${showHint ? ' show' : ''}" id="hintBox">${icon('bulb')}<span><b>提示：</b>${node.hint}</span></div>
+      <div class="options" role="group" aria-label="选项">${optionsHTML}</div>
+      ${resultHTML}
+      <div class="quiz-actions">${actionsHTML}</div>
+    </article>`;
+  }
+
+  function renderLevel() {
+    if (!current) return;
+    const ch = current.chapter;
+    const node = currentNode();
+    if (!node) return;
+    const idx = ch.nodes.indexOf(node);
+    const st = chapterStats(ch);
+    const part = ch.part;
+    const pct = Math.round(st.solved / st.total * 100);
+
+    const nodesHTML = ch.nodes.map((n, i) => {
+      const solved = isSolved(n.id);
+      const retry = !solved && state.answers[n.id] && state.answers[n.id].wrong > 0;
+      const cls = solved ? ' solved' : retry ? ' retry' : '';
+      const stateIcon = solved ? icon('check') : retry ? icon('rotate') : '<span class="node-dot"></span>';
+      return `<button type="button" class="node-btn${cls}${n.id === node.id ? ' active' : ''}" data-action="node" data-id="${n.id}" aria-current="${n.id === node.id ? 'step' : 'false'}" title="${n.title}">
+        <span class="node-num">${pad2(i + 1)}</span>
+        <span class="node-name">${n.title}</span>
+        <span class="node-state">${stateIcon}</span>
+      </button>`;
+    }).join('');
+
+    $('#levelScreen').innerHTML = `<div class="shell level-shell" style="--accent:${part.accent};--accent2:${part.accent2}">
+      <div class="level-top">
+        <div class="level-left">
+          <button type="button" class="btn btn-ghost btn-sm back-btn" data-action="home">${icon('arrow-left')} 关卡地图</button>
+          <div class="level-title-wrap">
+            <span class="level-kicker">${ch.kind === 'boss' ? 'STAGE BOSS' : 'LEVEL ' + pad2(ch.no)} · ${part.title}</span>
+            <h2>${ch.kind === 'boss' ? ch.title : '第 ' + ch.no + ' 关 · ' + ch.title}</h2>
+          </div>
+        </div>
+        <div class="level-progress-box">
+          <div class="level-progress-text"><span>本关进度${ch.kind === 'boss' ? ' · 击败 BOSS 即通关' : ''}</span><b>${st.solved} / ${st.total}</b></div>
+          <div class="progress"><i style="width:${pct}%"></i></div>
+        </div>
+      </div>
+      <div class="level-layout">
+        <aside class="rail" aria-label="本关考点导航">
+          <div class="rail-head">
+            <span>本关考点</span><span class="rail-count">${st.solved}/${st.total}</span>
+            <button type="button" class="rail-reset" data-action="resetchapter" title="重置本关记录" aria-label="重置本关记录">${icon('rotate')}</button>
+          </div>
+          <nav class="node-list" aria-label="考点列表">${nodesHTML}</nav>
+        </aside>
+        <div class="stage" id="stage">
+          ${knowledgeHTML(node)}
+          ${quizHTML(node, ch, idx)}
+        </div>
+      </div>
+    </div>`;
+    updateHeader();
+  }
+
+  function revealResult(shake) {
+    requestAnimationFrame(() => {
+      const stage = $('#stage');
+      const result = stage ? $('.result', stage) : null;
+      if (result) {
+        const r = result.getBoundingClientRect();
+        if (r.bottom > window.innerHeight - 8 || r.top < 72) {
+          result.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'nearest' });
+        }
+      }
+      if (shake) {
+        const card = $('#quizCard');
+        if (card) {
+          card.classList.remove('shake');
+          void card.offsetWidth;
+          card.classList.add('shake');
+        }
+      }
+    });
+  }
+
+  function selectOption(i) {
+    if (!current) return;
+    const node = currentNode();
+    if (!node || isSolved(node.id) || current.answered) return;
+    if (!Number.isInteger(i) || i < 0 || i >= node.options.length) return;
+    current.selected = i;
+    const stage = $('#stage');
+    if (!stage) return;
+    $$('.opt', stage).forEach((btn, idx) => {
+      const on = idx === i;
+      btn.classList.toggle('selected', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    const submit = $('[data-action="submit"]', stage);
+    if (submit) {
+      submit.disabled = false;
+      if (!isCoarse) { try { submit.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
+    playSound('select');
+  }
+
+  function submitAnswer() {
+    if (!current) return;
+    const node = currentNode();
+    const ch = current.chapter;
+    if (!node || isSolved(node.id) || current.answered || current.selected === null) return;
+    const wasComplete = chapterStats(ch).complete;
+    let entry = state.answers[node.id];
+    if (!entry) {
+      entry = { wrong: 0, solved: false };
+      state.answers[node.id] = entry;
+    }
+    const chosen = current.selected;
+
+    if (chosen === node.answer) {
+      const first = entry.wrong === 0;
+      entry.solved = true;
+      entry.selected = chosen;
+      if (first) {
+        state.streak = (state.streak || 0) + 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+      current.answered = true;
+      current.justCompleted = !wasComplete && chapterStats(ch).complete;
+      saveState();
+      updateHeader();
+      renderLevel();
+      revealResult(false);
+      playSound(current.justCompleted ? 'clear' : 'correct');
+      vibrate(25);
+    } else {
+      entry.wrong = (entry.wrong || 0) + 1;
+      entry.solved = false;
+      delete entry.selected;
+      state.streak = 0;
+      current.answered = true;
+      saveState();
+      updateHeader();
+      renderLevel();
+      revealResult(true);
+      playSound('wrong');
+      vibrate(80);
+    }
+  }
+
+  function retryQuestion() {
+    if (!current) return;
+    current.selected = null;
+    current.answered = false;
+    current.justCompleted = false;
+    renderLevel();
+    playSound('click');
+    const card = $('#quizCard');
+    if (card) card.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'center' });
+  }
+
+  function toggleHint() {
+    if (!current) return;
+    const box = $('#hintBox');
+    const btn = $('[data-action="hint"]', $('#stage'));
+    if (!box) return;
+    current.showHint = !current.showHint;
+    box.classList.toggle('show', current.showHint);
+    if (btn) {
+      btn.setAttribute('aria-expanded', String(current.showHint));
+      btn.innerHTML = icon('bulb') + ' <span>' + (current.showHint ? '收起提示' : '提示') + '</span>';
+    }
+    playSound('select');
+  }
+
+  function goNext() {
+    if (!current) return;
+    const ch = current.chapter;
+    if (!isSolved(current.nodeId)) return;
+    if (current.justCompleted) {
+      current.justCompleted = false;
+      openClearModal(ch);
+      return;
+    }
+    const idx = ch.nodes.findIndex(n => n.id === current.nodeId);
+    const nextAfter = ch.nodes.slice(idx + 1).find(n => !isSolved(n.id));
+    if (nextAfter) { openNode(nextAfter.id, { scrollMobile: true }); return; }
+    const remaining = ch.nodes.find(n => !isSolved(n.id));
+    if (remaining) { openNode(remaining.id, { scrollMobile: true }); return; }
+    showHome();
+  }
+
+  /* ============================================================
+     7. Clear / boss / report / wrong book modals
+     ============================================================ */
+  let modalToken = 0;
+  let modalState = null;
+
+  function openModal(html, opts = {}) {
+    const lastFocus = document.activeElement;
+    const token = ++modalToken;
+    modalState = { lastFocus: lastFocus && lastFocus.focus ? lastFocus : null };
+    const root = $('#modalRoot');
+    root.innerHTML = `<div class="modal-layer" data-modal-backdrop>
+      <div class="modal${opts.wide ? ' modal-wide' : ''}${opts.className ? ' ' + opts.className : ''}" role="dialog" aria-modal="true" aria-label="${opts.label || '对话框'}" tabindex="-1">
+        <button type="button" class="icon-btn modal-close" data-action="closemodal" aria-label="关闭">${icon('x')}</button>
+        ${html}
+      </div>
+    </div>`;
+    const layer = $('.modal-layer', root);
+    document.body.classList.add('modal-open');
+    requestAnimationFrame(() => { if (token === modalToken) layer.classList.add('show'); });
+    setTimeout(() => {
+      if (token !== modalToken) return;
+      const focusTarget = layer.querySelector('[data-autofocus]') || layer.querySelector('.modal');
+      if (focusTarget) { try { focusTarget.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }, 50);
+    return layer;
+  }
+
+  function closeModal(immediate = false) {
+    const root = $('#modalRoot');
+    const layer = root ? $('.modal-layer', root) : null;
+    const token = ++modalToken;
+    const last = modalState ? modalState.lastFocus : null;
+    modalState = null;
+    const finish = () => {
+      if (token !== modalToken) return;
+      if (root) root.innerHTML = '';
+      document.body.classList.remove('modal-open');
+      if (last && document.contains(last)) {
+        try { last.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+      }
+    };
+    if (!layer || immediate) { finish(); return; }
+    layer.classList.remove('show');
+    setTimeout(finish, 220);
+  }
+
+  function openClearModal(ch) {
+    const st = chapterStats(ch);
+    const isBoss = ch.kind === 'boss';
+    const part = ch.part;
+    const next = nextTargetAfter(ch);
+    const finished = allComplete();
+    const xp = ch.nodes.reduce((sum, n) => sum + xpOfNode(n), 0);
+    const starsHTMLBig = isBoss
+      ? `<div class="boss-win-badge">${icon('crown')}<span>BOSS CLEARED</span></div>`
+      : `<div class="big-stars" aria-label="获得 ${st.stars} 颗星">${[0, 1, 2].map(i => `<span class="big-star${i < st.stars ? ' on' : ''}" style="--d:${i * 0.12}s">${icon('star')}</span>`).join('')}</div>
+         <div class="star-caption">${st.stars === 3 ? '首答全对，电流拉满！' : st.stars === 2 ? '稳健通关，再刷一次可冲满星' : '成功通关！错题已收进错题本'}</div>`;
+    const nextHTML = next
+      ? `<div class="next-hint">${icon('arrow-right')} 下一站：${next.kind === 'boss' ? next.title + '（阶段 BOSS）' : '第 ' + next.no + ' 关 · ' + next.title}</div>`
+      : finished
+        ? `<div class="next-hint">${icon('trophy')} 全剧终！所有关卡与 BOSS 已通关</div>`
+        : `<div class="next-hint">${icon('map')} 本幕已通关，返回地图继续其他关卡</div>`;
+    const actions = [];
+    actions.push(`<button type="button" class="btn btn-ghost" data-action="modal-home">${icon('map')} 返回关卡地图</button>`);
+    if (next) actions.push(`<button type="button" class="btn btn-primary" data-action="modal-next" data-next="${next.id}">继续前进 ${icon('arrow-right')}</button>`);
+    else if (finished) actions.push(`<button type="button" class="btn btn-gold" data-action="report">${icon('trophy')} 查看通关战绩</button>`);
+
+    openModal(`<div class="clear-modal">
+      <span class="modal-eyebrow">${isBoss ? part.act + ' · BOSS DEFEATED' : 'LEVEL ' + pad2(ch.no) + ' · CLEAR'}</span>
+      <h2>${isBoss ? 'BOSS 击破！' : '第 ' + ch.no + ' 关 · 通关'}</h2>
+      <p class="modal-sub">${ch.title}</p>
+      ${starsHTMLBig}
+      <div class="clear-stats">
+        <div><small>本关考点</small><b>${st.solved} / ${st.total}</b></div>
+        <div><small>首答正确</small><b>${st.first} / ${st.total}</b></div>
+        <div><small>本关 XP</small><b>+${xp} XP</b></div>
+      </div>
+      ${nextHTML}
+      <div class="modal-actions">${actions.join('')}</div>
+    </div>`, { className: 'modal-clear', label: isBoss ? 'BOSS 击破' : '关卡通关' });
+    spawnConfetti(isBoss ? 100 : 58);
+    playSound('clear');
+  }
+
+  function openReport() {
+    const finished = allComplete();
+    const solved = solvedCount();
+    const acc = solved ? Math.round(firstTryCount() / solved * 100) : 0;
+    const rank = acc >= 90 ? 'S' : acc >= 80 ? 'A' : acc >= 65 ? 'B' : 'C';
+    const titles = { S: '电路宗师', A: '稳态大师', B: '方程骑士', C: '破局新星' };
+    const notes = {
+      S: '首答命中率惊人，公式、定理与相量已经变成你的主场。',
+      A: '整体很稳，少量细节还能再抠一抠，满分就在下一轮。',
+      B: '主线已通关，错题本里还有值得补上的关键一步。',
+      C: '一路打通全部关卡，把错题再过一遍会更踏实。'
+    };
+    const totalStars = CHAPTERS.reduce((sum, c) => sum + chapterStats(c).stars, 0);
+    const maxStars = CHAPTERS.length * 3;
+    const bossesSolved = BOSSES.filter(b => chapterStats(b).complete).length;
+    const wl = wrongList();
+    const reportTitle = finished ? '通关档案' : '当前战绩';
+    const note = !finished
+      ? '还没有打完所有关卡，先回到地图继续闯关吧。'
+      : wl.length > 0
+        ? notes[rank] + ' 错题本里还有 ' + wl.length + ' 个考点可以二刷。'
+        : notes[rank];
+
+    openModal(`<div class="report">
+      <span class="modal-eyebrow">FINAL REPORT · ${finished ? '全关卡通关' : '学习进度'}</span>
+      <div class="rank-wrap"><div class="rank-ring rank-${rank}"><span>${rank}</span><small>RANK</small></div></div>
+      <h2>${titles[rank]}</h2>
+      <p class="modal-sub">${reportTitle} · 首答正确率 ${acc}%</p>
+      <div class="report-grid">
+        <div><small>总经验</small><b>${totalXP()} XP</b></div>
+        <div><small>首答正确率</small><b>${acc}%</b></div>
+        <div><small>章节星章</small><b>${totalStars} / ${maxStars}</b></div>
+        <div><small>最高连击</small><b>${state.maxStreak || 0}</b></div>
+        <div><small>学习时长</small><b>${formatDuration(state.seconds)}</b></div>
+        <div><small>击败 BOSS</small><b>${bossesSolved} / ${BOSSES.length}</b></div>
+      </div>
+      <div class="report-note">${note}</div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-action="modal-home">${icon('map')} 返回地图</button>
+        ${wl.length ? `<button type="button" class="btn btn-primary" data-action="wrongbook">${icon('book')} 二刷错题</button>` : ''}
+      </div>
+    </div>`, { className: 'modal-report', label: '通关战绩' });
+    spawnConfetti(90);
+    playSound('clear');
+  }
+
+  function formatDuration(seconds) {
+    if (!seconds || seconds < 60) return '不到 1 分钟';
+    const mins = Math.round(seconds / 60);
+    if (mins < 60) return mins + ' 分钟';
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return h + ' 小时' + (m ? ' ' + m + ' 分' : '');
+  }
+
+  function openWrongbook() {
+    const list = wrongList();
+    const items = list.length
+      ? `<div class="wrong-list">${list.map(({ node, entry }) => {
+          const badge = node.kind === 'boss' ? 'BOSS' : pad2(node.chapter.no);
+          return `<button type="button" class="wrong-item" data-action="open-node" data-id="${node.chapterId}" data-node="${node.id}">
+            <span class="wi-badge">${badge}</span>
+            <span class="wi-main"><b>${node.title}</b><small>${node.chapter.title} · 答错 ${entry.wrong} 次 · ${entry.solved ? '已通关' : '待攻克'}</small></span>
+            <span class="wi-state${entry.solved ? ' ok' : ''}">${entry.solved ? icon('check') + '已通关' : '去攻克'} ${icon('arrow-right')}</span>
+          </button>`;
+        }).join('')}</div>`
+      : `<div class="empty-state">${icon('shield')}<b>错题本是空的</b><p>继续保持首答命中。若某题答错，它会自动出现在这里，即使之后重试通关也会保留。</p></div>`;
+    openModal(`<span class="modal-eyebrow">ERROR LOG · 错题本</span>
+      <h2>错题本</h2>
+      <p class="modal-sub">这里收集“曾答错”的考点，方便二刷。点一条就能跳回原题。</p>
+      ${items}
+      <div class="modal-actions">${list.length ? `<button type="button" class="btn btn-ghost" data-action="closemodal">关闭</button>` : `<button type="button" class="btn btn-primary" data-action="closemodal">继续闯关</button>`}</div>`, { wide: true, className: 'modal-wrong', label: '错题本' });
+  }
+
+  function openHowto() {
+    openModal(`<span class="modal-eyebrow">HOW TO PLAY · 闯关说明</span>
+      <h2>三步通关</h2>
+      <p class="modal-sub">每个考点都按“先学一张卡，再做一道题”设计，翻看和刷题都很快。</p>
+      <ol class="how-list">
+        <li><div><b>翻知识芯片</b><span>每个考点先用一张卡讲清公式、成立条件和易错点。</span></div></li>
+        <li><div><b>做一道检测题</b><span>四选一，确认后立即给解析。首答正确拿全额 XP；答错可以重试，但本题不再计首答正确。</span></div></li>
+        <li><div><b>攒星章、打 BOSS</b><span>每关首答正确率 ≥ 90% 拿 3★，≥ 70% 拿 2★，通关即得 1★。通关本幕全部关卡解锁阶段 BOSS。</span></div></li>
+      </ol>
+      <div class="how-tip">进度自动保存在本机浏览器，换设备不同步。每关侧栏右上角的旋转按钮可以单独重置本关；错题本会保留所有曾答错的考点。桌面端可用 A–D 选择、Enter 确认。</div>
+      <div class="modal-actions"><button type="button" class="btn btn-primary" data-action="closemodal">知道了，开始闯关</button></div>`, { label: '闯关说明' });
+  }
+
+  function confirmResetAll() {
+    openModal(`<span class="modal-eyebrow">DANGER ZONE · 重置</span>
+      <h2>重置全部进度？</h2>
+      <p class="modal-sub">这会清空所有答题记录、XP、连击、错题本、星章和 BOSS 进度，无法恢复。音效设置会保留。</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-action="closemodal">取消</button>
+        <button type="button" class="btn btn-danger" data-action="confirmreset" data-scope="all">确认重置</button>
+      </div>`, { className: 'modal-confirm', label: '重置全部进度' });
+  }
+
+  function confirmResetChapter() {
+    if (!current) return;
+    const ch = current.chapter;
+    const st = chapterStats(ch);
+    const hasAny = ch.nodes.some(n => state.answers[n.id]);
+    if (!hasAny) { showToast('本关还没有作答记录'); return; }
+    openModal(`<span class="modal-eyebrow">RESET · 重置本关</span>
+      <h2>重置本关记录？</h2>
+      <p class="modal-sub">将清空「${ch.title}」的 ${st.solved} 条已通关记录，以及本关所有错题次数。其他关卡与全局 XP 会保留并重新计算。</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-action="closemodal">取消</button>
+        <button type="button" class="btn btn-danger" data-action="confirmreset" data-scope="chapter">重置本关</button>
+      </div>`, { className: 'modal-confirm', label: '重置本关' });
+  }
+
+  function performReset(scope) {
+    if (scope === 'all') {
+      const sound = state.sound;
+      state = defaultState();
+      state.sound = sound;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+      saveState();
+      current = null;
+      closeModal(true);
+      updateSoundButton();
+      showScreen('home');
+      renderHome();
+      window.scrollTo(0, 0);
+      showToast('全部进度已重置');
+      return;
+    }
+    if (!current) return;
+    const ch = current.chapter;
+    ch.nodes.forEach(n => { delete state.answers[n.id]; });
+    state.streak = 0;
+    state.last = ch.id;
+    current.nodeId = ch.nodes[0].id;
+    current.selected = null;
+    current.answered = false;
+    current.showHint = false;
+    current.justCompleted = false;
+    saveState();
+    closeModal(true);
+    renderLevel();
+    window.scrollTo(0, 0);
+    updateHeader();
+    showToast('本关记录已重置，可以重新挑战');
+  }
+
+  /* ============================================================
+     8. Sound, confetti, vibration
+     ============================================================ */
+  let audioCtx = null;
+
+  function ensureAudio() {
+    if (!state.sound) return null;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+
+  function tone(freq, dur = 0.08, type = 'sine', gain = 0.04, delay = 0, slideTo = null) {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      const t0 = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t0);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(gain, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + dur + 0.03);
+    } catch (e) { /* audio is optional */ }
+  }
+
+  function playSound(type) {
+    if (!state.sound) return;
+    if (type === 'select') tone(520, 0.045, 'sine', 0.016);
+    else if (type === 'click') tone(390, 0.04, 'sine', 0.014);
+    else if (type === 'correct') { tone(660, 0.1, 'sine', 0.038); tone(990, 0.16, 'sine', 0.036, 0.085); }
+    else if (type === 'wrong') tone(180, 0.22, 'sawtooth', 0.03, 0, 108);
+    else if (type === 'clear') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.2, 'triangle', 0.04, i * 0.095));
+    }
+  }
+
+  function toggleSound() {
+    state.sound = !state.sound;
+    saveState();
+    updateSoundButton();
+    if (state.sound) {
+      ensureAudio();
+      playSound('click');
+      showToast('音效已开启');
+    } else {
+      showToast('音效已关闭');
+    }
+  }
+
+  function vibrate(ms) {
+    if (!('vibrate' in navigator)) return;
+    if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
+    try { navigator.vibrate(ms); } catch (e) { /* ignore */ }
+  }
+
+  function spawnConfetti(count = 50) {
+    if (prefersReduced()) return;
+    const layer = $('#fxLayer');
+    if (!layer) return;
+    const colors = ['#43e8ff', '#ff73d9', '#ffc857', '#6c7bff', '#5cf2a8', '#ffffff'];
+    for (let i = 0; i < count; i++) {
+      const piece = document.createElement('i');
+      piece.className = 'confetti';
+      piece.style.left = (Math.random() * 100) + '%';
+      piece.style.background = colors[i % colors.length];
+      piece.style.width = (5 + Math.random() * 6) + 'px';
+      piece.style.height = (8 + Math.random() * 8) + 'px';
+      piece.style.borderRadius = Math.random() < 0.3 ? '50%' : '2px';
+      piece.style.setProperty('--dx', (Math.random() * 260 - 130) + 'px');
+      piece.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg');
+      piece.style.animationDelay = (Math.random() * 0.25) + 's';
+      piece.style.animationDuration = (1.8 + Math.random() * 1.1) + 's';
+      layer.appendChild(piece);
+      setTimeout(() => piece.remove(), 3400);
+    }
+  }
+
+  /* ============================================================
+     9. Backdrop canvas
+     ============================================================ */
+  function initCanvas() {
+    const canvas = $('#bgCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    let w = 0, h = 0, dpr = 1, particles = [], raf = 0, lastT = 0;
+    const still = prefersReduced();
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = clamp(Math.floor(w * h / 28000), 20, 56);
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+        r: 0.8 + Math.random() * 1.5,
+        hue: Math.random() < 0.68 ? 188 : 262,
+        phase: Math.random() * Math.PI * 2
+      }));
+      if (still) draw(0, 0);
+    }
+
+    function draw(t, dt) {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of particles) {
+        if (dt > 0) {
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          if (p.x < -20) p.x = w + 20; else if (p.x > w + 20) p.x = -20;
+          if (p.y < -20) p.y = h + 20; else if (p.y > h + 20) p.y = -20;
+        }
+      }
+      const linkDist = 138;
+      const link2 = linkDist * linkDist;
+      ctx.lineWidth = 0.75;
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < link2) {
+            const alpha = (1 - d2 / link2) * 0.15;
+            ctx.strokeStyle = `hsla(${Math.round((a.hue + b.hue) / 2)},95%,70%,${alpha})`;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      for (const p of particles) {
+        const tw = 0.62 + 0.38 * Math.sin(t / 900 + p.phase);
+        ctx.fillStyle = `hsla(${p.hue},95%,72%,${0.55 * tw})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function frame(t) {
+      if (!lastT) lastT = t;
+      const dt = Math.min(34, t - lastT);
+      lastT = t;
+      draw(t, dt);
+      raf = requestAnimationFrame(frame);
+    }
+
+    resize();
+    window.addEventListener('resize', debounce(() => { resize(); if (still) draw(0, 0); }, 160));
+    if (!still) {
+      raf = requestAnimationFrame(frame);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) { cancelAnimationFrame(raf); raf = 0; lastT = 0; }
+        else if (!raf) { lastT = 0; raf = requestAnimationFrame(frame); }
+      });
+    }
+  }
+
+  /* ============================================================
+     10. Mobile browser prompt
+     ============================================================ */
+  const UA = navigator.userAgent || '';
+  const IN_APP = /MicroMessenger|QQ\/|Weibo|DingTalk|AliApp|AlipayClient|douyin|BytedanceWebview|Feishu|Lark|XiaoHongShu|baiduboxapp|Instagram|FBAN|FBAV/i.test(UA);
+
+  function isMobileView() {
+    return /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(UA) || (window.matchMedia && window.matchMedia('(max-width: 760px)').matches);
+  }
+
+  function hideTip() {
+    const tip = $('#mobileTip');
+    if (tip) tip.hidden = true;
+    try { sessionStorage.setItem('cq_mobile_tip', '1'); } catch (e) { /* ignore */ }
+  }
+
+  function hideGate() {
+    const gate = $('#mobileGate');
+    if (gate) gate.hidden = true;
+  }
+
+  function syncMobile() {
+    const mobile = isMobileView();
+    document.body.classList.toggle('is-mobile', mobile);
+    const btn = $('#openBrowserBtn');
+    if (btn) btn.hidden = !mobile;
+    if (!mobile) {
+      hideGate();
+      const tip = $('#mobileTip');
+      if (tip) tip.hidden = true;
+    }
+  }
+
+  function initMobilePrompt() {
+    syncMobile();
+    if (!isMobileView()) return;
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem('cq_mobile_tip') === '1'; } catch (e) { /* ignore */ }
+    if (dismissed) return;
+    if (IN_APP) {
+      const gate = $('#mobileGate');
+      if (gate) gate.hidden = false;
+      setTimeout(() => {
+        const btn = $('#gateOpenBtn');
+        if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+      }, 120);
+    } else {
+      const tip = $('#mobileTip');
+      if (tip) tip.hidden = false;
+    }
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { /* fall through */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;left:-1000px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  async function openInBrowser() {
+    let opened = null;
+    try { opened = window.open(location.href, '_blank'); } catch (e) { opened = null; }
+    if (opened) {
+      try { opened.opener = null; } catch (e) { /* ignore */ }
+      showToast('已尝试在新窗口打开');
+      return;
+    }
+    const copied = await copyText(location.href);
+    if (copied) showToast('链接已复制，请粘贴到系统浏览器打开');
+    else showToast('请点右上角「···」→「在浏览器打开」', 'warn');
+  }
+
+  /* ============================================================
+     11. Event handling
+     ============================================================ */
+  function handleAction(el) {
+    const action = el.dataset.action;
+    switch (action) {
+      case 'home':
+        closeModal(true); showHome(); playSound('click'); break;
+      case 'heroCta': {
+        closeModal(true);
+        if (allComplete()) { openReport(); break; }
+        const rec = nextRecommended();
+        if (rec) openChapter(rec.chapter, rec.node.id);
+        else showToast('全部关卡已经通关，去查看战绩吧');
+        break;
+      }
+      case 'wrongbook':
+        closeModal(true); openWrongbook(); break;
+      case 'howto':
+        openHowto(); break;
+      case 'open':
+        openChapter(el.dataset.id); break;
+      case 'node':
+        openNode(el.dataset.id, { scrollMobile: true }); break;
+      case 'option':
+        selectOption(Number(el.dataset.index)); break;
+      case 'submit':
+        submitAnswer(); break;
+      case 'retry':
+        retryQuestion(); break;
+      case 'hint':
+        toggleHint(); break;
+      case 'next':
+        goNext(); break;
+      case 'scrolltop': {
+        const stage = $('#stage');
+        if (stage) stage.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' });
+        break;
+      }
+      case 'resetchapter':
+        confirmResetChapter(); break;
+      case 'resetall':
+        confirmResetAll(); break;
+      case 'confirmreset':
+        performReset(el.dataset.scope); break;
+      case 'closemodal':
+        closeModal(); break;
+      case 'modal-home':
+        closeModal(true); showHome(); break;
+      case 'modal-next': {
+        const id = el.dataset.next;
+        closeModal(true);
+        openChapter(id);
+        break;
+      }
+      case 'report':
+        closeModal(true); openReport(); break;
+      case 'open-node': {
+        const ch = CHAPTER_BY_ID.get(el.dataset.id);
+        const nodeId = el.dataset.node;
+        closeModal(true);
+        if (ch) openChapter(ch, nodeId);
+        break;
+      }
+      default: break;
+    }
+  }
+
+  function onClick(e) {
+    const target = e.target;
+    const actionEl = target && target.closest ? target.closest('[data-action]') : null;
+    if (actionEl) {
+      if (actionEl.disabled) return;
+      handleAction(actionEl);
+      return;
+    }
+    if (target && target.matches && target.matches('.modal-layer')) closeModal();
+  }
+
+  function onKeyDown(e) {
+    if (e.key === 'Escape') {
+      if ($('.modal-layer')) { closeModal(); e.preventDefault(); return; }
+      const gate = $('#mobileGate');
+      if (gate && !gate.hidden) {
+        hideGate();
+        const tip = $('#mobileTip');
+        if (tip) tip.hidden = false;
+        e.preventDefault();
+        return;
+      }
+    }
+    if ($('.modal-layer')) return;
+    const gate = $('#mobileGate');
+    if (gate && !gate.hidden) return;
+    if (!current || !$('#levelScreen').classList.contains('active')) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    const active = document.activeElement;
+    if (active && active.tagName === 'BUTTON' && e.key === 'Enter') {
+      if (active.dataset.action === 'submit') {
+        e.preventDefault();
+        submitAnswer();
+      }
+      return; // let native button activation work for everything except the submit shortcut
+    }
+
+    const node = currentNode();
+    if (!node) return;
+    const key = e.key.toLowerCase();
+
+    if (isSolved(node.id)) {
+      if (e.key === 'Enter') { e.preventDefault(); goNext(); }
+      return;
+    }
+    if (!current.answered) {
+      const letterIdx = 'abcd'.indexOf(key);
+      const numIdx = '1234'.indexOf(key);
+      if (letterIdx >= 0 || numIdx >= 0) {
+        e.preventDefault();
+        selectOption(letterIdx >= 0 ? letterIdx : numIdx);
+      } else if (e.key === 'Enter') {
+        const btn = $('[data-action="submit"]', $('#stage'));
+        if (btn && !btn.disabled) { e.preventDefault(); submitAnswer(); }
+      } else if (key === 'h') {
+        e.preventDefault();
+        toggleHint();
+      }
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      retryQuestion();
+    }
+  }
+
+  function bindEvents() {
+    document.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKeyDown);
+    $('#soundBtn').addEventListener('click', toggleSound);
+    $('#openBrowserBtn').addEventListener('click', openInBrowser);
+    $('#tipOpenBtn').addEventListener('click', openInBrowser);
+    $('#tipCloseBtn').addEventListener('click', hideTip);
+    $('#gateOpenBtn').addEventListener('click', openInBrowser);
+    $('#gateStayBtn').addEventListener('click', () => {
+      hideGate();
+      const tip = $('#mobileTip');
+      if (tip) tip.hidden = false;
+    });
+    window.addEventListener('resize', debounce(syncMobile, 180));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) saveState(); });
+    window.addEventListener('pagehide', saveState);
+  }
+
+  /* ============================================================
+     12. Boot
+     ============================================================ */
+  function init() {
+    bindEvents();
+    updateSoundButton();
+    initCanvas();
+    initMobilePrompt();
+    showScreen('home');
+    renderHome();
+    setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        state.seconds = (state.seconds || 0) + 10;
+        saveState();
+      }
+    }, 10000);
+  }
+
+  init();
+})();
+
+</script>
+</body>
+</html>

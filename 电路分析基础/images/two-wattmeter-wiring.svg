@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+  <rect x="0" y="0" width="1000" height="600" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" fill="#0f172a">
+    <text x="26" y="40" font-size="21" font-weight="700" fill="#0f172a">二表法（两瓦特计法）接线图 · 三相三线制</text>
+    <text x="24" y="108" font-size="15" font-weight="700" fill="#475569">三相电源</text>
+  </g>
+
+  <!-- 三相导线 -->
+  <g fill="none" stroke="#1e293b" stroke-width="2.6" stroke-linecap="round">
+    <!-- A 线 -->
+    <path d="M 95 130 H 183"/>
+    <path d="M 303 130 H 800"/>
+    <!-- B 线 -->
+    <path d="M 95 310 H 183"/>
+    <path d="M 303 310 H 800"/>
+    <!-- C 线 -->
+    <path d="M 95 490 H 800"/>
+
+    <!-- W1 电压线圈支路：A 节点 -> W1 电压线圈 -> 跨过 B 线(跳线弧) -> C 线 -->
+    <path d="M 430 130 V 180"/>
+    <path d="M 430 270 V 294 A 16 16 0 0 1 430 326 V 490"/>
+
+    <!-- W2 电压线圈支路：B 节点 -> W2 电压线圈 -> C 线 -->
+    <path d="M 365 310 V 350"/>
+    <path d="M 365 440 V 490"/>
+  </g>
+
+  <!-- 节点 -->
+  <g fill="#1e293b">
+    <circle cx="95" cy="130" r="5"/>
+    <circle cx="95" cy="310" r="5"/>
+    <circle cx="95" cy="490" r="5"/>
+    <circle cx="430" cy="130" r="5"/>
+    <circle cx="365" cy="310" r="5"/>
+    <circle cx="430" cy="490" r="5"/>
+    <circle cx="365" cy="490" r="5"/>
+  </g>
+
+  <!-- 电源端标注 -->
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="18" font-weight="700" fill="#0f172a">
+    <text x="64" y="136">A</text>
+    <text x="64" y="316">B</text>
+    <text x="64" y="496">C</text>
+  </g>
+
+  <!-- W1 电流线圈 -->
+  <rect x="183" y="110" width="120" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+  <text x="243" y="135" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#1e3a8a">W1 电流线圈</text>
+
+  <!-- W2 电流线圈 -->
+  <rect x="183" y="290" width="120" height="40" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="243" y="315" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#7f1d1d">W2 电流线圈</text>
+
+  <!-- W1 电压线圈 -->
+  <rect x="410" y="180" width="40" height="90" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle" fill="#1e3a8a">
+    <text x="430" y="219" font-size="12" font-weight="700">W1</text>
+    <text x="430" y="237" font-size="12">电压</text>
+  </g>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+    <text x="462" y="216" font-size="13" font-weight="700" fill="#1d4ed8">W1 电压线圈</text>
+    <text x="462" y="236" font-size="12" fill="#475569">测 U_AC</text>
+    <text x="442" y="172" font-size="15" font-weight="700" fill="#2563eb">+</text>
+    <text x="442" y="288" font-size="15" font-weight="700" fill="#2563eb">−</text>
+  </g>
+
+  <!-- W2 电压线圈 -->
+  <rect x="345" y="350" width="40" height="90" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle" fill="#991b1b">
+    <text x="365" y="389" font-size="12" font-weight="700">W2</text>
+    <text x="365" y="407" font-size="12">电压</text>
+  </g>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+    <text x="397" y="386" font-size="13" font-weight="700" fill="#b91c1c">W2 电压线圈</text>
+    <text x="397" y="406" font-size="12" fill="#475569">测 U_BC</text>
+    <text x="378" y="342" font-size="15" font-weight="700" fill="#dc2626">−</text>
+    <text x="378" y="462" font-size="15" font-weight="700" fill="#dc2626">+</text>
+  </g>
+
+  <!-- 负载端标注 -->
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#475569" text-anchor="end">
+    <text x="772" y="121">A′</text>
+    <text x="772" y="301">B′</text>
+    <text x="772" y="481">C′</text>
+  </g>
+
+  <!-- 三相负载 -->
+  <rect x="800" y="100" width="160" height="420" rx="14" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" text-anchor="middle">
+    <text x="880" y="288" font-size="18" font-weight="700" fill="#0f172a">三相负载</text>
+    <text x="880" y="314" font-size="14" fill="#475569">（Y 或 Δ）</text>
+  </g>
+
+  <!-- 底部说明 -->
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="13.5" fill="#475569">
+    <text x="26" y="540">● 为连接点。W1：电流线圈串 A 线，电压线圈跨接 A—C（+ 接 A 侧，− 接 C 线）。</text>
+    <text x="26" y="564">W2：电流线圈串 B 线，电压线圈跨接 B—C（+ 接 B 侧，− 接 C 线）。两只电压线圈的公共端均为 C 线。</text>
+  </g>
+</svg>

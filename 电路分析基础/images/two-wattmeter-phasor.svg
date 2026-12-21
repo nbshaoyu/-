@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="720" viewBox="0 0 880 720">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+    </marker>
+    <marker id="arr-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arr-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-orange-small" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="880" height="720" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+    <text x="24" y="40" font-size="20" font-weight="700" fill="#0f172a">二表法相量图（对称三相、正序、φ = 30° 感性负载）</text>
+  </g>
+
+  <!-- 参考圆与坐标轴 -->
+  <circle cx="440" cy="360" r="205" fill="none" stroke="#dbe3ee" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <g stroke="#64748b" stroke-width="1.6" fill="none">
+    <line x1="200" y1="360" x2="690" y2="360" marker-end="url(#arr-axis)"/>
+    <line x1="440" y1="590" x2="440" y2="118" marker-end="url(#arr-axis)"/>
+  </g>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="13" fill="#64748b" text-anchor="middle">
+    <text x="713" y="370">Re</text>
+    <text x="466" y="126">Im (+j)</text>
+  </g>
+
+  <!-- 相电压参考相量（灰色虚线，长度 170） -->
+  <g fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="7 5" opacity="0.9">
+    <line x1="440" y1="360" x2="610" y2="360" marker-end="url(#arr-gray)"/>
+    <line x1="440" y1="360" x2="355" y2="507.2" marker-end="url(#arr-gray)"/>
+    <line x1="440" y1="360" x2="355" y2="212.8" marker-end="url(#arr-gray)"/>
+  </g>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="14" fill="#64748b">
+    <text x="622" y="347">U_A（0°）</text>
+    <text x="238" y="205">U_C（+120°）</text>
+    <text x="238" y="537">U_B（−120°）</text>
+  </g>
+
+  <!-- 线电压相量（蓝色实线，长度 205） -->
+  <g fill="none" stroke="#1d4ed8" stroke-width="3.2">
+    <line x1="440" y1="360" x2="617.5" y2="462.5" marker-end="url(#arr-blue)"/>
+    <line x1="440" y1="360" x2="440" y2="565" marker-end="url(#arr-blue)"/>
+  </g>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">
+    <text x="632" y="472">U_AC（−30°）</text>
+    <text x="452" y="586">U_BC（−90°）</text>
+  </g>
+
+  <!-- 线电流相量（橙色实线，长度 140） -->
+  <g fill="none" stroke="#ea580c" stroke-width="3.2">
+    <line x1="440" y1="360" x2="561.2" y2="430" marker-end="url(#arr-orange)"/>
+    <line x1="440" y1="360" x2="318.8" y2="430" marker-end="url(#arr-orange)"/>
+  </g>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#ea580c">
+    <text x="492" y="486">I_A（−30°）</text>
+    <text x="224" y="466">I_B（−150°）</text>
+  </g>
+
+  <!-- φ = 30°：U_A 与 I_A 的夹角 -->
+  <path d="M 545 360 A 105 105 0 0 1 530.9 412.5" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <text x="560" y="393" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#15803d">φ = 30°</text>
+
+  <!-- θ₂ = 60°：U_BC 与 I_B 的夹角 -->
+  <path d="M 362.1 405 A 90 90 0 0 0 440 450" fill="none" stroke="#ea580c" stroke-width="2.4" marker-end="url(#arr-orange-small)"/>
+  <text x="392" y="481" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#c2410c">θ₂ = 60°</text>
+
+  <!-- 原点 -->
+  <circle cx="440" cy="360" r="5" fill="#0f172a"/>
+
+  <!-- 说明文字 -->
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="14" fill="#334155">
+    <text x="24" y="614">① θ₁ = 0°（U_AC 与 I_A 同相） ⇒ W₁ = U_l I_l cos 0° = U_l I_l（最大读数）</text>
+    <text x="24" y="636">② θ₂ = 60°（U_BC 与 I_B 的夹角） ⇒ W₂ = U_l I_l cos 60° = 0.5 U_l I_l</text>
+  </g>
+
+  <!-- 图例 -->
+  <rect x="24" y="654" width="832" height="46" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif" font-size="13" fill="#475569">
+    <line x1="38" y1="681" x2="68" y2="681" stroke="#1d4ed8" stroke-width="3.2"/>
+    <text x="76" y="686">线电压 U_AC、U_BC</text>
+
+    <line x1="232" y1="681" x2="262" y2="681" stroke="#ea580c" stroke-width="3.2"/>
+    <text x="270" y="686">线电流 I_A、I_B</text>
+
+    <line x1="410" y1="681" x2="440" y2="681" stroke="#94a3b8" stroke-width="2.4" stroke-dasharray="7 5"/>
+    <text x="448" y="686">相电压（参考）</text>
+
+    <line x1="588" y1="681" x2="618" y2="681" stroke="#16a34a" stroke-width="2.2" stroke-dasharray="5 4"/>
+    <text x="626" y="686">负载阻抗角 φ</text>
+  </g>
+</svg>

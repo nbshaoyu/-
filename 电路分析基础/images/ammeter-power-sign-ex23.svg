@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="270" viewBox="0 0 680 270">
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="270" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+    <text x="24" y="36" font-size="18" font-weight="700" fill="#0f172a">题 23：电流表极性与直流电路 N 的功率正负</text>
+    <text x="24" y="60" font-size="13" fill="#64748b">已知电流表读数 +2 mA（电流从表“+”进、“−”出），N 产生功率 6 mW，求电压 U</text>
+
+    <rect x="24" y="76" width="632" height="172" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+
+    <!-- 主支路导线 -->
+    <g fill="none" stroke="#0f172a" stroke-width="2.5">
+      <line x1="80" y1="150" x2="188" y2="150"/>
+      <line x1="236" y1="150" x2="350" y2="150"/>
+      <line x1="470" y1="150" x2="590" y2="150"/>
+    </g>
+
+    <!-- 电流方向箭头 -->
+    <line x1="95" y1="136" x2="165" y2="136" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+    <text x="130" y="126" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">I = 2 mA</text>
+
+    <line x1="265" y1="136" x2="335" y2="136" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+    <text x="300" y="126" font-size="12" fill="#1d4ed8" text-anchor="middle">从 N 的“+”流入</text>
+
+    <!-- 电流表 A -->
+    <circle cx="212" cy="150" r="24" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="212" y="157" font-size="19" font-weight="700" fill="#1d4ed8" text-anchor="middle">A</text>
+    <text x="180" y="138" font-size="16" font-weight="700" fill="#dc2626" text-anchor="middle">+</text>
+    <text x="244" y="138" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">−</text>
+
+    <!-- 网络 N -->
+    <rect x="350" y="124" width="120" height="52" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="410" y="157" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">N</text>
+
+    <!-- N 的电压参考极性 -->
+    <text x="362" y="198" font-size="16" font-weight="700" fill="#dc2626" text-anchor="middle">+</text>
+    <text x="458" y="198" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">−</text>
+    <text x="410" y="198" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">U</text>
+
+    <!-- 结论提示 -->
+    <text x="340" y="232" font-size="13" font-weight="700" fill="#15803d" text-anchor="middle">关联参考方向：P发 = −UI = 6 mW  ⇒  U = −6 mW / 2 mA = −3 V</text>
+  </g>
+</svg>

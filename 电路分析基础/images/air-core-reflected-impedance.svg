@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="430" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+    <text x="24" y="40" font-size="20" font-weight="700" fill="#0f172a">空心变压器：原边等效电路（反射阻抗）</text>
+    <text x="24" y="66" font-size="14" fill="#64748b">把副边负载与副边回路对原边的影响，等效为串联在原边回路中的反射阻抗 Z_ref</text>
+
+    <rect x="24" y="86" width="912" height="196" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+    <!-- 电路连线 -->
+    <g fill="none" stroke="#0f172a" stroke-width="2.6">
+      <line x1="90" y1="155" x2="150" y2="155"/>
+      <line x1="250" y1="155" x2="270" y2="155"/>
+      <line x1="420" y1="155" x2="470" y2="155"/>
+      <line x1="760" y1="155" x2="880" y2="155"/>
+      <line x1="880" y1="155" x2="880" y2="250"/>
+      <line x1="880" y1="250" x2="90" y2="250"/>
+      <line x1="90" y1="250" x2="90" y2="222"/>
+      <line x1="90" y1="155" x2="90" y2="183"/>
+    </g>
+
+    <!-- 电压源 -->
+    <circle cx="90" cy="202" r="20" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+    <text x="82" y="199" font-size="12" font-weight="700" fill="#dc2626">+</text>
+    <text x="82" y="216" font-size="15" font-weight="700" fill="#0f172a">−</text>
+    <text x="60" y="207" font-size="16" font-weight="700" fill="#0f172a" text-anchor="end">U_S</text>
+
+    <!-- 电流参考方向（沿回路，底部向左返回） -->
+    <line x1="810" y1="250" x2="730" y2="250" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arr-blue)"/>
+    <text x="770" y="274" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">I1</text>
+
+    <!-- Z_S -->
+    <rect x="150" y="143" width="100" height="24" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+    <text x="200" y="160" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Z_S</text>
+    <text x="200" y="132" font-size="13" fill="#64748b" text-anchor="middle">源内阻</text>
+
+    <!-- R1 + jwL1 -->
+    <rect x="270" y="143" width="150" height="24" rx="3" fill="#ffffff" stroke="#0f172a" stroke-width="2.6"/>
+    <text x="345" y="160" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">R1 + jωL1</text>
+    <text x="345" y="132" font-size="13" fill="#64748b" text-anchor="middle">原边线圈自阻抗</text>
+
+    <!-- Z_ref -->
+    <rect x="470" y="143" width="290" height="24" rx="3" fill="#fff7ed" stroke="#ea580c" stroke-width="2.8"/>
+    <text x="615" y="160" font-size="14" font-weight="700" fill="#c2410c" text-anchor="middle">Z_ref = (ωM)² / Z′22</text>
+    <text x="615" y="132" font-size="14" font-weight="700" fill="#c2410c" text-anchor="middle">反射阻抗（副边折算到原边）</text>
+
+    <!-- 输入阻抗说明 -->
+    <text x="60" y="292" font-size="15" font-weight="700" fill="#0f172a">原边输入阻抗：Z_in = Z_S + R1 + jωL1 + Z_ref，其中 Z_ref = (ωM)² / Z′22，Z′22 = R2 + jωL2 + Z_L</text>
+
+    <!-- 说明 -->
+    <text x="34" y="328" font-size="14" fill="#0f172a">• Z_ref 的电阻部分表示原边通过互感传给副边的有功；电抗部分与副边回路电抗性质相反。</text>
+    <text x="34" y="356" font-size="14" fill="#0f172a">• 副边回路呈感性（X′22 &gt; 0）时，Z_ref 虚部为负（等效容性）；副边呈容性时，反射到原边呈感性。</text>
+    <text x="34" y="384" font-size="14" fill="#64748b">• 忽略线圈损耗且负载为纯电阻 R_L 时：Re(Z_ref) = (ωM)² / R_L，反射电阻功率 = I2²R_L（负载有功）。</text>
+    <text x="34" y="412" font-size="13" fill="#64748b">副边电流：I2 = −(jωM / Z′22)·I1；原边电流：I1 = U_S / Z_in</text>
+  </g>
+</svg>

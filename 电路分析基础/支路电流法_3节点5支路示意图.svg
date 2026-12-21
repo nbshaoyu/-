@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="700" viewBox="0 0 960 700" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <rect x="0" y="0" width="960" height="700" rx="18" fill="#f6faff"/>
+  <rect x="0.5" y="0.5" width="959" height="699" rx="18" fill="none" stroke="#dbe7f6"/>
+
+  <!-- 标题 -->
+  <text x="48" y="50" font-size="28" font-weight="700" fill="#10233c">3 节点、5 支路电路：支路电流法</text>
+  <text x="48" y="82" font-size="16.5" fill="#5a6b7d">选一棵树：树支数 = n−1 = 2，连支数 = b−n+1 = 3</text>
+  <rect x="760" y="24" width="152" height="40" rx="20" fill="#e8f1ff" stroke="#c6dbf8"/>
+  <text x="836" y="50" text-anchor="middle" font-size="16" font-weight="600" fill="#1554c0">连通 · 平面</text>
+
+  <!-- 连支 b1 b2 b3：A-B 之间的 3 条并联支路 -->
+  <path d="M 170 270 Q 480 140 790 270" fill="none" stroke="#d63384" stroke-width="4" stroke-dasharray="11 9" stroke-linecap="round"/>
+  <path d="M 170 270 Q 480 270 790 270" fill="none" stroke="#d63384" stroke-width="4" stroke-dasharray="11 9" stroke-linecap="round"/>
+  <path d="M 170 270 Q 480 390 790 270" fill="none" stroke="#d63384" stroke-width="4" stroke-dasharray="11 9" stroke-linecap="round"/>
+
+  <!-- 树支 b4 b5：A-C、B-C -->
+  <line x1="790" y1="270" x2="480" y2="520" stroke="#0a9b6c" stroke-width="5" stroke-linecap="round"/>
+  <line x1="170" y1="270" x2="480" y2="520" stroke="#0a9b6c" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 支路标注 -->
+  <text x="480" y="182" text-anchor="middle" font-size="18" font-weight="600" fill="#10233c">支路1：<tspan fill="#d63384" font-weight="700">i₁ →</tspan></text>
+  <text x="480" y="248" text-anchor="middle" font-size="18" font-weight="600" fill="#10233c">支路2：<tspan fill="#d63384" font-weight="700">i₂ →</tspan></text>
+  <text x="480" y="362" text-anchor="middle" font-size="18" font-weight="600" fill="#10233c">支路3：<tspan fill="#d63384" font-weight="700">i₃ →</tspan></text>
+  <text x="690" y="395" font-size="18" font-weight="600" fill="#10233c">支路4：<tspan fill="#0a9b6c" font-weight="700">i₄ ↙</tspan></text>
+  <text x="255" y="432" text-anchor="middle" font-size="18" font-weight="600" fill="#10233c">支路5：<tspan fill="#0a9b6c" font-weight="700">i₅ ↘</tspan></text>
+
+  <!-- 节点 A、B（选作独立 KCL） -->
+  <circle cx="170" cy="270" r="38" fill="none" stroke="#0b5fff" stroke-width="2" stroke-dasharray="4 5" opacity="0.5"/>
+  <circle cx="790" cy="270" r="38" fill="none" stroke="#0b5fff" stroke-width="2" stroke-dasharray="4 5" opacity="0.5"/>
+  <text x="170" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#0b5fff">选作 KCL①</text>
+  <text x="790" y="212" text-anchor="middle" font-size="17" font-weight="700" fill="#0b5fff">选作 KCL②</text>
+  <circle cx="170" cy="270" r="25" fill="#0b5fff" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="790" cy="270" r="25" fill="#0b5fff" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="480" cy="520" r="25" fill="#0b5fff" stroke="#ffffff" stroke-width="3"/>
+  <text x="170" y="278" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">A</text>
+  <text x="790" y="278" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">B</text>
+  <text x="480" y="528" text-anchor="middle" font-size="24" font-weight="700" fill="#ffffff">C</text>
+  <text x="480" y="576" text-anchor="middle" font-size="16.5" fill="#5a6b7d">C：它的 KCL 可由 A、B 两式推出（不独立）</text>
+
+  <!-- 底部公式与图例 -->
+  <rect x="40" y="604" width="880" height="82" rx="14" fill="#ffffff" stroke="#d9e6f5"/>
+  <line x1="62" y1="630" x2="104" y2="630" stroke="#0a9b6c" stroke-width="5" stroke-linecap="round"/>
+  <text x="114" y="636" font-size="17.5" font-weight="600" fill="#10233c">树支：支路4、5（共 2 条）</text>
+  <line x1="62" y1="662" x2="104" y2="662" stroke="#d63384" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+  <text x="114" y="668" font-size="17.5" font-weight="600" fill="#10233c">连支：支路1、2、3（共 3 条）</text>
+  <text x="884" y="636" text-anchor="end" font-size="18.5" font-weight="700" fill="#10233c">独立 KCL：n−1 = 3−1 = <tspan fill="#0b5fff">2</tspan></text>
+  <text x="884" y="668" text-anchor="end" font-size="18.5" font-weight="700" fill="#10233c">独立 KVL：b−n+1 = 5−3+1 = <tspan fill="#d63384">3</tspan></text>
+</svg>

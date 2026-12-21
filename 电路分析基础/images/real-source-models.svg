@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="905" viewBox="0 0 940 905">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="940" height="905" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+    <!-- 标题 -->
+    <text x="24" y="40" font-size="20" font-weight="700" fill="#0f172a">实际电压源与实际电流源：模型、外特性与等效互换</text>
+    <text x="24" y="66" font-size="14" fill="#64748b">实际电源 = 理想电源 + 内阻；对外电路可用“理想电压源串联内阻”或“理想电流源并联内阻”描述，两者可等效互换</text>
+
+    <!-- ===================== (a) 实际电压源 ===================== -->
+    <rect x="24" y="86" width="892" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="44" y="114" font-size="15" font-weight="700" fill="#0f172a">（a）实际电压源模型：理想电压源 U_S 串联内阻 R_S　→　外特性 u = U_S − R_S·i</text>
+
+    <!-- 电路 -->
+    <g fill="none" stroke="#0f172a" stroke-width="2.5">
+      <line x1="110" y1="160" x2="165" y2="160"/>
+      <line x1="215" y1="160" x2="280" y2="160"/>
+      <line x1="110" y1="285" x2="280" y2="285"/>
+      <line x1="110" y1="160" x2="110" y2="203"/>
+      <line x1="110" y1="247" x2="110" y2="285"/>
+    </g>
+    <rect x="165" y="152" width="50" height="16" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="190" y="143" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">R_S</text>
+
+    <circle cx="110" cy="225" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="110" y="221" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">+</text>
+    <text x="110" y="239" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">−</text>
+    <text x="82" y="230" font-size="16" font-weight="700" fill="#0f172a" text-anchor="end">U_S</text>
+
+    <circle cx="280" cy="160" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <circle cx="280" cy="285" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="270" y="148" font-size="14" fill="#0f172a" text-anchor="middle">a</text>
+    <text x="270" y="307" font-size="14" fill="#0f172a" text-anchor="middle">b</text>
+    <text x="294" y="166" font-size="17" font-weight="700" fill="#dc2626">+</text>
+    <text x="294" y="290" font-size="17" font-weight="700" fill="#dc2626">−</text>
+    <text x="318" y="232" font-size="16" font-weight="700" fill="#0f172a">u</text>
+
+    <line x1="322" y1="160" x2="366" y2="160" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arr-blue)"/>
+    <text x="344" y="150" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="middle">i</text>
+
+    <!-- 外特性曲线 u-i -->
+    <line x1="590" y1="280" x2="590" y2="128" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+    <line x1="590" y1="280" x2="890" y2="280" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+    <text x="572" y="140" font-size="15" font-weight="700" fill="#0f172a">u</text>
+    <text x="898" y="285" font-size="15" font-weight="700" fill="#0f172a">i</text>
+    <text x="576" y="298" font-size="13" fill="#64748b">O</text>
+
+    <line x1="590" y1="170" x2="870" y2="170" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="7 6"/>
+    <text x="760" y="161" font-size="13" fill="#64748b" text-anchor="middle">理想电压源（R_S = 0）</text>
+
+    <line x1="590" y1="170" x2="790" y2="280" stroke="#dc2626" stroke-width="3"/>
+    <text x="582" y="173" font-size="14" font-weight="700" fill="#dc2626" text-anchor="end">U_S</text>
+    <text x="790" y="300" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">I_sc = U_S / R_S</text>
+    <text x="650" y="222" font-size="14" font-weight="700" fill="#334155">u = U_S − R_S·i</text>
+    <text x="650" y="244" font-size="13" fill="#64748b">斜率 = −R_S</text>
+
+    <text x="44" y="325" font-size="13" fill="#334155">开路（i = 0）：U_oc = U_S；　短路（u = 0）：I_sc = U_S / R_S。R_S 越小，外特性越平，越接近理想电压源；实际电压源不能短路。</text>
+
+    <!-- ===================== (b) 实际电流源 ===================== -->
+    <rect x="24" y="348" width="892" height="250" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="44" y="376" font-size="15" font-weight="700" fill="#0f172a">（b）实际电流源模型：理想电流源 I_S 并联内阻 R_S　→　外特性 i = I_S − u / R_S</text>
+
+    <!-- 电路 -->
+    <g fill="none" stroke="#0f172a" stroke-width="2.5">
+      <line x1="110" y1="422" x2="310" y2="422"/>
+      <line x1="110" y1="547" x2="310" y2="547"/>
+      <line x1="110" y1="422" x2="110" y2="463"/>
+      <line x1="110" y1="507" x2="110" y2="547"/>
+      <line x1="225" y1="422" x2="225" y2="450"/>
+      <line x1="225" y1="518" x2="225" y2="547"/>
+    </g>
+    <circle cx="110" cy="485" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="110" y1="500" x2="110" y2="471" stroke="#1d4ed8" stroke-width="2.8" marker-end="url(#arr-blue)"/>
+    <text x="80" y="490" font-size="16" font-weight="700" fill="#0f172a" text-anchor="end">I_S</text>
+
+    <rect x="217" y="450" width="16" height="68" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="243" y="488" font-size="15" font-weight="700" fill="#0f172a">R_S</text>
+
+    <circle cx="310" cy="422" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <circle cx="310" cy="547" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="300" y="410" font-size="14" fill="#0f172a" text-anchor="middle">a</text>
+    <text x="300" y="569" font-size="14" fill="#0f172a" text-anchor="middle">b</text>
+    <text x="324" y="428" font-size="17" font-weight="700" fill="#dc2626">+</text>
+    <text x="324" y="552" font-size="17" font-weight="700" fill="#dc2626">−</text>
+    <text x="348" y="490" font-size="16" font-weight="700" fill="#0f172a">u</text>
+
+    <line x1="352" y1="422" x2="396" y2="422" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arr-blue)"/>
+    <text x="374" y="412" font-size="15" font-weight="700" fill="#1d4ed8" text-anchor="middle">i</text>
+
+    <!-- 外特性曲线 i-u -->
+    <line x1="590" y1="542" x2="590" y2="390" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+    <line x1="590" y1="542" x2="890" y2="542" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+    <text x="572" y="402" font-size="15" font-weight="700" fill="#0f172a">i</text>
+    <text x="898" y="547" font-size="15" font-weight="700" fill="#0f172a">u</text>
+    <text x="576" y="560" font-size="13" fill="#64748b">O</text>
+
+    <line x1="590" y1="432" x2="870" y2="432" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="7 6"/>
+    <text x="760" y="423" font-size="13" fill="#64748b" text-anchor="middle">理想电流源（R_S → ∞）</text>
+
+    <line x1="590" y1="432" x2="790" y2="542" stroke="#dc2626" stroke-width="3"/>
+    <text x="582" y="435" font-size="14" font-weight="700" fill="#dc2626" text-anchor="end">I_S</text>
+    <text x="790" y="562" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">U_oc = I_S·R_S</text>
+    <text x="650" y="484" font-size="14" font-weight="700" fill="#334155">i = I_S − u / R_S</text>
+    <text x="650" y="506" font-size="13" fill="#64748b">斜率 = −1/R_S</text>
+
+    <text x="44" y="587" font-size="13" fill="#334155">开路（i = 0）：U_oc = I_S·R_S；　短路（u = 0）：I_sc = I_S。R_S 越大，外特性越平，越接近理想电流源；实际电流源不能开路。</text>
+
+    <!-- ===================== (c) 等效互换 ===================== -->
+    <rect x="24" y="610" width="892" height="280" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="44" y="638" font-size="15" font-weight="700" fill="#0f172a">（c）两种实际电源模型的等效互换：对外电路等效，对内阻不等效</text>
+    <text x="170" y="666" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">电压源模型（U_S 串联 R_S）</text>
+    <text x="655" y="666" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">电流源模型（I_S 并联 R_S）</text>
+
+    <!-- 左：电压源模型 -->
+    <g fill="none" stroke="#0f172a" stroke-width="2.5">
+      <line x1="85" y1="695" x2="145" y2="695"/>
+      <line x1="195" y1="695" x2="245" y2="695"/>
+      <line x1="85" y1="820" x2="245" y2="820"/>
+      <line x1="85" y1="695" x2="85" y2="735"/>
+      <line x1="85" y1="779" x2="85" y2="820"/>
+      <line x1="245" y1="695" x2="280" y2="695"/>
+      <line x1="245" y1="820" x2="280" y2="820"/>
+    </g>
+    <rect x="145" y="687" width="50" height="16" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="170" y="724" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">R_S</text>
+
+    <circle cx="85" cy="757" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="85" y="753" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">+</text>
+    <text x="85" y="771" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">−</text>
+    <text x="56" y="762" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end">U_S</text>
+
+    <circle cx="245" cy="695" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <circle cx="245" cy="820" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="235" y="683" font-size="14" fill="#0f172a" text-anchor="middle">a</text>
+    <text x="235" y="842" font-size="14" fill="#0f172a" text-anchor="middle">b</text>
+    <text x="260" y="701" font-size="17" font-weight="700" fill="#dc2626">+</text>
+    <text x="260" y="826" font-size="17" font-weight="700" fill="#dc2626">−</text>
+
+    <rect x="280" y="695" width="70" height="125" rx="10" fill="#eef2ff" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <text x="315" y="763" font-size="14" fill="#334155" text-anchor="middle">外电路</text>
+
+    <!-- 中间：等效箭头与条件 -->
+    <line x1="400" y1="744" x2="450" y2="744" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+    <line x1="450" y1="770" x2="400" y2="770" stroke="#0f172a" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+    <text x="425" y="722" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">I_S = U_S / R_S</text>
+    <text x="425" y="800" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">R_S 不变</text>
+
+    <!-- 右：电流源模型 -->
+    <g fill="none" stroke="#0f172a" stroke-width="2.5">
+      <line x1="555" y1="695" x2="740" y2="695"/>
+      <line x1="555" y1="820" x2="740" y2="820"/>
+      <line x1="555" y1="695" x2="555" y2="735"/>
+      <line x1="555" y1="779" x2="555" y2="820"/>
+      <line x1="630" y1="695" x2="630" y2="720"/>
+      <line x1="630" y1="788" x2="630" y2="820"/>
+      <line x1="740" y1="695" x2="775" y2="695"/>
+      <line x1="740" y1="820" x2="775" y2="820"/>
+    </g>
+    <circle cx="555" cy="757" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="555" y1="772" x2="555" y2="743" stroke="#1d4ed8" stroke-width="2.8" marker-end="url(#arr-blue)"/>
+    <text x="526" y="762" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end">I_S</text>
+
+    <rect x="622" y="720" width="16" height="68" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="646" y="762" font-size="14" font-weight="700" fill="#0f172a">R_S</text>
+
+    <circle cx="740" cy="695" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <circle cx="740" cy="820" r="4.5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="730" y="683" font-size="14" fill="#0f172a" text-anchor="middle">a</text>
+    <text x="730" y="842" font-size="14" fill="#0f172a" text-anchor="middle">b</text>
+    <text x="755" y="701" font-size="17" font-weight="700" fill="#dc2626">+</text>
+    <text x="755" y="826" font-size="17" font-weight="700" fill="#dc2626">−</text>
+
+    <rect x="775" y="695" width="70" height="125" rx="10" fill="#eef2ff" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <text x="810" y="763" font-size="14" fill="#334155" text-anchor="middle">外电路</text>
+
+    <text x="44" y="862" font-size="13" fill="#991b1b" font-weight="700">等效条件：I_S = U_S / R_S，内阻 R_S 相同；I_S 的箭头指向 U_S 的“+”端（电流从“+”端流出）。</text>
+    <text x="44" y="882" font-size="13" fill="#991b1b" font-weight="700">等效只对外电路成立、对内阻不等效：例如开路时电压源模型内阻无损耗，电流源模型内阻仍流过 I_S、损耗 I_S²R_S。</text>
+  </g>
+</svg>

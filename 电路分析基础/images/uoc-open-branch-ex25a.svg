@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="360" viewBox="0 0 680 360">
+  <defs>
+    <marker id="arrowDark" markerWidth="10" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#0f172a"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="360" rx="16" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+    <text x="24" y="36" font-size="18" font-weight="700" fill="#0f172a">题 25a：开路支路中的理想电压源与开路电压 U_oc</text>
+    <text x="24" y="60" font-size="13" fill="#64748b">端口开路 → 20 V 电压源支路电流为 0；左侧唯一闭合回路定 U_R，但 20 V 电压源仍维持端电压</text>
+
+    <rect x="24" y="76" width="632" height="264" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+
+    <!-- 电路导线 -->
+    <g fill="none" stroke="#0f172a" stroke-width="2.5">
+      <!-- 顶边到端口 + -->
+      <line x1="170" y1="112" x2="460" y2="112"/>
+      <!-- 5Ω 支路 -->
+      <line x1="170" y1="112" x2="170" y2="140"/>
+      <line x1="170" y1="208" x2="170" y2="232"/>
+      <!-- 10A 支路 -->
+      <line x1="310" y1="112" x2="310" y2="150"/>
+      <line x1="310" y1="198" x2="310" y2="232"/>
+      <!-- 并联底边 -->
+      <line x1="170" y1="232" x2="310" y2="232"/>
+      <!-- 20V 支路到端口 - -->
+      <line x1="270" y1="232" x2="270" y2="252"/>
+      <line x1="270" y1="296" x2="270" y2="316"/>
+      <line x1="270" y1="316" x2="460" y2="316"/>
+    </g>
+
+    <!-- 节点黑点 -->
+    <circle cx="310" cy="112" r="4" fill="#0f172a"/>
+    <circle cx="270" cy="232" r="4" fill="#0f172a"/>
+
+    <!-- 5Ω 电阻及参考方向 -->
+    <rect x="160" y="140" width="20" height="68" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="148" y="146" font-size="14" font-weight="700" fill="#0f172a" text-anchor="end">5 Ω</text>
+    <text x="148" y="176" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end">U_R</text>
+    <text x="148" y="158" font-size="14" font-weight="700" fill="#0f172a" text-anchor="end">−</text>
+    <text x="148" y="206" font-size="14" font-weight="700" fill="#dc2626" text-anchor="end">+</text>
+    <!-- 向上电流箭头 -->
+    <line x1="170" y1="138" x2="170" y2="118" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+
+    <!-- 10A 电流源（向下） -->
+    <circle cx="310" cy="174" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="286" y1="174" x2="334" y2="174" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="274" y1="148" x2="274" y2="202" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrowBlue)"/>
+    <text x="262" y="180" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="end">10 A</text>
+
+    <!-- 20V 电压源（上+ 下-） -->
+    <circle cx="270" cy="274" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <line x1="270" y1="252" x2="270" y2="296" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="242" y="266" font-size="14" font-weight="700" fill="#dc2626" text-anchor="end">+</text>
+    <text x="242" y="290" font-size="14" font-weight="700" fill="#0f172a" text-anchor="end">−</text>
+    <text x="224" y="279" font-size="14" font-weight="700" fill="#0f172a" text-anchor="end">20 V</text>
+
+    <!-- 开路端子与 U_oc -->
+    <circle cx="460" cy="112" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <circle cx="460" cy="316" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="460" y="136" font-size="16" font-weight="700" fill="#dc2626" text-anchor="middle">+</text>
+    <text x="460" y="302" font-size="16" font-weight="700" fill="#0f172a" text-anchor="middle">−</text>
+    <text x="476" y="220" font-size="16" font-weight="700" fill="#0f172a">U_oc</text>
+
+    <!-- 右侧说明框 -->
+    <rect x="355" y="150" width="280" height="122" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="370" y="176" font-size="13" font-weight="700" fill="#1d4ed8">① 端口开路 ⇒ 20 V 支路电流 I = 0</text>
+    <text x="370" y="202" font-size="13" fill="#0f172a">② 10 A 全部流过 5 Ω ⇒ U_R = 50 V</text>
+    <text x="370" y="228" font-size="13" fill="#0f172a">③ 20 V 理想源端电压仍为 20 V</text>
+    <text x="370" y="256" font-size="13" font-weight="700" fill="#15803d">⇒ U_oc = −50 + 20 = −30 V</text>
+  </g>
+</svg>

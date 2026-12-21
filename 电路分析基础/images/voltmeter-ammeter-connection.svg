@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="710" viewBox="0 0 940 710">
+  <rect x="0" y="0" width="940" height="710" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+    <!-- 标题 -->
+    <text x="24" y="40" font-size="20" font-weight="700" fill="#0f172a">电压表与电流表：符号、接法与内阻模型</text>
+    <text x="24" y="66" font-size="14" fill="#64748b">电压表（V）：并联在被测元件两端，内阻极大（理想 → 开路）；电流表（A）：串联在被测支路中，内阻极小（理想 → 短路）</text>
+
+    <!-- ===================== (a) 电压表：并联 ===================== -->
+    <rect x="24" y="86" width="440" height="332" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="44" y="114" font-size="15" font-weight="700" fill="#0f172a">（a）电压表：并联在被测元件两端　✓</text>
+
+    <!-- 主回路 -->
+    <g fill="none" stroke="#0f172a" stroke-width="2.5">
+      <line x1="90" y1="210" x2="150" y2="210"/>
+      <line x1="230" y1="210" x2="330" y2="210"/>
+      <line x1="90" y1="345" x2="330" y2="345"/>
+      <line x1="90" y1="210" x2="90" y2="255"/>
+      <line x1="90" y1="299" x2="90" y2="345"/>
+      <line x1="330" y1="210" x2="330" y2="243"/>
+      <line x1="330" y1="311" x2="330" y2="345"/>
+    </g>
+    <circle cx="90" cy="277" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="90" y="273" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">+</text>
+    <text x="90" y="291" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">−</text>
+    <text x="56" y="282" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end">U_S</text>
+
+    <rect x="150" y="202" width="80" height="16" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="190" y="244" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">R1</text>
+
+    <rect x="322" y="243" width="16" height="68" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="350" y="282" font-size="15" font-weight="700" fill="#0f172a">R2</text>
+
+    <!-- 电压表并联支路 -->
+    <g fill="none" stroke="#15803d" stroke-width="2.5">
+      <line x1="140" y1="210" x2="140" y2="155"/>
+      <line x1="240" y1="210" x2="240" y2="155"/>
+      <line x1="140" y1="155" x2="170" y2="155"/>
+      <line x1="210" y1="155" x2="240" y2="155"/>
+    </g>
+    <circle cx="140" cy="210" r="4" fill="#0f172a"/>
+    <circle cx="240" cy="210" r="4" fill="#0f172a"/>
+    <circle cx="190" cy="155" r="20" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+    <text x="190" y="162" font-size="18" font-weight="700" fill="#15803d" text-anchor="middle">V</text>
+    <text x="190" y="318" font-size="12" fill="#15803d" text-anchor="middle">V 内阻 R_V 极大（理想：开路）</text>
+
+    <text x="44" y="376" font-size="13" font-weight="700" fill="#15803d">✓ 并联：电压表与 R1 两端接在同两个节点上，测得 R1 两端电压</text>
+    <text x="44" y="401" font-size="13" font-weight="700" fill="#dc2626">✗ 不能串联进支路：内阻极大，回路几乎断开</text>
+
+    <!-- ===================== (b) 电流表：串联 ===================== -->
+    <rect x="476" y="86" width="440" height="332" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="496" y="114" font-size="15" font-weight="700" fill="#0f172a">（b）电流表：串联在被测支路中　✓</text>
+
+    <g fill="none" stroke="#0f172a" stroke-width="2.5">
+      <line x1="542" y1="210" x2="600" y2="210"/>
+      <line x1="640" y1="210" x2="782" y2="210"/>
+      <line x1="542" y1="345" x2="782" y2="345"/>
+      <line x1="542" y1="210" x2="542" y2="255"/>
+      <line x1="542" y1="299" x2="542" y2="345"/>
+      <line x1="782" y1="210" x2="782" y2="243"/>
+      <line x1="782" y1="311" x2="782" y2="345"/>
+    </g>
+    <circle cx="542" cy="277" r="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="542" y="273" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle">+</text>
+    <text x="542" y="291" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle">−</text>
+    <text x="508" y="282" font-size="15" font-weight="700" fill="#0f172a" text-anchor="end">U_S</text>
+
+    <circle cx="620" cy="210" r="20" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="620" y="217" font-size="18" font-weight="700" fill="#1d4ed8" text-anchor="middle">A</text>
+
+    <rect x="774" y="243" width="16" height="68" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="802" y="282" font-size="15" font-weight="700" fill="#0f172a">R1</text>
+
+    <text x="662" y="285" font-size="12" fill="#1d4ed8" text-anchor="middle">A 内阻 R_A 极小（理想：短路）</text>
+
+    <text x="496" y="376" font-size="13" font-weight="700" fill="#15803d">✓ 串联：电流表与 R1 串在同一支路，流过的是同一电流</text>
+    <text x="496" y="401" font-size="13" font-weight="700" fill="#dc2626">✗ 不能并联在元件 / 电源两端：内阻极小，相当于短路</text>
+
+    <!-- ===================== (c) 内阻模型与要点 ===================== -->
+    <rect x="24" y="434" width="892" height="266" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="44" y="462" font-size="15" font-weight="700" fill="#0f172a">（c）内阻模型、理想化处理与测量误差</text>
+
+    <!-- 电压表模型 -->
+    <rect x="52" y="478" width="400" height="140" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <text x="252" y="502" font-size="14" font-weight="700" fill="#15803d" text-anchor="middle">电压表：内阻 R_V 极大（并联在被测端）</text>
+    <circle cx="140" cy="552" r="24" fill="#ffffff" stroke="#15803d" stroke-width="2.5"/>
+    <text x="140" y="560" font-size="20" font-weight="700" fill="#15803d" text-anchor="middle">V</text>
+    <text x="182" y="540" font-size="13" fill="#0f172a">R_V ≫ 被测电阻 R（否则分流影响大）</text>
+    <text x="182" y="564" font-size="13" fill="#15803d">理想电压表：R_V → ∞，视为开路（断开）</text>
+    <text x="182" y="588" font-size="13" fill="#334155">接法：并联在被测元件两端</text>
+
+    <!-- 电流表模型 -->
+    <rect x="488" y="478" width="400" height="140" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <text x="688" y="502" font-size="14" font-weight="700" fill="#1d4ed8" text-anchor="middle">电流表：内阻 R_A 极小（串联在支路中）</text>
+    <circle cx="576" cy="552" r="24" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+    <text x="576" y="560" font-size="20" font-weight="700" fill="#1d4ed8" text-anchor="middle">A</text>
+    <text x="618" y="540" font-size="13" fill="#0f172a">R_A ≪ 被测电阻 R（否则分压影响大）</text>
+    <text x="618" y="564" font-size="13" fill="#1d4ed8">理想电流表：R_A = 0，视为短路（导线）</text>
+    <text x="618" y="588" font-size="13" fill="#334155">接法：串联在被测支路中</text>
+
+    <text x="44" y="646" font-size="13" fill="#334155">极性：直流表“+”接线柱接高电位端（电流从“+”流入、“−”流出），反接指针反偏；量程：先大后小、试触，超量程会损坏表头。</text>
+    <text x="44" y="668" font-size="13" fill="#334155">易错：电流表不能并接在元件或电源两端（相当于短路，可能烧表）；电压表不能串联在支路中（回路几乎断开，测不到电压）。</text>
+    <text x="44" y="690" font-size="13" fill="#334155">误差：电压表有限内阻会分流，使测得电压偏小；电流表有内阻会分压，使测得电流偏小；R_V ≫ R、R_A ≪ R 时误差可忽略。</text>
+  </g>
+</svg>

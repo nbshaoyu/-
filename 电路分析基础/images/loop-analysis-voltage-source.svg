@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="540" viewBox="0 0 920 540">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="540" rx="18" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <g font-family="'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif">
+    <!-- 标题 -->
+    <text x="24" y="40" font-size="20" font-weight="700" fill="#0f172a">回路分析法：电压源在回路方程右边的正负号</text>
+    <text x="24" y="66" font-size="14" fill="#64748b">KVL：Σ(电阻压降) = Σ(电压源电压升)；只看回路电流参考方向穿过电压源时是“+ → −”还是“− → +”</text>
+
+    <!-- ===================== 左面板 ① ===================== -->
+    <rect x="28" y="92" width="425" height="400" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+    <!-- 导线 -->
+    <g fill="none" stroke="#0f172a" stroke-width="2.5">
+      <line x1="125" y1="150" x2="305" y2="150"/>
+      <line x1="125" y1="310" x2="305" y2="310"/>
+      <line x1="125" y1="150" x2="125" y2="188"/>
+      <line x1="125" y1="256" x2="125" y2="310"/>
+      <line x1="305" y1="150" x2="305" y2="202"/>
+      <line x1="305" y1="258" x2="305" y2="310"/>
+    </g>
+
+    <!-- 电阻 R1 -->
+    <rect x="117" y="188" width="16" height="68" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="86" y="228" font-size="16" font-weight="700" fill="#0f172a">R1</text>
+
+    <!-- 电压源 u_S：上 + 下 - -->
+    <circle cx="305" cy="230" r="28" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="305" y="225" font-size="20" font-weight="700" fill="#dc2626" text-anchor="middle">+</text>
+    <text x="305" y="251" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">−</text>
+    <text x="342" y="240" font-size="17" font-weight="700" fill="#0f172a">u_S</text>
+
+    <!-- 穿过电压源的电流方向：向下（+ → −） -->
+    <line x1="382" y1="156" x2="382" y2="196" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arr-blue)"/>
+    <text x="390" y="150" font-size="15" font-weight="700" fill="#1d4ed8">i_l</text>
+
+    <!-- 回路电流：顺时针 -->
+    <path d="M 210 190 A 40 40 0 1 1 170 230" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arr-blue)"/>
+    <text x="205" y="292" font-size="13" fill="#1d4ed8" text-anchor="middle">回路电流 i_l（顺时针）</text>
+
+    <!-- 左面板文字 -->
+    <text x="46" y="356" font-size="15" font-weight="700" fill="#0f172a">① 回路电流从电压源“+”端流入（+ → −）</text>
+    <text x="46" y="390" font-size="15" fill="#334155">KVL：R1·i_l + u_S = 0</text>
+    <text x="46" y="424" font-size="17" font-weight="700" fill="#dc2626">⇒ R1·i_l = − u_S　（等式右边取负）</text>
+    <text x="46" y="456" font-size="13" fill="#64748b">沿电流方向经过电压源：电位降低，是电压降 +u_S</text>
+
+    <!-- ===================== 右面板 ② ===================== -->
+    <rect x="467" y="92" width="425" height="400" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+    <!-- 导线 -->
+    <g fill="none" stroke="#0f172a" stroke-width="2.5">
+      <line x1="564" y1="150" x2="744" y2="150"/>
+      <line x1="564" y1="310" x2="744" y2="310"/>
+      <line x1="564" y1="150" x2="564" y2="188"/>
+      <line x1="564" y1="256" x2="564" y2="310"/>
+      <line x1="744" y1="150" x2="744" y2="202"/>
+      <line x1="744" y1="258" x2="744" y2="310"/>
+    </g>
+
+    <!-- 电阻 R1 -->
+    <rect x="556" y="188" width="16" height="68" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="525" y="228" font-size="16" font-weight="700" fill="#0f172a">R1</text>
+
+    <!-- 电压源 u_S：上 - 下 + -->
+    <circle cx="744" cy="230" r="28" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+    <text x="744" y="225" font-size="22" font-weight="700" fill="#0f172a" text-anchor="middle">−</text>
+    <text x="744" y="252" font-size="20" font-weight="700" fill="#dc2626" text-anchor="middle">+</text>
+    <text x="781" y="240" font-size="17" font-weight="700" fill="#0f172a">u_S</text>
+
+    <!-- 穿过电压源的电流方向：向下（− → +） -->
+    <line x1="821" y1="156" x2="821" y2="196" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arr-blue)"/>
+    <text x="829" y="150" font-size="15" font-weight="700" fill="#1d4ed8">i_l</text>
+
+    <!-- 回路电流：顺时针 -->
+    <path d="M 649 190 A 40 40 0 1 1 609 230" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#arr-blue)"/>
+    <text x="644" y="292" font-size="13" fill="#1d4ed8" text-anchor="middle">回路电流 i_l（顺时针）</text>
+
+    <!-- 右面板文字 -->
+    <text x="485" y="356" font-size="15" font-weight="700" fill="#0f172a">② 回路电流从电压源“−”端流入（− → +）</text>
+    <text x="485" y="390" font-size="15" fill="#334155">KVL：R1·i_l − u_S = 0</text>
+    <text x="485" y="424" font-size="17" font-weight="700" fill="#15803d">⇒ R1·i_l = + u_S　（等式右边取正）</text>
+    <text x="485" y="456" font-size="13" fill="#64748b">沿电流方向经过电压源：电位升高，是电压升 +u_S</text>
+
+    <!-- 底部口诀 -->
+    <rect x="28" y="502" width="864" height="30" rx="8" fill="#fef2f2" stroke="#fecaca"/>
+    <text x="48" y="522" font-size="14" font-weight="700" fill="#991b1b">口诀：入正取负，入负取正——回路电流“+ → −”穿过电压源，右边取负；“− → +”穿过，右边取正。</text>
+  </g>
+</svg>
